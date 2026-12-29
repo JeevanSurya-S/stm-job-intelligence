@@ -135,3 +135,130 @@ def test_http_client_enforces_min_2s_and_cache(tmp_path: Path) -> None:
     assert client.cache_hits == 1
     assert client.live_requests == 0
     assert (time.monotonic() - t0) < 0.5
+
+
+def test_wiley_workday_has_elevated_delay_and_backoff(tmp_path: Path) -> None:
+    client = CachedRateLimitedClient(cache_dir=tmp_path, min_delay_seconds=2.0)
+    bucket, delay = client._rate_bucket("https://wiley.wd1.myworkdayjobs.com/wday/cxs/wiley/wiley_careers/jobs")
+    assert bucket == "myworkdayjobs.com"
+    assert delay >= 8.0
+    schedule = client._retry_schedule("https://wiley.wd1.myworkdayjobs.com/wday/cxs/wiley/wiley_careers/jobs")
+    assert len(schedule) >= 3 and schedule[0] >= 15.0
+
+
+def test_scientific_editor_roles_excluded_and_operational_roles_boosted() -> None:
+    # Nature Communications / The Lancet / Cureus / discipline PhD/MD roles MUST be excluded
+    assert is_excluded_role(
+        "Associate or Senior Editor (Materials Science), Nature Communications",
+        "We require a PhD in materials science and postdoc experience.",
+        CFG,
+    )
+    assert is_excluded_role(
+        "Editor-in-Chief, The Lancet Dermatology",
+        "MD or PhD in dermatology required.",
+        CFG,
+    )
+    assert is_excluded_role(
+        "Senior Editor, The Lancet Dermatology",
+        "Clinical research background, MD/PhD preferred.",
+        CFG,
+    )
+    assert is_excluded_role(
+        "Associate or Senior Editor (Computer Science)",
+        "PhD in computer science or engineering.",
+        CFG,
+    )
+    assert is_excluded_role(
+        "Senior Editor or Associate Editor",
+        "Springer Nature Cureus journals. PhD in life sciences required.",
+        CFG,
+    )
+
+    # Operational publishing roles MUST pass cleanly
+    for role in [
+        "Journal Manager",
+        "Journals Project Manager",
+        "Production Editor",
+        "Peer Review Coordinator",
+        "Editorial Coordinator",
+        "Manuscript Coordinator",
+        "Publishing Operations Manager",
+        "Editorial Office Manager",
+    ]:
+        assert is_excluded_role(role, "Coordinate STM journal workflows and SLAs.", CFG) is None
+
+    # Operational publishing role MUST outscore a generic borderline Associate Editor role
+    cand_text = "journal management production editor publishing operations elsevier pts sla metadata open access"
+    ops_score = score_job_against_candidate(
+        {
+            "company": "Elsevier",
+            "company_weight": 1.5,
+            "title": "Production Editor",
+            "description": "Journal production workflow, open access, metadata, SLA, copyediting coordination.",
+        },
+        ["elsevier pts", "open access", "metadata", "sla"],
+        cand_text,
+        CFG,
+    )["match_score"]
+    gen_editor_score = score_job_against_candidate(
+        {
+            "company": "Elsevier",
+            "company_weight": 1.5,
+            "title": "Associate Editor",
+            "description": "Support journal publishing and manuscript quality.",
+        },
+        ["elsevier pts", "open access", "metadata", "sla"],
+        cand_text,
+        CFG,
+    )["match_score"]
+    assert ops_score > gen_editor_score
+
+
+def test_copy_paste_pack_isolates_unverified_terms() -> None:
+    from stm_intel.nlp_audit import generate_copy_paste_pack
+
+    fake_dict = {
+        "corpus_summary": {"total_jds": 10, "elsevier_jds": 4},
+        "ranked_master_terms": [
+            {"term": "peer review", "raw_jd_count": 6, "elsevier_jd_count": 3},
+            {"term": "commissioning", "raw_jd_count": 4, "elsevier_jd_count": 2},
+            {"term": "editorial board", "raw_jd_count": 3, "elsevier_jd_count": 1},
+        ],
+    }
+    fake_audit = {
+        "doc_key": "resume",
+        "missing_high_priority": [
+            {"term": "peer review", "bucket": "Core", "raw_jd_count": 6, "elsevier_jd_count": 3},
+            {"term": "commissioning", "bucket": "Core", "raw_jd_count": 4, "elsevier_jd_count": 2},
+            {"term": "editorial board", "bucket": "Core", "raw_jd_count": 3, "elsevier_jd_count": 1},
+            {"term": "stakeholder management", "bucket": "Core", "raw_jd_count": 5, "elsevier_jd_count": 2},
+        ],
+        "elsevier_top_missing": [
+            {"term": "peer review", "elsevier_jd_count": 3, "elsevier_percent": 75.0},
+            {"term": "commissioning", "elsevier_jd_count": 2, "elsevier_percent": 50.0},
+        ],
+    }
+    text = generate_copy_paste_pack(fake_dict, [fake_audit])
+    assert "DO NOT ADD UNLESS VERIFIED" in text
+    copy_section, do_not_add_section = text.split("DO NOT ADD UNLESS VERIFIED", 1)
+    copy_low = copy_section.lower()
+    dna_low = do_not_add_section.lower()
+
+    # All 9 defendable operational terms present in copy-paste section
+    for ok_term in [
+        "stakeholder management",
+        "onboarding",
+        "process improvement",
+        "continuous improvement",
+        "scholarly publishing",
+        "production editor",
+        "operational excellence",
+        "journal performance",
+        "data analysis",
+    ]:
+        assert ok_term in copy_low, f"Missing defendable term in copy-paste section: {ok_term}"
+
+    # Pre-acceptance/academic terms strictly excluded from copy-paste blocks & listed in DO NOT ADD
+    for bad_term in ["commissioning", "editorial board", "peer review"]:
+        assert bad_term not in copy_low, f"Unverified term leaked into copy-paste section: {bad_term}"
+        assert bad_term in dna_low, f"Unverified term missing from DO NOT ADD section: {bad_term}"

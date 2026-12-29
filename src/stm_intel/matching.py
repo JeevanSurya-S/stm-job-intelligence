@@ -16,22 +16,50 @@ def normalize_title(title: str) -> str:
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
+def _is_scientific_editor_role(title_norm: str, desc_norm: str, cfg: dict[str, Any]) -> str | None:
+    """Detect PhD/MD scientific editorial roles (Nature, Lancet, Cell, Cureus, research disciplines)."""
+    sci_cfg = cfg.get("scientific_editor_exclusion") or {}
+    title_pats = sci_cfg.get("title_patterns") or []
+    exemptions = [e.lower() for e in (sci_cfg.get("operational_exemptions") or [])]
+
+    if not any(re.search(pat, title_norm, flags=re.I) for pat in title_pats):
+        return None
+    if any(phrase_present(ex, title_norm) for ex in exemptions):
+        return None
+
+    for pat in sci_cfg.get("title_markers") or []:
+        if re.search(pat, title_norm, flags=re.I):
+            return f"Excluded PhD/MD scientific editorial role (title marker: {pat})"
+
+    for pat in sci_cfg.get("description_markers") or []:
+        if re.search(pat, desc_norm, flags=re.I):
+            return f"Excluded PhD/MD scientific editorial role (JD marker: {pat})"
+
+    return None
+
+
 def is_excluded_role(title: str, description: str, cfg: dict[str, Any]) -> str | None:
     """Apply hard negative filters. Returns matched reason or None."""
     title_norm = normalize_text(title)
+    desc_norm = normalize_text(description)
     patterns = cfg.get("negative_title_patterns", [])
 
     for pat in patterns:
         if re.search(pat, title_norm, flags=re.I):
             # Allow medical writer ONLY if title/JD is explicitly journal operations
             if "medical writer" in pat or "scientific writer" in pat:
-                if "journal operations" in normalize_text(title + " " + description):
+                if "journal operations" in f"{title_norm} {desc_norm}":
                     continue
             return f"Excluded by negative title filter: {pat}"
 
     # Check common non-publishing abbreviations in titles
     if re.search(r"\b(?:b\.?tech|mern|react|angular|node\.?js|android|ios|dotnet|\.net|sql)\b", title_norm):
         return "Excluded non-STM software technology role"
+
+    # Exclude PhD/MD scientific editorial positions (Editor-in-Chief, Associate/Senior/Deputy/Scientific Editor)
+    sci_reason = _is_scientific_editor_role(title_norm, desc_norm, cfg)
+    if sci_reason:
+        return sci_reason
 
     return None
 
@@ -258,9 +286,23 @@ def score_job_against_candidate(
     else:
         overlap_ratio = 0.0
 
-    # Blend functional relevance (50%) + candidate overlap (35%) + company priority boost (up to 15 pts)
+    # Blend functional relevance (45%) + candidate overlap (30%) + company priority boost (up to 15 pts)
+    # + operational publishing role bonus (+18 pts) - residual scientific editor penalty (-35 pts)
+    title_norm = normalize_text(title)
+    desc_norm = normalize_text(desc)
+    ops_phrases = [p.lower() for p in (cfg.get("operational_role_boost_phrases") or [])]
+    ops_boost = 18.0 if any(phrase_present(p, title_norm) for p in ops_phrases) else (
+        8.0 if any(phrase_present(p, desc_norm) for p in ops_phrases[:8]) else 0.0
+    )
+
+    sci_cfg = cfg.get("scientific_editor_exclusion") or {}
+    sci_penalty = 0.0
+    if any(re.search(pat, title_norm, flags=re.I) for pat in (sci_cfg.get("title_patterns") or [])):
+        if not any(phrase_present(p, title_norm) for p in ops_phrases):
+            sci_penalty = float(sci_cfg.get("penalty_points", 35.0))
+
     priority_bonus = 15.0 if company_weight >= 1.4 else (10.0 if company_weight >= 1.2 else (7.0 if company_weight >= 1.1 else 4.0))
-    total = (func_score * 0.50) + (overlap_ratio * 100.0 * 0.35) + priority_bonus
+    total = (func_score * 0.45) + (overlap_ratio * 100.0 * 0.30) + priority_bonus + ops_boost - sci_penalty
     final_score = int(round(max(0.0, min(100.0, total))))
 
     # Preserve readable capitalization for display keywords
@@ -268,6 +310,8 @@ def score_job_against_candidate(
         "match_score": final_score,
         "functional_score": func_score,
         "candidate_overlap_pct": round(overlap_ratio * 100.0, 1),
+        "operational_boost": ops_boost,
+        "scientific_penalty": sci_penalty,
         "top_matched_keywords": sorted(matched_display, key=lambda x: (-len(x), x))[:12],
         "missing_keywords": sorted(missing_display, key=lambda x: (-len(x), x))[:10],
         "stm_signals_count": len(stm_signals),

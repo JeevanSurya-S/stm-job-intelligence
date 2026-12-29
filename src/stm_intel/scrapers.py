@@ -90,6 +90,7 @@ def scrape_workday_cxs(
         "note": "",
     }
 
+    list_rate_limited = False
     try:
         for q in queries:
             offset = 0
@@ -125,8 +126,13 @@ def scrape_workday_cxs(
             status_info["note"] = str(exc)
             return [], status_info
         status_info["note"] = f"Partial fetch before stop: {exc}"
+        if "429" in str(exc):
+            list_rate_limited = True
 
     status_info["raw_listings"] = len(seen_paths)
+    if list_rate_limited:
+        status_info["matched_after_filter"] = 0
+        return [], status_info
 
     # Rank candidate postings before fetching detail JSONs so rate-limit budget goes to best STM fits
     candidates: list[tuple[float, dict[str, Any]]] = []

@@ -260,65 +260,153 @@ companies:
 # Functional STM Role Matching Configuration
 role_archetypes:
   - phrase: "journal manager"
-    weight: 12
+    weight: 16
   - phrase: "peer review coordinator"
-    weight: 12
+    weight: 16
   - phrase: "journals project manager"
-    weight: 12
+    weight: 16
   - phrase: "journal project manager"
-    weight: 12
-  - phrase: "managing editor"
-    weight: 11
+    weight: 16
   - phrase: "editorial office manager"
-    weight: 12
+    weight: 16
+  - phrase: "editorial office"
+    weight: 16
   - phrase: "editorial coordinator"
-    weight: 11
+    weight: 15
   - phrase: "peer review associate"
-    weight: 11
+    weight: 14
   - phrase: "manuscript coordinator"
-    weight: 11
+    weight: 15
   - phrase: "production editor"
-    weight: 11
+    weight: 16
   - phrase: "publishing operations"
-    weight: 12
+    weight: 16
   - phrase: "journal operations"
-    weight: 12
+    weight: 15
   - phrase: "journal administrator"
-    weight: 12
+    weight: 15
   - phrase: "journal administration"
-    weight: 12
-  - phrase: "publishing editor"
+    weight: 15
+  - phrase: "production coordinator"
+    weight: 13
+  - phrase: "production manager"
+    weight: 11
+  - phrase: "managing editor"
     weight: 10
-  - phrase: "associate editor"
-    weight: 8
-  - phrase: "senior editor"
-    weight: 8
+  - phrase: "publishing editor"
+    weight: 9
   - phrase: "editorial manager"
     weight: 9
   - phrase: "editorial assistant"
     weight: 9
-  - phrase: "production coordinator"
-    weight: 10
-  - phrase: "production manager"
-    weight: 9
   - phrase: "project manager"
     weight: 5
   - phrase: "copy editor"
-    weight: 7
+    weight: 8
   - phrase: "copyeditor"
-    weight: 7
+    weight: 8
   - phrase: "language editor"
-    weight: 7
+    weight: 8
   - phrase: "proofreader"
-    weight: 6
+    weight: 7
   - phrase: "content specialist"
     weight: 5
+  - phrase: "associate editor"
+    weight: 3
+  - phrase: "senior editor"
+    weight: 3
   - phrase: "journals"
     weight: 4
   - phrase: "editorial"
     weight: 4
   - phrase: "publishing"
     weight: 4
+
+# Extra score boost (+18 pts max) for operational publishing roles vs. generic editorial titles
+operational_role_boost_phrases:
+  - "journal manager"
+  - "journals project manager"
+  - "journal project manager"
+  - "production editor"
+  - "peer review coordinator"
+  - "editorial coordinator"
+  - "manuscript coordinator"
+  - "publishing operations"
+  - "journal operations"
+  - "editorial office"
+  - "journal administrator"
+  - "journal administration"
+  - "production coordinator"
+
+# Exclude PhD/MD scientific editorial roles (e.g., Nature, Lancet, Cell Press, Cureus, research disciplines)
+scientific_editor_exclusion:
+  title_patterns:
+    - "\\beditor[\\s\\-]*in[\\s\\-]*chief\\b"
+    - "\\bdeputy editor\\b"
+    - "\\bassociate editor\\b"
+    - "\\bsenior editor\\b"
+    - "\\bscientific editor\\b"
+    - "\\bassistant editor\\b"
+  operational_exemptions:
+    - "journal manager"
+    - "journals project manager"
+    - "journal project manager"
+    - "production editor"
+    - "peer review coordinator"
+    - "editorial coordinator"
+    - "manuscript coordinator"
+    - "publishing operations"
+    - "journal operations"
+    - "editorial office"
+    - "production coordinator"
+  # Matched against title (flagships & disciplines) or description (PhD/MD/postdoc credentials & flagship brands)
+  title_markers:
+    - "\\bnature\\b"
+    - "\\blancet\\b"
+    - "\\bcell press\\b"
+    - "\\bcell\\b"
+    - "\\bcureus\\b"
+    - "\\bphd\\b"
+    - "\\bph\\.d\\b"
+    - "\\bmd\\b"
+    - "\\bm\\.d\\.\\b"
+    - "\\bpostdoc\\w*\\b"
+    - "\\bmaterials science\\b"
+    - "\\bcomputer science\\b"
+    - "\\bdermatology\\b"
+    - "\\bengineering\\b"
+    - "\\bquantum\\b"
+    - "\\becology\\b"
+    - "\\bbiology\\b"
+    - "\\bchemistry\\b"
+    - "\\bphysics\\b"
+    - "\\bbiotechnology\\b"
+    - "\\bmedicine\\b"
+    - "\\bmedical\\b"
+    - "\\boncology\\b"
+    - "\\bneuroscience\\b"
+    - "\\bimmunology\\b"
+    - "\\bgenetics\\b"
+    - "\\bgenomics\\b"
+    - "\\bclinical\\b"
+    - "\\brobotics\\b"
+  description_markers:
+    - "\\bphd\\b"
+    - "\\bph\\.d\\.?"
+    - "\\bm\\.d\\.?"
+    - "\\bmd\\b"
+    - "\\bpostdoc\\w*\\b"
+    - "\\bdoctoral degree\\b"
+    - "\\bdoctorate\\b"
+    - "\\bnature communications\\b"
+    - "\\bthe lancet\\b"
+    - "\\bcell press\\b"
+    - "\\bcureus\\b"
+    - "\\bmaterials science\\b"
+    - "\\bcomputer science\\b"
+    - "\\bdermatology\\b"
+    - "\\bcommunications engineering\\b"
+  penalty_points: 35
 
 functional_inclusion_signals:
   - phrase: "peer review"
@@ -500,3 +588,10 @@ negative_title_patterns:
   - "\\bcollections\\b"
   - "\\bbilling\\b"
   - "\\bcheminformatics\\b"
+  - "\\bux designer\\b"
+  - "\\bproduct designer\\b"
+  - "\\bmlops\\b"
+  - "\\bengineering manager\\b"
+  - "\\bai engineer\\w*\\b"
+  - "\\bproduct analyst\\b"
+  - "\\bdata scientist\\b"

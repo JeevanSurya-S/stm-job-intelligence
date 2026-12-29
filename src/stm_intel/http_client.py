@@ -119,9 +119,19 @@ class CachedRateLimitedClient:
 
     def _rate_bucket(self, url: str) -> tuple[str, float]:
         host = urlparse(url).netloc.lower()
+        if host == "wiley.wd1.myworkdayjobs.com":
+            return "myworkdayjobs.com", max(self.min_delay_seconds, 8.0)
         if host.endswith("myworkdayjobs.com"):
-            return "myworkdayjobs.com", max(self.min_delay_seconds, 4.5)
+            return "myworkdayjobs.com", max(self.min_delay_seconds, 5.0)
         return host, self.min_delay_seconds
+
+    def _retry_schedule(self, url: str) -> list[float]:
+        host = urlparse(url).netloc.lower()
+        if host == "wiley.wd1.myworkdayjobs.com":
+            return [15.0, 25.0, 35.0]
+        if host.endswith("myworkdayjobs.com"):
+            return [12.0, 20.0]
+        return [12.0]
 
     def _respect_rate_limit(self, url: str) -> None:
         bucket, delay = self._rate_bucket(url)
@@ -157,7 +167,8 @@ class CachedRateLimitedClient:
                     return status, text, str(cached.get("content_type", ""))
 
         headers = {**self._base_headers, **(extra_headers or {})}
-        max_attempts = 2
+        backoffs = self._retry_schedule(url)
+        max_attempts = 1 + len(backoffs)
         resp = None
         for attempt in range(max_attempts):
             self._respect_rate_limit(url)
@@ -175,13 +186,20 @@ class CachedRateLimitedClient:
                 raise BlockedPortalError(f"Network/TLS error fetching {url}: {exc}") from exc
 
             self.live_requests += 1
-            if resp.status_code == 429 and attempt + 1 < max_attempts:
+            if resp.status_code == 429 and attempt < len(backoffs):
+                default_wait = backoffs[attempt]
                 retry_hdr = resp.headers.get("Retry-After", "")
                 try:
-                    wait_s = min(20.0, max(8.0, float(retry_hdr)))
+                    wait_s = min(45.0, max(default_wait, float(retry_hdr)))
                 except ValueError:
-                    wait_s = 12.0
-                logger.info("HTTP 429 from %s — backing off %.0fs once before continuing", urlparse(url).netloc, wait_s)
+                    wait_s = default_wait
+                logger.info(
+                    "HTTP 429 from %s (attempt %d/%d) — backing off %.0fs",
+                    urlparse(url).netloc,
+                    attempt + 1,
+                    max_attempts,
+                    wait_s,
+                )
                 time.sleep(wait_s)
                 continue
             break
