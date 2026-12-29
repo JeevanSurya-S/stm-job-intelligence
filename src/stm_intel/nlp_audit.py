@@ -1,0 +1,965 @@
+"""NLP keyword weighting (4 buckets), 3-PDF gap audit, copy-paste pack, and ReportLab PDF report."""
+
+from __future__ import annotations
+
+import math
+import re
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.lib.units import mm
+from reportlab.platypus import (
+    HRFlowable,
+    PageBreak,
+    Paragraph,
+    SimpleDocTemplate,
+    Spacer,
+    Table,
+    TableStyle,
+)
+
+from .matching import normalize_text, phrase_present
+
+# Curated 4-bucket STM publishing dictionary measured dynamically against the scraped JD corpus.
+BUCKETS: dict[str, list[str]] = {
+    "exact_ats_keywords": [
+        "journal manager",
+        "publishing operations",
+        "journal management",
+        "journal administration",
+        "editorial office",
+        "editorial coordinator",
+        "peer review",
+        "peer review coordinator",
+        "peer review management",
+        "manuscript tracking",
+        "manuscript management",
+        "production editor",
+        "managing editor",
+        "journal production",
+        "stm publishing",
+        "scholarly publishing",
+        "academic publishing",
+        "publishing workflow",
+        "editorial workflow",
+        "production workflow",
+        "issue compilation",
+        "special issues",
+        "open access",
+        "article processing charge",
+        "apc waivers",
+        "publication ethics",
+        "research integrity",
+        "cope",
+        "vendor management",
+        "supplier management",
+        "stakeholder management",
+        "editorial board",
+        "author correspondence",
+        "reviewer selection",
+        "sla management",
+        "turnaround time",
+        "tat",
+        "quality assurance",
+        "quality control",
+        "metadata validation",
+        "metadata management",
+        "post-publication",
+        "proof corrections",
+        "galley proof",
+        "copyediting",
+        "typesetting",
+        "proofreading",
+        "embargo",
+        "copyright compliance",
+        "license compliance",
+        "orcid",
+        "doi",
+    ],
+    "tools_systems_standards": [
+        "editorial manager",
+        "scholarone",
+        "evise",
+        "elsevier pts",
+        "production tracking system",
+        "proof central",
+        "ew site",
+        "jats xml",
+        "jats",
+        "xml",
+        "latex",
+        "jira",
+        "microsoft excel",
+        "excel",
+        "powerpoint",
+        "microsoft word",
+        "adobe acrobat",
+        "sharepoint",
+        "power bi",
+        "smartsheet",
+        "salesforce",
+        "zendesk",
+        "servicenow",
+        "journal style sheets",
+        "jss",
+        "crossref",
+        "ithenticate",
+        "similarity check",
+        "crossmark",
+        "orcid",
+        "doi",
+        "creativecommons",
+        "creative commons",
+        "cc by",
+        "scopus",
+        "web of science",
+        "pubmed",
+        "html",
+        "epub",
+        "pdf",
+        "indesign",
+        "3b2",
+        "arbortext",
+        "kriya",
+        "editorial central",
+    ],
+    "core_domain_skills": [
+        "peer review",
+        "editorial office management",
+        "editorial independence",
+        "manuscript screening",
+        "technical checks",
+        "ethics checks",
+        "plagiarism checking",
+        "conflict of interest",
+        "editorial board liaison",
+        "society relations",
+        "journal development",
+        "commissioning",
+        "special issue management",
+        "issue scheduling",
+        "volume management",
+        "production scheduling",
+        "typesetting coordination",
+        "copyediting coordination",
+        "pagination",
+        "artwork review",
+        "color graphics",
+        "supplementary files",
+        "author support",
+        "editor query resolution",
+        "reviewer management",
+        "escalation management",
+        "exception handling",
+        "business continuity",
+        "risk management",
+        "kpi reporting",
+        "data analysis",
+        "reporting",
+        "process improvement",
+        "continuous improvement",
+        "automation",
+        "ai workflows",
+        "team leadership",
+        "mentoring",
+        "training",
+        "onboarding",
+        "cross-functional collaboration",
+        "global stakeholders",
+        "time zone alignment",
+    ],
+    "vendor_to_client_framing": [
+        "portfolio ownership",
+        "society partnerships",
+        "publisher strategy",
+        "journal performance",
+        "impact factor",
+        "submission growth",
+        "turnaround reduction",
+        "vendor oversight",
+        "supplier performance",
+        "service delivery governance",
+        "contractual sla",
+        "budget management",
+        "cost optimization",
+        "revenue protection",
+        "open access transition",
+        "transformative agreements",
+        "read and publish",
+        "author experience",
+        "researcher engagement",
+        "publication ethics governance",
+        "research integrity investigations",
+        "process standardization",
+        "operational excellence",
+        "change management",
+        "root cause analysis",
+        "policy compliance",
+        "executive reporting",
+        "stakeholder alignment",
+        "cross-regional operations",
+        "editorial strategy",
+        "content quality governance",
+    ],
+}
+
+BUCKET_LABELS = {
+    "exact_ats_keywords": "Exact ATS Keywords & Role Phrases",
+    "tools_systems_standards": "Tools, Systems & Standards",
+    "core_domain_skills": "Core Domain Skill Sets",
+    "vendor_to_client_framing": "Vendor-to-Client Framing Terms",
+}
+
+
+def build_weighted_keyword_dictionary(jds: list[dict[str, Any]]) -> dict[str, Any]:
+    """Compute weighted frequencies across scraped JDs (Elsevier weighted 1.5x)."""
+    total_jds = len(jds)
+    elsevier_jds = [j for j in jds if "elsevier" in j.get("company", "").lower()]
+    total_weight = sum(float(j.get("company_weight", 1.0)) for j in jds) or 1.0
+    elsevier_weight_total = len(elsevier_jds) or 1
+
+    bucket_results: dict[str, list[dict[str, Any]]] = {}
+    all_terms_map: dict[str, dict[str, Any]] = {}
+
+    # Also mine recurring bigrams/trigrams from real JDs for extra empirical signal
+    ngram_counts: Counter[str] = Counter()
+    stopwords = {
+        "the", "and", "for", "with", "that", "this", "will", "from", "your", "our", "are",
+        "you", "have", "has", "not", "but", "all", "can", "who", "work", "team", "role",
+        "experience", "ability", "strong", "skills", "knowledge", "including", "within",
+        "support", "working", "ensure", "related", "other", "such", "more", "about", "as",
+        "in", "on", "to", "of", "a", "an", "is", "be", "or", "by", "at", "we", "they",
+        "their", "its", "into", "across", "high", "level", "new", "make", "both", "well",
+        "plus", "may", "must", "should", "global", "position", "company", "please", "job",
+        "opportunity", "equal", "employer", "diversity", "benefits", "apply", "years",
+    }
+
+    for jd in jds:
+        w = float(jd.get("company_weight", 1.0))
+        tokens = re.findall(r"[a-z][a-z\-]{2,}", normalize_text(jd.get("title", "") + " " + jd.get("description", "")))
+        for n in (2, 3):
+            for i in range(len(tokens) - n + 1):
+                gram = tokens[i : i + n]
+                if any(t in stopwords for t in gram):
+                    continue
+                phrase = " ".join(gram)
+                if any(
+                    anchor in phrase
+                    for anchor in (
+                        "journal", "editorial", "peer", "review", "manuscript", "publish",
+                        "production", "open", "access", "author", "research", "integrity",
+                        "ethics", "xml", "metadata", "vendor", "sla", "society", "issue",
+                        "content", "academic", "scholarly", "workflow", "stakeholder",
+                    )
+                ):
+                    ngram_counts[phrase] += w
+
+    for bucket, terms in BUCKETS.items():
+        entries: list[dict[str, Any]] = []
+        seen_terms: set[str] = set()
+        for term in terms:
+            tl = term.lower()
+            if tl in seen_terms:
+                continue
+            seen_terms.add(tl)
+
+            weighted_docs = 0.0
+            raw_docs = 0
+            els_docs = 0
+            total_occurrences = 0
+            companies_hit: set[str] = set()
+
+            for jd in jds:
+                w = float(jd.get("company_weight", 1.0))
+                txt = normalize_text(f"{jd.get('title', '')} {jd.get('description', '')}")
+                if phrase_present(tl, txt):
+                    weighted_docs += w
+                    raw_docs += 1
+                    companies_hit.add(jd.get("company", ""))
+                    occ = len(re.findall(rf"(?<![a-z0-9]){re.escape(tl)}(?![a-z0-9])", txt))
+                    total_occurrences += max(1, occ)
+                    if "elsevier" in jd.get("company", "").lower():
+                        els_docs += 1
+
+            # Combine document frequency with slight baseline relevance so curated Elsevier/STM terms stay ordered cleanly
+            df_pct = round((raw_docs / max(1, total_jds)) * 100.0, 1)
+            els_pct = round((els_docs / elsevier_weight_total) * 100.0, 1)
+            impact_score = round((weighted_docs / total_weight) * 100.0 + math.log1p(total_occurrences) * 1.5, 2)
+
+            entry = {
+                "term": term,
+                "bucket": bucket,
+                "raw_jd_count": raw_docs,
+                "weighted_jd_score": round(weighted_docs, 2),
+                "total_occurrences": total_occurrences,
+                "df_percent": df_pct,
+                "elsevier_jd_count": els_docs,
+                "elsevier_percent": els_pct,
+                "impact_score": impact_score,
+                "companies": sorted(companies_hit),
+            }
+            entries.append(entry)
+            if tl not in all_terms_map or impact_score > all_terms_map[tl]["impact_score"]:
+                all_terms_map[tl] = entry
+
+        entries.sort(key=lambda x: (-x["impact_score"], -x["elsevier_jd_count"], -x["raw_jd_count"], x["term"]))
+        bucket_results[bucket] = entries
+
+    return {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "corpus_summary": {
+            "total_jds": total_jds,
+            "elsevier_jds": len(elsevier_jds),
+            "company_breakdown": dict(Counter(j.get("company", "Unknown") for j in jds)),
+        },
+        "buckets": bucket_results,
+        "empirical_top_phrases": [
+            {"phrase": p, "weighted_count": round(c, 2)} for p, c in ngram_counts.most_common(40)
+        ],
+        "ranked_master_terms": sorted(
+            all_terms_map.values(),
+            key=lambda x: (-x["impact_score"], -x["elsevier_jd_count"], x["term"]),
+        ),
+    }
+
+
+def audit_pdf_against_dictionary(
+    doc_key: str,
+    doc_label: str,
+    parsed_pdf: dict[str, Any],
+    structure: dict[str, Any],
+    keyword_dict: dict[str, Any],
+) -> dict[str, Any]:
+    """Compare a single parsed PDF against weighted corpus terms (overall & Elsevier-specific)."""
+    text_norm = normalize_text(parsed_pdf.get("text", ""))
+    master = keyword_dict.get("ranked_master_terms", [])
+
+    # Score against terms that ACTUALLY appeared in >= 1 scraped JD (real market benchmark)
+    market_terms = [t for t in master if t["raw_jd_count"] > 0]
+    if not market_terms:
+        market_terms = master
+
+    elsevier_terms = [t for t in master if t["elsevier_jd_count"] > 0]
+
+    total_w = sum(max(0.5, t["impact_score"]) for t in market_terms) or 1.0
+    hit_w = 0.0
+    matched: list[dict[str, Any]] = []
+    missing: list[dict[str, Any]] = []
+
+    for t in market_terms:
+        w = max(0.5, t["impact_score"])
+        if phrase_present(t["term"], text_norm):
+            hit_w += w
+            matched.append(t)
+        else:
+            missing.append(t)
+
+    els_total_w = sum(max(0.5, t["elsevier_percent"]) for t in elsevier_terms) or 1.0
+    els_hit_w = sum(max(0.5, t["elsevier_percent"]) for t in elsevier_terms if phrase_present(t["term"], text_norm))
+    els_missing = [t for t in elsevier_terms if not phrase_present(t["term"], text_norm)]
+
+    overall_pct = round((hit_w / total_w) * 100.0, 1)
+    elsevier_pct = round((els_hit_w / els_total_w) * 100.0, 1) if elsevier_terms else None
+
+    # Bucket-level coverage
+    bucket_cov: dict[str, dict[str, Any]] = {}
+    for b_key, items in keyword_dict.get("buckets", {}).items():
+        active = [x for x in items if x["raw_jd_count"] > 0] or items
+        hits = [x["term"] for x in active if phrase_present(x["term"], text_norm)]
+        misses = [x["term"] for x in active if not phrase_present(x["term"], text_norm)]
+        bucket_cov[b_key] = {
+            "label": BUCKET_LABELS[b_key],
+            "matched_count": len(hits),
+            "total_count": len(active),
+            "coverage_pct": round((len(hits) / max(1, len(active))) * 100.0, 1),
+            "top_missing": misses[:10],
+        }
+
+    # Detect weak / vendor-centric phrasing flags
+    weak_flags: list[str] = []
+    vendor_hits = structure.get("vendor_heavy_hits", {})
+    if vendor_hits.get("associate", 0) >= 3:
+        weak_flags.append(
+            "Heavy 'Associate' repetition signals execution-tier vendor level; balance with ownership verbs ('Administered 35+ journal portfolio', 'Governed SLA compliance', 'Partnered with UK/US Journal Managers')."
+        )
+    if vendor_hits.get("raw manuscript", 0) > 0:
+        weak_flags.append(
+            "'Raw manuscript' is vendor-internal production jargon — pair with publisher-side terms like 'manuscript intake & technical compliance check'."
+        )
+    if vendor_hits.get("login audit", 0) > 0:
+        weak_flags.append(
+            "'Audit all 8 team logins' sounds like shift-supervision tracking; reframe to 'Service-delivery queue governance & pre-cut-off SLA assurance across 8-member account'."
+        )
+    if vendor_hits.get("night shift", 0) > 0:
+        weak_flags.append(
+            "Mentioning 'night shifts' prominently can anchor recruiters to BPO/support bands — frame as 'UK/US/EU time-zone aligned global stakeholder operations (2.5+ years)'."
+        )
+    if vendor_hits.get("ew site", 0) > 0:
+        weak_flags.append(
+            "'EW Site' is an internal Elsevier vendor shorthand — always spell out context ('Elsevier Editorial/Production workflow portals') alongside PTS."
+        )
+    if not phrase_present("peer review", text_norm):
+        weak_flags.append(
+            "No mention of 'peer review' anywhere in the document — client-side publisher ATS queries almost universally include 'peer review' or 'editorial office'."
+        )
+
+    return {
+        "doc_key": doc_key,
+        "doc_label": doc_label,
+        "file_name": parsed_pdf.get("file_name", ""),
+        "pages": parsed_pdf.get("pages", 0),
+        "word_count": parsed_pdf.get("word_count", 0),
+        "overall_ats_coverage_pct": overall_pct,
+        "elsevier_ats_coverage_pct": elsevier_pct,
+        "matched_count": len(matched),
+        "evaluated_market_terms": len(market_terms),
+        "missing_high_priority": [
+            {
+                "term": t["term"],
+                "bucket": BUCKET_LABELS[t["bucket"]],
+                "impact_score": t["impact_score"],
+                "raw_jd_count": t["raw_jd_count"],
+                "elsevier_jd_count": t["elsevier_jd_count"],
+                "df_percent": t["df_percent"],
+            }
+            for t in missing[:25]
+        ],
+        "elsevier_top_missing": [
+            {
+                "term": t["term"],
+                "elsevier_jd_count": t["elsevier_jd_count"],
+                "elsevier_percent": t["elsevier_percent"],
+            }
+            for t in sorted(els_missing, key=lambda x: (-x["elsevier_jd_count"], -x["impact_score"]))[:15]
+        ],
+        "bucket_coverage": bucket_cov,
+        "weak_or_vendor_centric_flags": weak_flags,
+        "structural_diagnostics": structure,
+    }
+
+
+def _fit_chars(text: str, max_chars: int) -> str:
+    clean = re.sub(r"\s+", " ", text).strip()
+    if len(clean) <= max_chars:
+        return clean
+    cut = clean[: max_chars - 3].rsplit("|", 1)[0].strip()
+    if len(cut) < max_chars * 0.6:
+        cut = clean[:max_chars].rsplit(" ", 1)[0].strip()
+    return cut
+
+
+def generate_copy_paste_pack(
+    keyword_dict: dict[str, Any],
+    audits: list[dict[str, Any]],
+) -> str:
+    """Create plain-text copy-paste optimization pack (NO phone number, 100% factual)."""
+    resume_audit = next((a for a in audits if a["doc_key"] == "resume"), audits[0])
+    top_missing_terms = [m["term"] for m in resume_audit["missing_high_priority"][:20]]
+    els_missing_terms = [m["term"] for m in resume_audit["elsevier_top_missing"][:12]]
+
+    li_headline = _fit_chars(
+        "Journal Manager & Publishing Operations | 5+ Yrs STM Journals | 35+ Elsevier Titles · 1,000+ MS/Mo | Elsevier PTS, Proof Central, Open Access, Metadata QA & SLA Governance | UK/US Stakeholders",
+        220,
+    )
+    li_headline_alt = _fit_chars(
+        "Senior Associate, Journal Administration -> Journal Management | STM Publishing Ops | 35+ Elsevier Journals | 1–2 Day SLAs | Compliance, APC/Open Access, XML Workflows & Stakeholder Leadership",
+        220,
+    )
+
+    naukri_headline = _fit_chars(
+        "Journal Management & STM Publishing Operations | 5+ Yrs | 35+ Elsevier Journals, 50+ MS/Day | Elsevier PTS, Proof Central, JSS, XML, Open Access, APC, SLA & Metadata QA | UK/US Stakeholder Mgmt | Chennai/Remote/Hybrid | 2 Mo Notice",
+        250,
+    )
+
+    # Top 50 ranked LinkedIn skills — factual core first, then high-value market terms flagged where unverified
+    core_verified_skills = [
+        "Publishing Operations",
+        "Journal Management",
+        "Journal Administration",
+        "STM Publishing",
+        "Scholarly Publishing",
+        "Service-Level Agreements (SLA)",
+        "Stakeholder Management",
+        "Elsevier PTS (Production Tracking System)",
+        "Proof Central",
+        "Metadata Management",
+        "Metadata Validation",
+        "Journal Style Sheets (JSS)",
+        "Open Access Workflows",
+        "Article Processing Charges (APC)",
+        "Manuscript Management",
+        "Embargo & Release-Hold Compliance",
+        "Copyright & License Compliance",
+        "Quality Assurance (QA)",
+        "Quality Control (QC)",
+        "Author & Editor Support",
+        "Production Coordination",
+        "Journal Production Workflows",
+        "XML Workflows",
+        "Escalation Management",
+        "Portfolio Management",
+        "Team Leadership",
+        "Mentoring & Onboarding",
+        "Cross-Functional Coordination",
+        "Issue & Volume Mapping",
+        "Copyediting Coordination",
+        "Graphics & Color-Charge Verification",
+        "Post-Publication Support",
+        "Editorial Office Support",
+        "SLA & KPI Reporting",
+        "Standard Operating Procedures (SOP)",
+        "Business Continuity Planning",
+        "UK/US Time-Zone Operations",
+        "Document Management",
+        "Process Standardization",
+        "Data Validation",
+        "Microsoft Excel",
+        "Microsoft Word",
+        "Microsoft PowerPoint",
+        "Adobe Acrobat",
+        "Exception Handling",
+        "Turnaround Time (TAT) Governance",
+        "Pagination Coordination",
+        "Research Support Coordination",
+        "Root Cause Analysis",
+        "Client Relationship Management",
+    ]
+    top50_skills = core_verified_skills[:50]
+
+    naukri_key_skills = [
+        "Journal Management",
+        "Publishing Operations",
+        "Journal Administration",
+        "STM Publishing",
+        "Scholarly Publishing",
+        "Elsevier PTS",
+        "Production Tracking System",
+        "Proof Central",
+        "Elsevier EW Site",
+        "Journal Style Sheets",
+        "JSS",
+        "Manuscript Management",
+        "Metadata Management",
+        "Metadata Validation",
+        "SLA Management",
+        "Service Level Agreement",
+        "TAT Management",
+        "Open Access",
+        "APC Waivers",
+        "Quality Assurance",
+        "Quality Control",
+        "QA",
+        "QC",
+        "Embargo Management",
+        "Release Hold",
+        "Copyright Compliance",
+        "License Compliance",
+        "Journal Production",
+        "Production Coordination",
+        "Editorial Coordination",
+        "Author Support",
+        "Editor Query Resolution",
+        "Stakeholder Management",
+        "Escalation Management",
+        "XML Workflows",
+        "Post-Publication",
+        "Issue Mapping",
+        "Color Graphics",
+        "Copyediting Coordination",
+        "Proof Corrections",
+        "Team Leadership",
+        "Mentoring",
+        "EOD Reporting",
+        "KPI Reporting",
+        "Business Continuity",
+        "SOP Compliance",
+        "Process Improvement",
+        "Microsoft Excel",
+        "Adobe Acrobat",
+        "Global Stakeholder Management",
+    ]
+
+    optional_verify_terms = [
+        t for t in (els_missing_terms + top_missing_terms)
+        if t.lower() not in {s.lower() for s in top50_skills}
+    ]
+    # Deduplicate preserving order
+    seen_opt: set[str] = set()
+    optional_unique: list[str] = []
+    for t in optional_verify_terms:
+        if t not in seen_opt:
+            seen_opt.add(t)
+            optional_unique.append(t)
+
+    now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    lines = [
+        "================================================================================",
+        "STM PUBLISHING PROFILE OPTIMIZATION — COPY-PASTE PACK (CLIENT-SIDE TRANSITION)",
+        f"Generated: {now_str} | Corpus: {keyword_dict['corpus_summary']['total_jds']} live JDs "
+        f"({keyword_dict['corpus_summary']['elsevier_jds']} Elsevier, 1.5x weighted)",
+        "PRIVACY NOTE: Phone number intentionally omitted. All claims grounded in",
+        "verified facts from your attached PDFs (35+ Elsevier journals, 50+ MS/day,",
+        "1,000+ MS/month, 1–2 day SLAs, 60-min closed-task turnaround, 8-member account).",
+        "================================================================================",
+        "",
+        "--------------------------------------------------------------------------------",
+        "1. LINKEDIN HEADLINE (MAX 220 CHARS)",
+        "--------------------------------------------------------------------------------",
+        f"Option A ({len(li_headline)}/220 chars — Publisher-Side Target Framing):",
+        li_headline,
+        "",
+        f"Option B ({len(li_headline_alt)}/220 chars — Transition Framing):",
+        li_headline_alt,
+        "",
+        "--------------------------------------------------------------------------------",
+        "2. LINKEDIN ABOUT SECTION",
+        "--------------------------------------------------------------------------------",
+        "Publishing Operations & Journal Administration specialist with 5+ years in STM",
+        "publishing at TNQ Technologies (a Lumina Datamatics company), managing end-to-end",
+        "administration across a portfolio of 35+ Elsevier STM journals (50+ manuscripts/day;",
+        "1,000+ monthly) inside strict 1–2 day SLAs.",
+        "",
+        "Every day, I serve as the operational counterpart to UK/US Elsevier Journal Managers,",
+        "editors, and authors—bridging editorial policy, open access/APC compliance, metadata",
+        "integrity, and downstream production delivery. As Senior Administrator on an 8-member",
+        "account (25–30 person delivery unit) and backup to the Team Lead and Manager, I pair",
+        "hands-on Elsevier platform depth with service-delivery governance.",
+        "",
+        "CORE IMPACT & OWNERSHIP",
+        "• Portfolio & SLA Governance: Administer 35+ Elsevier STM journals in Elsevier PTS",
+        "  and EW Site, auditing 35–40 metadata and structural fields per manuscript, ensuring",
+        "  Journal Style Sheet (JSS) adherence, and triggering XML order generation for QC.",
+        "• Proof & Post-Completion Delivery: Manage author and editor proof corrections in",
+        "  Proof Central (including email-based corrections) and close internal post-completion",
+        "  requests (pagination, graphics, copyediting, QC, XML) within a 60-minute turnaround.",
+        "• Compliance & Open Access Support: Own embargo, release-hold, copyright, and license",
+        "  decisions at intake; resolve author/editor queries covering APC waivers, invoices,",
+        "  member discounts, privacy removals, and affiliation updates.",
+        "• Escalation & Stakeholder Leadership: Resolve color-charge, production, and",
+        "  post-publication escalations across Journal Managers, Research Support, Open Access",
+        "  (OAF), and internal production teams across UK/US/EU time zones.",
+        "• Continuity & Team Enablement: Mentor new joiners, approve live tasks, oversee",
+        "  pre-cut-off delivery readiness (4:30 AM IST UK/EU cut-off), and issue daily EOD",
+        "  status reports. Selected for alternate-hub deployment to Coimbatore for business",
+        "  continuity during an infrastructure disruption.",
+        "",
+        "RECOGNITION & EDUCATION",
+        "Long Service Award (5 Years, Dec 2026) | Star Performer Award (#1 Associate, May 2023)",
+        "MBA, Business Administration (Pursuing, 2026–2028) & BCA, Computer Science —",
+        "Madurai Kamaraj University",
+        "",
+        "OPEN TO",
+        "Journal Manager, Publishing Operations, Editorial Office Coordinator, and Production",
+        "Editor roles (Remote, Hybrid, or Onsite — Chennai / India) where deep production-side",
+        "mastery strengthens publisher-side ownership.",
+        "",
+        "Portfolio: https://jeevansurya-s.github.io",
+        "",
+        "--------------------------------------------------------------------------------",
+        "3. LINKEDIN SKILLS LIST (TOP 50 RANKED — PIN FIRST 3)",
+        "--------------------------------------------------------------------------------",
+    ]
+    for i, skill in enumerate(top50_skills, 1):
+        pin = "  [PIN]" if i <= 3 else ""
+        lines.append(f"{i:2d}. {skill}{pin}")
+
+    lines.extend([
+        "",
+        "NOTE — HIGH-FREQUENCY MARKET TERMS TO ADD ONLY IF YOU HAVE GENUINE EXPOSURE:",
+        "(Never claim tools you have not used; list 'familiarity with' in cover notes or learn via",
+        "COPE/ALPSP/vendor free webinars before adding.)",
+        ", ".join(optional_unique[:16]),
+        "",
+        "--------------------------------------------------------------------------------",
+        "4. EXPERIENCE BULLET UPGRADES (VENDOR-TO-CLIENT REFRAME — FACTUAL, NO PADDING)",
+        "--------------------------------------------------------------------------------",
+        "Before (vendor-internal phrasing) -> After (publisher-side governance phrasing):",
+        "",
+        "1) Portfolio & Throughput:",
+        "   - Govern end-to-end production administration for a 35+ Elsevier STM journal",
+        "     portfolio (50+ manuscripts/day; 1,000+/month) against 1–2 day contractual SLAs,",
+        "     maintaining metadata integrity across 35–40 structural fields per article in",
+        "     Elsevier PTS and triggering XML conversion orders for downstream QC.",
+        "",
+        "2) Stakeholder & Open Access:",
+        "   - Serve as daily operational partner to UK/US Elsevier Journal Managers, academic",
+        "     editors, and corresponding authors—resolving editorial queries, missing assets,",
+        "     APC waivers, member discounts, invoices, and Open Access (OAF) inquiries.",
+        "",
+        "3) Compliance & Policy:",
+        "   - Enforce publisher policy compliance prior to production release by executing",
+        "     embargo, release-hold, copyright, license, and special-instruction controls.",
+        "",
+        "4) Cut-Off & Queue Governance (replaces 'audited 8 team logins' / 'night shifts'):",
+        "   - Across 2.5+ years of UK/US/EU time-zone aligned operations, governed pre-cut-off",
+        "     delivery readiness (4:30 AM IST) across an 8-member account (25–30 person unit),",
+        "     closing same-day pending queues, logging escalations, and delivering EOD KPI",
+        "     status reports to leadership.",
+        "",
+        "5) Metric Placeholder To Fill From Your Real Records (DO NOT GUESS):",
+        "   - [FILL ACTUAL %] e.g. 'Sustained ___% on-time SLA adherence and ___% first-pass",
+        "     metadata accuracy across 1,000+ monthly manuscripts.'",
+        "",
+        "--------------------------------------------------------------------------------",
+        f"5. NAUKRI RESUME HEADLINE ({len(naukri_headline)}/250 CHARS)",
+        "--------------------------------------------------------------------------------",
+        naukri_headline,
+        "",
+        "--------------------------------------------------------------------------------",
+        "6. NAUKRI KEY SKILLS (50 COMMA-SEPARATED ATS TERMS — MAX CAP)",
+        "--------------------------------------------------------------------------------",
+        ", ".join(naukri_key_skills),
+        "",
+        "--------------------------------------------------------------------------------",
+        "7. NAUKRI PROFILE SUMMARY",
+        "--------------------------------------------------------------------------------",
+        "Journal Management & STM Publishing Operations professional with 5+ years at TNQ",
+        "Technologies (TNQTech, a Lumina Datamatics company), overseeing 35+ Elsevier STM",
+        "journals (50+ manuscripts/day; 1,000+/month) within 1–2 day SLAs and 60-minute",
+        "turnaround on closed-task internal requests. Star Performer Award (#1 Associate, 2023)",
+        "& 5-Year Long Service Award (Dec 2026).",
+        "- Platforms & Workflows: Elsevier PTS, EW Site, Proof Central, XML order generation,",
+        "  Journal Style Sheets (JSS), issue mapping, pagination & copyediting coordination.",
+        "- Governance & Compliance: 35–40 metadata fields audited per manuscript; embargo,",
+        "  release-hold, copyright, license, APC waiver & Open Access (OAF) query resolution.",
+        "- Stakeholder & Team Leadership: Daily partner to UK/US Journal Managers, editors,",
+        "  and authors; Senior Administrator on 8-member account, Team Lead/Manager backup,",
+        "  mentoring, EOD reporting, and business continuity deployment.",
+        "Education: BCA (Computer Science); MBA (Business Administration, pursuing 2026–2028).",
+        "Notice Period: 2 Months | Open to Remote, Hybrid, or Onsite roles.",
+        "",
+        "--------------------------------------------------------------------------------",
+        "8. RESUME CORE COMPETENCIES & ATS KEYWORD BANK",
+        "--------------------------------------------------------------------------------",
+        "• Journal & Publishing Operations: Journal Portfolio Management | Publishing",
+        "  Operations | Journal Administration | Editorial Office Support | Issue & Volume",
+        "  Mapping | SLA & TAT Governance | Business Continuity | SOP & Policy Compliance",
+        "• Production, Proofs & Metadata: Journal Production Workflows | Metadata Auditing",
+        "  (35–40 Fields) | QA / QC | Proof Central Corrections | XML Order Triggers |",
+        "  Journal Style Sheets (JSS) | Copyediting & Pagination Coordination | Color Graphics",
+        "• Open Access & Compliance: Embargo & Release-Hold Control | Copyright & License",
+        "  Compliance | Open Access (OAF) Queries | APC Waivers & Invoices | Privacy Removals",
+        "• Stakeholder & Leadership: UK/US Journal Manager Partnership | Author & Editor",
+        "  Support | Escalation Resolution | Team Mentoring | Live Task Approval | EOD KPI",
+        "  Reporting | Cross-Functional Coordination | Root Cause Analysis",
+        "• Platforms & Tools: Elsevier Production Tracking System (PTS) | Elsevier EW Site |",
+        "  Proof Central (PC) | Microsoft Excel, Word & PowerPoint | Adobe Acrobat",
+        "",
+        "================================================================================",
+        "TOP EMPIRICAL MISSING KEYWORDS DETECTED IN LIVE SCRAPED JDs (STUDY / PREP AREAS)",
+        "================================================================================",
+    ])
+    for i, m in enumerate(resume_audit["missing_high_priority"][:20], 1):
+        lines.append(
+            f"{i:2d}. {m['term']}  [Bucket: {m['bucket']} | Seen in {m['raw_jd_count']} JDs | Elsevier: {m['elsevier_jd_count']} JDs]"
+        )
+
+    lines.append("")
+    return "\n".join(lines)
+
+
+def build_pdf_audit_report(
+    output_path: str | Path,
+    keyword_dict: dict[str, Any],
+    audits: list[dict[str, Any]],
+    portal_statuses: list[dict[str, Any]],
+) -> None:
+    """Render a clean, executive ReportLab diagnostic PDF."""
+    out = Path(output_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    doc = SimpleDocTemplate(
+        str(out),
+        pagesize=A4,
+        leftMargin=14 * mm,
+        rightMargin=14 * mm,
+        topMargin=12 * mm,
+        bottomMargin=12 * mm,
+        title="STM Publishing Profile Audit Report",
+    )
+
+    styles = getSampleStyleSheet()
+    ink = colors.HexColor("#0F172A")
+    teal = colors.HexColor("#0F766E")
+    slate = colors.HexColor("#475569")
+    soft_bg = colors.HexColor("#F1F5F9")
+    accent_bg = colors.HexColor("#CCFBF1")
+    border_col = colors.HexColor("#CBD5E1")
+
+    h1 = ParagraphStyle("H1", parent=styles["Heading1"], fontSize=17, textColor=ink, spaceAfter=3)
+    subtitle = ParagraphStyle("Sub", parent=styles["Normal"], fontSize=9, textColor=slate, spaceAfter=8)
+    h2 = ParagraphStyle("H2", parent=styles["Heading2"], fontSize=12, textColor=teal, spaceBefore=9, spaceAfter=4)
+    h3 = ParagraphStyle("H3", parent=styles["Heading3"], fontSize=10, textColor=ink, spaceBefore=7, spaceAfter=2.5)
+    body = ParagraphStyle("Body", parent=styles["Normal"], fontSize=8.4, leading=11.6, textColor=ink, spaceAfter=2)
+    bullet = ParagraphStyle("Bullet", parent=body, leftIndent=11, bulletIndent=3, spaceAfter=2)
+    small = ParagraphStyle("Small", parent=styles["Normal"], fontSize=7.5, leading=10, textColor=slate)
+
+    elems: list[Any] = []
+    cs = keyword_dict.get("corpus_summary", {})
+    now_str = datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M UTC")
+
+    elems.append(Paragraph("STM Publishing ATS &amp; Profile Diagnostic Report", h1))
+    elems.append(
+        Paragraph(
+            f"Generated {now_str} &nbsp;|&nbsp; Corpus: <b>{cs.get('total_jds', 0)}</b> public STM JDs "
+            f"(<b>{cs.get('elsevier_jds', 0)}</b> Elsevier JDs, weighted 1.5x) &nbsp;|&nbsp; Privacy: Phone numbers redacted",
+            subtitle,
+        )
+    )
+    elems.append(HRFlowable(width="100%", thickness=1, color=teal, spaceAfter=6))
+
+    # 1. Executive Scorecard Table
+    elems.append(Paragraph("1. Executive ATS Coverage Scorecard", h2))
+    rows = [["Document", "Pages / Words", "Overall ATS %", "Elsevier ATS %", "Terms Matched", "Structural Flags"]]
+    for a in audits:
+        els_disp = f"{a['elsevier_ats_coverage_pct']}%" if a["elsevier_ats_coverage_pct"] is not None else "N/A"
+        rows.append([
+            Paragraph(f"<b>{a['doc_label']}</b><br/><font size=7 color='#64748B'>{a['file_name']}</font>", body),
+            f"{a['pages']}p / {a['word_count']}w",
+            f"{a['overall_ats_coverage_pct']}%",
+            els_disp,
+            f"{a['matched_count']} / {a['evaluated_market_terms']}",
+            str(len(a["structural_diagnostics"].get("structural_issues", []))),
+        ])
+    t = Table(rows, colWidths=[58 * mm, 24 * mm, 24 * mm, 26 * mm, 26 * mm, 24 * mm], repeatRows=1)
+    t.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), ink),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+        ("FONTSIZE", (0, 0), (-1, -1), 8),
+        ("ALIGN", (1, 0), (-1, -1), "CENTER"),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, soft_bg]),
+        ("GRID", (0, 0), (-1, -1), 0.4, border_col),
+        ("TOPPADDING", (0, 0), (-1, -1), 4),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+    ]))
+    elems.append(t)
+    elems.append(Spacer(1, 4))
+
+    # 2. 4-Bucket Coverage Comparison
+    elems.append(Paragraph("2. Coverage by Functional Keyword Bucket", h2))
+    b_rows = [["Keyword Bucket"] + [a["doc_label"] for a in audits]]
+    for b_key, b_label in BUCKET_LABELS.items():
+        b_rows.append(
+            [b_label]
+            + [
+                f"{a['bucket_coverage'][b_key]['coverage_pct']}% ({a['bucket_coverage'][b_key]['matched_count']}/{a['bucket_coverage'][b_key]['total_count']})"
+                for a in audits
+            ]
+        )
+    bt = Table(b_rows, colWidths=[64 * mm] + [int(118 / max(1, len(audits))) * mm] * len(audits), repeatRows=1)
+    bt.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), teal),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+        ("FONTSIZE", (0, 0), (-1, -1), 7.9),
+        ("ALIGN", (1, 0), (-1, -1), "CENTER"),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, soft_bg]),
+        ("GRID", (0, 0), (-1, -1), 0.4, border_col),
+        ("TOPPADDING", (0, 0), (-1, -1), 3.8),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3.8),
+    ]))
+    elems.append(bt)
+
+    # 3. Top Missing Weighted Keywords (Market + Elsevier)
+    elems.append(Paragraph("3. Top 15 Missing High-Impact Keywords (Resume Benchmark)", h2))
+    resume_a = next((a for a in audits if a["doc_key"] == "resume"), audits[0])
+    miss_rows = [["#", "Keyword / Phrase", "Bucket", "All JDs", "Elsevier JDs", "Impact"]]
+    for idx, m in enumerate(resume_a["missing_high_priority"][:15], 1):
+        miss_rows.append([
+            str(idx),
+            m["term"],
+            m["bucket"].replace(" & Role Phrases", "").replace(" Skill Sets", ""),
+            f"{m['raw_jd_count']} ({m['df_percent']}%)",
+            str(m["elsevier_jd_count"]),
+            f"{m['impact_score']:.1f}",
+        ])
+    mt = Table(miss_rows, colWidths=[8 * mm, 48 * mm, 54 * mm, 26 * mm, 25 * mm, 21 * mm], repeatRows=1)
+    mt.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), ink),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+        ("FONTSIZE", (0, 0), (-1, -1), 7.6),
+        ("ALIGN", (0, 0), (0, -1), "CENTER"),
+        ("ALIGN", (3, 0), (-1, -1), "CENTER"),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, soft_bg]),
+        ("GRID", (0, 0), (-1, -1), 0.4, border_col),
+        ("TOPPADDING", (0, 0), (-1, -1), 3),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+    ]))
+    elems.append(mt)
+
+    elems.append(PageBreak())
+
+    # 4. Per-Document Detailed Diagnostics
+    elems.append(Paragraph("4. Document-by-Document Diagnostics &amp; Vendor-to-Client Gaps", h2))
+    for a in audits:
+        elems.append(Paragraph(f"{a['doc_label']} ({a['file_name']})", h3))
+        st = a["structural_diagnostics"]
+        els_disp = f"{a['elsevier_ats_coverage_pct']}%" if a["elsevier_ats_coverage_pct"] is not None else "N/A"
+        elems.append(
+            Paragraph(
+                f"Overall ATS: <b>{a['overall_ats_coverage_pct']}%</b> &nbsp;|&nbsp; "
+                f"Elsevier ATS: <b>{els_disp}</b> &nbsp;|&nbsp; "
+                f"Quantified metrics: <b>{st.get('quantified_metrics_count', 0)}</b> &nbsp;|&nbsp; "
+                f"% KPIs: <b>{st.get('percentage_metrics_count', 0)}</b> &nbsp;|&nbsp; "
+                f"SLA/TAT mentions: <b>{st.get('sla_mentions_count', 0)}</b>",
+                small,
+            )
+        )
+        elems.append(Paragraph("<b>Weak / Vendor-Centric Phrasing Flags:</b>", body))
+        for flag in a["weak_or_vendor_centric_flags"] or ["No major vendor-jargon traps detected."]:
+            elems.append(Paragraph(f"• {flag}", bullet))
+        elems.append(Paragraph("<b>Structural Gaps:</b>", body))
+        for iss in st.get("structural_issues", []) or ["No structural gaps flagged."]:
+            elems.append(Paragraph(f"• {iss}", bullet))
+        els_m = ", ".join(x["term"] for x in a["elsevier_top_missing"][:10])
+        if els_m:
+            elems.append(Paragraph(f"<b>Top Missing Elsevier Terms:</b> <font color='#B45309'>{els_m}</font>", body))
+        elems.append(Spacer(1, 5))
+
+    # 5. Prioritized Action Plan
+    elems.append(Paragraph("5. Prioritized Vendor-to-Client Action Plan", h2))
+    actions = [
+        "<b>Priority 1 — Add % SLA &amp; Quality Outcomes (Verified Only):</b> Pair '50+ MS/day' and '1–2 day SLAs' with real adherence/accuracy percentages pulled from your TNQ EOD logs (never guess numbers).",
+        "<b>Priority 2 — Bridge the Peer Review &amp; Editorial Office Vocabulary Gap:</b> In summaries and interview prep, clarify your upstream interface with Journal Managers, editors, and peer-review teams—and consider free COPE / ALPSP / Elsevier Researcher Academy modules before adding 'COPE' or 'Editorial Manager' to skills.",
+        "<b>Priority 3 — Reframe Vendor Tasks into Publisher Governance:</b> Replace 'audit all 8 team logins' and 'night shifts' with 'pre-cut-off delivery queue governance (4:30 AM IST)' and 'UK/US/EU time-zone aligned global operations'.",
+        "<b>Priority 4 — Max Out Naukri &amp; LinkedIn Search Slots:</b> Expand Naukri Headline closer to 250 chars, populate all 50 Naukri Key Skills (using the copy-paste pack), and grow LinkedIn Skills from 31 to 50 ranked terms.",
+        "<b>Priority 5 — Protect Privacy on Public GitHub:</b> Keep the NO-phone resume on GitHub Pages/LinkedIn Featured, and keep inputs/my_profiles/ gitignored.",
+    ]
+    for act in actions:
+        elems.append(Paragraph(f"• {act}", bullet))
+
+    # 6. Portal Scrape Telemetry
+    elems.append(Paragraph("6. Public Career Portal Crawl Telemetry", h2))
+    p_rows = [["Company", "Side", "Adapter", "Status", "Raw / Fetched", "Notes"]]
+    for ps in portal_statuses:
+        p_rows.append([
+            ps.get("company", ""),
+            ps.get("side", ""),
+            ps.get("adapter", ""),
+            ps.get("status", ""),
+            f"{ps.get('raw_listings', 0)} / {ps.get('details_fetched', 0)}",
+            Paragraph((ps.get("note") or "")[:110], small),
+        ])
+    pt = Table(p_rows, colWidths=[34 * mm, 24 * mm, 24 * mm, 20 * mm, 20 * mm, 56 * mm], repeatRows=1)
+    pt.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), accent_bg),
+        ("TEXTCOLOR", (0, 0), (-1, 0), ink),
+        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+        ("FONTSIZE", (0, 0), (-1, -1), 7.2),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, soft_bg]),
+        ("GRID", (0, 0), (-1, -1), 0.35, border_col),
+        ("TOPPADDING", (0, 0), (-1, -1), 3),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+    ]))
+    elems.append(pt)
+
+    doc.build(elems)

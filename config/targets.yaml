@@ -1,0 +1,502 @@
+settings:
+  min_delay_seconds: 2.0
+  cache_ttl_hours: 12
+  request_timeout_seconds: 20
+  # How many full JD pages per portal to fetch in script1 (corpus building)
+  max_jd_fetches_per_company: 35
+  # How many matching/candidate full JDs per portal to fetch in script2 (live tracker)
+  max_live_jd_fetches_per_company: 45
+  # Maximum posting age (days) for active-only filtering; null/missing posted date kept if listed live
+  max_posting_age_days: 120
+
+target_locations:
+  country: "India"
+  cities:
+    - "Chennai"
+    - "Puducherry"
+    - "Pondicherry"
+    - "Madurai"
+    - "Bengaluru"
+    - "Bangalore"
+    - "Pune"
+    - "Noida"
+    - "Gurugram"
+    - "Gurgaon"
+    - "Hyderabad"
+    - "Mumbai"
+    - "New Delhi"
+    - "Delhi"
+    - "Delhi/NCR"
+    - "Coimbatore"
+  work_modes:
+    - "Remote"
+    - "Hybrid"
+    - "Work from home"
+    - "WFH"
+  # Also keep global/UK/US remote STM publisher roles if explicitly remote? False keeps strictly India target.
+  include_global_corpus_for_script1: true
+
+# Sanitized baseline candidate profile (NO phone, email, or personal identifiers).
+# Used ONLY as fallback in CI/GitHub Actions when inputs/my_profiles/resume.pdf is absent.
+fallback_candidate_profile:
+  experience_years: 5
+  current_title: "Senior Associate – Journal Administration"
+  current_side: "Vendor"
+  target_roles:
+    - "Journal Manager"
+    - "Publishing Operations Manager"
+    - "Journal Operations Specialist"
+    - "Journals Project Manager"
+    - "Editorial Coordinator"
+    - "Production Editor"
+  skills:
+    - "journal administration"
+    - "journal management"
+    - "publishing operations"
+    - "stm publishing"
+    - "scholarly publishing"
+    - "elsevier pts"
+    - "production tracking system"
+    - "ew site"
+    - "proof central"
+    - "journal style sheets"
+    - "jss"
+    - "xml order generation"
+    - "xml workflows"
+    - "metadata validation"
+    - "metadata management"
+    - "metadata audit"
+    - "manuscript intake"
+    - "manuscript management"
+    - "quality assurance"
+    - "quality control"
+    - "sla management"
+    - "service level agreement"
+    - "embargo"
+    - "release-hold"
+    - "license compliance"
+    - "copyright compliance"
+    - "apc waivers"
+    - "open access"
+    - "oaf"
+    - "author support"
+    - "editor query resolution"
+    - "journal manager coordination"
+    - "stakeholder management"
+    - "escalation management"
+    - "color graphics verification"
+    - "pagination"
+    - "copyediting"
+    - "language editing"
+    - "issue mapping"
+    - "proof corrections"
+    - "post-publication"
+    - "team leadership"
+    - "mentoring"
+    - "eod status reporting"
+    - "business continuity"
+    - "microsoft excel"
+    - "microsoft word"
+    - "powerpoint"
+    - "adobe acrobat"
+    - "uk/us time zone"
+
+companies:
+  # Tier 1 — Client-Side Publishers (Vendor-to-Client target)
+  - name: "Elsevier"
+    aliases: ["RELX", "Elsevier India"]
+    tier: 1
+    side: "Client Publisher"
+    priority: 1
+    weight: 1.5
+    adapter: "workday_cxs"
+    portal_url: "https://relx.wd3.myworkdayjobs.com/ElsevierJobs"
+    workday:
+      base_url: "https://relx.wd3.myworkdayjobs.com"
+      tenant: "relx"
+      site: "ElsevierJobs"
+      search_queries:
+        - "India"
+        - "journal"
+        - "publishing"
+        - "editorial"
+        - "peer review"
+        - "manuscript"
+        - "production editor"
+
+  - name: "Springer Nature"
+    aliases: ["Springer", "Nature Portfolio", "BMC"]
+    tier: 1
+    side: "Client Publisher"
+    priority: 2
+    weight: 1.2
+    adapter: "workday_cxs"
+    portal_url: "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers"
+    workday:
+      base_url: "https://springernature.wd3.myworkdayjobs.com"
+      tenant: "springernature"
+      site: "SpringerNatureCareers"
+      search_queries:
+        - "India"
+        - "journal"
+        - "editorial"
+        - "peer review"
+        - "production"
+        - "publishing"
+        - "manuscript"
+
+  - name: "Wiley"
+    aliases: ["John Wiley", "Wiley India"]
+    tier: 1
+    side: "Client Publisher"
+    priority: 3
+    weight: 1.2
+    adapter: "workday_cxs"
+    portal_url: "https://wiley.wd1.myworkdayjobs.com/en-US/wiley_careers"
+    workday:
+      base_url: "https://wiley.wd1.myworkdayjobs.com"
+      tenant: "wiley"
+      site: "wiley_careers"
+      search_queries:
+        - "journal"
+        - "editorial"
+        - "peer review"
+        - "publishing"
+        - "production"
+
+  - name: "SAGE Publishing"
+    aliases: ["Sage", "SAGE India"]
+    tier: 1
+    side: "Client Publisher"
+    priority: 4
+    weight: 1.1
+    adapter: "teamtailor_rss"
+    portal_url: "https://careers.sagepub.com/jobs"
+    rss_url: "https://careers.sagepub.com/jobs.rss"
+
+  - name: "Emerald Publishing"
+    aliases: ["Emerald", "Emerald Group Publishing"]
+    tier: 1
+    side: "Client Publisher"
+    priority: 5
+    weight: 1.1
+    adapter: "generic_html"
+    portal_url: "https://www.emerald.com/about-us/pages/start-your-new-chapter"
+    notes: "Cloudflare/WAF may return HTTP 403 from automated clients; logged cleanly without bypass."
+
+  # Tier 2 — STM Publishing Vendors
+  - name: "TNQ Technologies"
+    aliases: ["TNQ", "TNQTech", "TNQ Books and Journals"]
+    tier: 2
+    side: "Vendor"
+    priority: 6
+    weight: 1.0
+    adapter: "tnq_html"
+    portal_url: "https://tnqtech.com/careers/open-positions/"
+    extra_urls:
+      - "https://tnqtech.com/job-openings/"
+
+  - name: "Straive"
+    aliases: ["SPi Global", "SPi", "Straive India"]
+    tier: 2
+    side: "Vendor"
+    priority: 7
+    weight: 1.0
+    adapter: "straive_html"
+    portal_url: "https://www.straive.com/careers/job-postings/"
+    notes: "Public listing table with job-description?id= detail pages."
+
+  - name: "Newgen KnowledgeWorks"
+    aliases: ["Newgen", "Newgen Imaging"]
+    tier: 2
+    side: "Vendor"
+    priority: 8
+    weight: 1.0
+    adapter: "generic_html"
+    portal_url: "https://www.newgen.co/careers-home.php"
+    notes: "SiteGround CAPTCHA challenge detected; never bypassed."
+
+  - name: "Integra Software Services"
+    aliases: ["Integra", "Integra NXT"]
+    tier: 2
+    side: "Vendor"
+    priority: 9
+    weight: 1.0
+    adapter: "generic_html"
+    portal_url: "https://integranxt.com/career/"
+    ats_url: "https://careers-integra.peoplestrong.com/home"
+    notes: "Links to PeopleStrong SPA which renders client-side / currently returns 404 on direct GET."
+
+  - name: "Macmillan"
+    aliases: ["Macmillan Publishers India", "Macmillan Education India"]
+    tier: 2
+    side: "Vendor"
+    priority: 10
+    weight: 1.0
+    adapter: "generic_html"
+    portal_url: "https://macmillaneducation.in/careers/"
+    notes: "Part of Springer Nature Group for many India roles; standalone site may return HTTP 403."
+
+  - name: "diacriTech"
+    aliases: ["diacriTech Technologies", "Lumina Datamatics"]
+    tier: 2
+    side: "Vendor"
+    priority: 11
+    weight: 1.0
+    adapter: "generic_html"
+    portal_url: "https://www.luminadatamatics.com/careers/join-us/"
+    notes: "diacritech.com redirects to parent Lumina Datamatics; TLS check strictly enforced."
+
+  - name: "Chennai Publishing Services"
+    aliases: ["CPS", "Chennai Publishing Services Pvt Ltd"]
+    tier: 2
+    side: "Vendor"
+    priority: 12
+    weight: 1.0
+    adapter: "generic_html"
+    portal_url: "https://chennaipublishing.com/"
+    notes: "No public job-listings feed currently exposed on website."
+
+# Functional STM Role Matching Configuration
+role_archetypes:
+  - phrase: "journal manager"
+    weight: 12
+  - phrase: "peer review coordinator"
+    weight: 12
+  - phrase: "journals project manager"
+    weight: 12
+  - phrase: "journal project manager"
+    weight: 12
+  - phrase: "managing editor"
+    weight: 11
+  - phrase: "editorial office manager"
+    weight: 12
+  - phrase: "editorial coordinator"
+    weight: 11
+  - phrase: "peer review associate"
+    weight: 11
+  - phrase: "manuscript coordinator"
+    weight: 11
+  - phrase: "production editor"
+    weight: 11
+  - phrase: "publishing operations"
+    weight: 12
+  - phrase: "journal operations"
+    weight: 12
+  - phrase: "journal administrator"
+    weight: 12
+  - phrase: "journal administration"
+    weight: 12
+  - phrase: "publishing editor"
+    weight: 10
+  - phrase: "associate editor"
+    weight: 8
+  - phrase: "senior editor"
+    weight: 8
+  - phrase: "editorial manager"
+    weight: 9
+  - phrase: "editorial assistant"
+    weight: 9
+  - phrase: "production coordinator"
+    weight: 10
+  - phrase: "production manager"
+    weight: 9
+  - phrase: "project manager"
+    weight: 5
+  - phrase: "copy editor"
+    weight: 7
+  - phrase: "copyeditor"
+    weight: 7
+  - phrase: "language editor"
+    weight: 7
+  - phrase: "proofreader"
+    weight: 6
+  - phrase: "content specialist"
+    weight: 5
+  - phrase: "journals"
+    weight: 4
+  - phrase: "editorial"
+    weight: 4
+  - phrase: "publishing"
+    weight: 4
+
+functional_inclusion_signals:
+  - phrase: "peer review"
+    weight: 10
+  - phrase: "manuscript tracking"
+    weight: 10
+  - phrase: "manuscript"
+    weight: 6
+  - phrase: "editorial manager"
+    weight: 10
+  - phrase: "scholarone"
+    weight: 10
+  - phrase: "evise"
+    weight: 9
+  - phrase: "production tracking system"
+    weight: 9
+  - phrase: "elsevier pts"
+    weight: 10
+  - phrase: "proof central"
+    weight: 9
+  - phrase: "journal production"
+    weight: 10
+  - phrase: "stm publishing"
+    weight: 10
+  - phrase: "scholarly publishing"
+    weight: 9
+  - phrase: "academic publishing"
+    weight: 8
+  - phrase: "xml"
+    weight: 6
+  - phrase: "jats"
+    weight: 9
+  - phrase: "typesetting"
+    weight: 8
+  - phrase: "copyediting"
+    weight: 8
+  - phrase: "copy editing"
+    weight: 8
+  - phrase: "author correspondence"
+    weight: 8
+  - phrase: "reviewer"
+    weight: 7
+  - phrase: "editorial office"
+    weight: 9
+  - phrase: "editorial board"
+    weight: 7
+  - phrase: "special issue"
+    weight: 7
+  - phrase: "sla"
+    weight: 7
+  - phrase: "tat"
+    weight: 6
+  - phrase: "turnaround"
+    weight: 5
+  - phrase: "issue compilation"
+    weight: 8
+  - phrase: "volume"
+    weight: 4
+  - phrase: "vendor management"
+    weight: 8
+  - phrase: "supplier management"
+    weight: 8
+  - phrase: "open access"
+    weight: 9
+  - phrase: "apc"
+    weight: 7
+  - phrase: "article processing charge"
+    weight: 8
+  - phrase: "cope"
+    weight: 9
+  - phrase: "publication ethics"
+    weight: 9
+  - phrase: "research integrity"
+    weight: 9
+  - phrase: "proofing"
+    weight: 8
+  - phrase: "galley"
+    weight: 8
+  - phrase: "proofreading"
+    weight: 7
+  - phrase: "metadata"
+    weight: 7
+  - phrase: "doi"
+    weight: 7
+  - phrase: "orcid"
+    weight: 7
+  - phrase: "embargo"
+    weight: 7
+  - phrase: "copyright"
+    weight: 6
+  - phrase: "license"
+    weight: 5
+  - phrase: "licensing"
+    weight: 6
+  - phrase: "journal style"
+    weight: 7
+  - phrase: "pagination"
+    weight: 7
+  - phrase: "latex"
+    weight: 7
+  - phrase: "editorial workflow"
+    weight: 9
+  - phrase: "publishing workflow"
+    weight: 9
+  - phrase: "production workflow"
+    weight: 9
+  - phrase: "journal"
+    weight: 5
+  - phrase: "scientific"
+    weight: 4
+  - phrase: "researcher"
+    weight: 4
+  - phrase: "society"
+    weight: 5
+
+# Hard negative filters — applied to job TITLE (and strict exclusions on non-publishing functions)
+negative_title_patterns:
+  - "\\bintern\\b"
+  - "\\binternship\\b"
+  - "\\btrainee\\b"
+  - "\\bfresher\\b"
+  - "\\bapprentice\\b"
+  - "\\bsoftware engineer\\b"
+  - "\\bsoftware developer\\b"
+  - "\\bdeveloper\\b"
+  - "\\bfull[\\s-]?stack\\b"
+  - "\\bback[\\s-]?end\\b"
+  - "\\bfront[\\s-]?end\\b"
+  - "\\bjava\\b"
+  - "\\bpython\\b"
+  - "\\bphp\\b"
+  - "\\bdevops\\b"
+  - "\\bsre\\b"
+  - "\\bcloud engineer\\b"
+  - "\\bdata engineer\\b"
+  - "\\bmachine learning\\b"
+  - "\\bml engineer\\b"
+  - "\\bqa automation\\b"
+  - "\\bsales\\b"
+  - "\\bbusiness development\\b"
+  - "\\baccount executive\\b"
+  - "\\baccount manager\\b"
+  - "\\bfinance\\b"
+  - "\\bfinancial\\b"
+  - "\\baccounts payable\\b"
+  - "\\baccounts receivable\\b"
+  - "\\baccountant\\b"
+  - "\\btax\\b"
+  - "\\baudit manager\\b"
+  - "\\bpayroll\\b"
+  - "\\btreasury\\b"
+  - "\\bhr\\b"
+  - "\\bhuman resources\\b"
+  - "\\brecruiter\\b"
+  - "\\btalent acquisition\\b"
+  - "\\bmarketing\\b"
+  - "\\bseo\\b"
+  - "\\blegal\\b"
+  - "\\bcounsel\\b"
+  - "\\battorney\\b"
+  - "\\bmedical writer\\b"
+  - "\\bscientific writer\\b"
+  - "\\bgraphic designer\\b"
+  - "\\bui/ux\\b"
+  - "\\bui designer\\b"
+  - "\\bfreelance\\b"
+  - "\\bdata technician\\b"
+  - "\\bcustomer service representative\\b"
+  - "\\bvoice process\\b"
+  - "\\bprocurement\\b"
+  - "\\bfacilities\\b"
+  - "\\bsecurity engineer\\b"
+  - "\\bnetwork engineer\\b"
+  - "\\bsystem administrator\\b"
+  - "\\bsap\\b"
+  - "\\bworkday\\b"
+  - "\\bsalesforce\\b"
+  - "\\bcredit controller\\b"
+  - "\\bcollections\\b"
+  - "\\bbilling\\b"
+  - "\\bcheminformatics\\b"

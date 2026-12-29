@@ -1,0 +1,30 @@
+# Candidate PII / private PDFs — NEVER commit phone numbers or personal docs
+inputs/my_profiles/*.pdf
+!inputs/my_profiles/.gitkeep
+
+# Generated local caches & raw scrape corpora
+data/cache/
+data/*.tmp
+
+# Personal audit outputs (may reference candidate profile specifics)
+outputs/profile_audit_report.pdf
+outputs/profile_optimization_copy_paste.txt
+# Keep structured public-safe feeds tracked
+!docs/data/active_jobs.json
+!outputs/active_jobs.csv
+!outputs/ats_keyword_dictionary.json
+
+# Python / tests
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

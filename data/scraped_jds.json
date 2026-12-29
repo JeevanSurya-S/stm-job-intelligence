@@ -1,0 +1,1169 @@
+{
+  "generated_at": "2026-12-29T14:49:21.009383+00:00",
+  "total_jds": 34,
+  "http_stats": {
+    "live_requests": 20,
+    "cache_hits": 33,
+    "min_delay_seconds": 2.0
+  },
+  "portal_statuses": [
+    {
+      "company": "Elsevier",
+      "side": "Client Publisher",
+      "adapter": "workday_cxs",
+      "portal_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs",
+      "status": "ok",
+      "raw_listings": 96,
+      "details_fetched": 11,
+      "note": "HTTP 429 rate limited at https://relx.wd3.myworkdayjobs.com/wday/cxs/relx/ElsevierJobs/job/Pennsylvania/Commercial-Partnerships-Manager--Scientific-Technical-Medical-Journals--STMJ-_R121317",
+      "matched_after_filter": 11,
+      "corpus_jds_kept": 10
+    },
+    {
+      "company": "Springer Nature",
+      "side": "Client Publisher",
+      "adapter": "workday_cxs",
+      "portal_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers",
+      "status": "blocked",
+      "raw_listings": 0,
+      "details_fetched": 0,
+      "note": "HTTP 429 rate limited at https://springernature.wd3.myworkdayjobs.com/wday/cxs/springernature/SpringerNatureCareers/jobs",
+      "corpus_jds_kept": 0
+    },
+    {
+      "company": "Wiley",
+      "side": "Client Publisher",
+      "adapter": "workday_cxs",
+      "portal_url": "https://wiley.wd1.myworkdayjobs.com/en-US/wiley_careers",
+      "status": "blocked",
+      "raw_listings": 0,
+      "details_fetched": 0,
+      "note": "HTTP 429 rate limited at https://wiley.wd1.myworkdayjobs.com/wday/cxs/wiley/wiley_careers/jobs",
+      "corpus_jds_kept": 0
+    },
+    {
+      "company": "SAGE Publishing",
+      "side": "Client Publisher",
+      "adapter": "teamtailor_rss",
+      "portal_url": "https://careers.sagepub.com/jobs",
+      "status": "ok",
+      "raw_listings": 45,
+      "details_fetched": 12,
+      "note": "",
+      "matched_after_filter": 12,
+      "corpus_jds_kept": 11
+    },
+    {
+      "company": "Emerald Publishing",
+      "side": "Client Publisher",
+      "adapter": "generic_html",
+      "portal_url": "https://www.emerald.com/about-us/pages/start-your-new-chapter",
+      "status": "blocked",
+      "raw_listings": 0,
+      "details_fetched": 0,
+      "note": "HTTP 403 access denied / WAF protection at https://www.emerald.com/about-us/pages/start-your-new-chapter (Cloudflare/WAF may return HTTP 403 from automated clients; logged cleanly without bypass.)",
+      "corpus_jds_kept": 0
+    },
+    {
+      "company": "TNQ Technologies",
+      "side": "Vendor",
+      "adapter": "tnq_html",
+      "portal_url": "https://tnqtech.com/careers/open-positions/",
+      "status": "ok",
+      "raw_listings": 14,
+      "details_fetched": 2,
+      "note": "",
+      "matched_after_filter": 2,
+      "corpus_jds_kept": 2
+    },
+    {
+      "company": "Straive",
+      "side": "Vendor",
+      "adapter": "straive_html",
+      "portal_url": "https://www.straive.com/careers/job-postings/",
+      "status": "ok",
+      "raw_listings": 696,
+      "details_fetched": 12,
+      "note": "",
+      "matched_after_filter": 12,
+      "corpus_jds_kept": 11
+    },
+    {
+      "company": "Newgen KnowledgeWorks",
+      "side": "Vendor",
+      "adapter": "generic_html",
+      "portal_url": "https://www.newgen.co/careers-home.php",
+      "status": "blocked",
+      "raw_listings": 0,
+      "details_fetched": 0,
+      "note": "SiteGround anti-bot CAPTCHA gate at https://www.newgen.co/careers-home.php (SiteGround CAPTCHA challenge detected; never bypassed.)",
+      "corpus_jds_kept": 0
+    },
+    {
+      "company": "Integra Software Services",
+      "side": "Vendor",
+      "adapter": "generic_html",
+      "portal_url": "https://integranxt.com/career/",
+      "status": "no_public_feed",
+      "raw_listings": 0,
+      "details_fetched": 0,
+      "note": "Links to PeopleStrong SPA which renders client-side / currently returns 404 on direct GET.",
+      "corpus_jds_kept": 0
+    },
+    {
+      "company": "Macmillan",
+      "side": "Vendor",
+      "adapter": "generic_html",
+      "portal_url": "https://macmillaneducation.in/careers/",
+      "status": "blocked",
+      "raw_listings": 0,
+      "details_fetched": 0,
+      "note": "HTTP 403 access denied / WAF protection at https://macmillaneducation.in/careers/ (Part of Springer Nature Group for many India roles; standalone site may return HTTP 403.)",
+      "corpus_jds_kept": 0
+    },
+    {
+      "company": "diacriTech",
+      "side": "Vendor",
+      "adapter": "generic_html",
+      "portal_url": "https://www.luminadatamatics.com/careers/join-us/",
+      "status": "blocked",
+      "raw_listings": 0,
+      "details_fetched": 0,
+      "note": "Network/TLS error fetching https://www.luminadatamatics.com/careers/join-us/: HTTPSConnectionPool(host='www.luminadatamatics.com', port=443): Max retries exceeded with url: /careers/join-us/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)'))) (diacritech.com redirects to parent Lumina Datamatics; TLS check strictly enforced.)",
+      "corpus_jds_kept": 0
+    },
+    {
+      "company": "Chennai Publishing Services",
+      "side": "Vendor",
+      "adapter": "generic_html",
+      "portal_url": "https://chennaipublishing.com/",
+      "status": "no_public_feed",
+      "raw_listings": 0,
+      "details_fetched": 0,
+      "note": "No public job-listings feed currently exposed on website.",
+      "corpus_jds_kept": 0
+    }
+  ],
+  "jds": [
+    {
+      "company": "Elsevier",
+      "company_aliases": [
+        "RELX",
+        "Elsevier India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.5,
+      "title": "Journal Manager",
+      "location": "Exeter",
+      "work_mode": "Global",
+      "posted_raw": "2026-12-15",
+      "posted_date": "2026-12-15",
+      "age_days": 14,
+      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Exeter/Journal-Manager_R121477",
+      "department": "",
+      "description": "Journal Manager (12 Months FTC)\nDo you enjoy helping research reach the world through high-quality publishing processes?\nAre you excited by the opportunity to work with authors, reviewers, editors, and society partners to deliver an exceptional publishing experience?\nLocation: Exeter\nAbout our Team\nOur STMJ (Science, Technology, and Medical Journals) team publishes high-quality, peer-reviewed research that drives progress across scientific and medical disciplines. We collaborate closely with authors, editors, reviewers, and societies to ensure the integrity and impact of the published work. Through innovation in editorial workflows and publishing technology, we help global research communities discover, evaluate, and disseminate knowledge that advances science and improves lives.\nAbout the Role\nAs a Journal Manager, you will manage the end-to-end operational process of journal publication across a portfolio of journals. You will work closely with authors, reviewers, editors, and society partners to deliver a high-quality publishing experience, ensuring expectations are met for quality, accuracy, and timeliness.\nThis is a fast-paced role that combines relationship management, workflow optimisation, content delivery, and continuous improvement. You will play an important role in supporting successful publication outcomes while contributing to excellent customer satisfaction across the journal lifecycle.\nResponsibilities\nManage the end-to-end operational process of journal publication across a portfolio of journals\nDeliver an excellent experience for authors, reviewers, editors, and society partners\nEnsure publication expectations are met in terms of quality and timeliness\nOptimise editorial and production workflows to maximise customer satisfaction\nManage customer journeys and stakeholder relationships across assigned journals\nSupport effective content delivery and publication performance\nIdentify opportunities for process improvement and workflow efficiencies\nContribute to personal development, learning, and team success within a high-paced environment\nRequirements\nExperience demonstrating strong organisational and prioritisation skills\nAbility to build and maintain effective stakeholder relationships\nStrong problem-solving skills and a proactive approach to challenges\nAbility to manage multiple activities and deadlines in a fast-paced environment\nExcellent communication and collaboration skills\nExperience working with operational processes, workflows, or customer-focused services\nA continuous learning mindset and commitment to self-development\nAn agile mindset is advantageous\nApplicants must include a cover letter. This should clearly describe your interest in the role and how your skills, knowledge, and experience would contribute to the journal. Applications that do not include a cover letter will not be reviewed.\nWork in a Way That Works for You\nWe promote a healthy work/life balance across the organisation. We offer an appealing working prospect for our people. With numerous wellbeing initiatives, shared parental leave, study assistance, and sabbaticals, we will help you meet your immediate responsibilities and your long-term goals.\nWorking Pattern\nWorking flexible hours - flexing the times when you work in the day to help you fit everything in and work when you are the most productive.\nWe operate a hybrid working policy. We are office-based and request attendance in the office in Exeter one day per week. The office is open and available most days for staff who prefer to come in.\nAbout the Business\nA global leader in information and analytics, we help researchers and healthcare professionals advance science and improve health outcomes for the benefit of society. Building on our publishing heritage, we combine quality information and vast data sets with analytics to support visionary science and research, health education and interactive learning, as well as exceptional healthcare and clinical practice. At Elsevier, your work contributes to the world's grand challenges and a more sustainable future. We harness innovative technologies to support science and healthcare to partner for a better world.\n&#xa;&#xa;&#xa;&#xa;&#xa;&#xa;\nWe know your well-being and happiness are key to a long and successful career. We are delighted to offer country specific benefits. Click\nhere\nto access benefits specific to your location.\nWe are committed to providing a fair and accessible hiring process. If you have a disability or other need that requires accommodation or adjustment, please let us know by completing our\nApplicant Request Support Form\nor please contact 1-855-833-5120.\nCriminals may pose as recruiters asking for money or personal information. We never request money or banking details from job applicants. Learn more about spotting and avoiding scams\nhere\n.\nPlease read our\nCandidate Privacy Policy\n.\nWe are an equal opportunity employer: qualified applicants are considered for and treated during employment without regard to race, color, creed, religion, sex, national origin, citizenship status, disability status, protected veteran status, age, marital status, sexual orientation, gender identity, genetic information, or any other characteristic protected by law.\nUSA Job Seekers:\nEEO Know Your Rights\n.",
+      "source_adapter": "workday_cxs",
+      "source_portal": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs",
+      "functional_score": 66.0,
+      "matched_stm_signals": [
+        "journal manager",
+        "journals",
+        "editorial",
+        "publishing",
+        "journal",
+        "scientific",
+        "society"
+      ]
+    },
+    {
+      "company": "Elsevier",
+      "company_aliases": [
+        "RELX",
+        "Elsevier India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.5,
+      "title": "0926-IND-178 - Cheminformatics Expert",
+      "location": "India",
+      "work_mode": "Onsite/Unspecified",
+      "posted_raw": "2026-10-22",
+      "posted_date": "2026-10-22",
+      "age_days": 68,
+      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/India/XMLNAME-0926-IND-178---Cheminformatics-Expert_R119171-2",
+      "department": "",
+      "description": "Cheminformatics Expert\nDo you have a passion for cheminformatics and large-scale chemistry datasets that drive better scientific decisions?\nDo you enjoy developing automated checks and analytics to monitor and improve the performance of AI-driven content pipelines?\nAbout our Team: -\nOur team transforms scientific information into structured data and works closely with Data Science and Technology partners to design, train, and validate new AI‑driven search capabilities. Together, we contribute our expertise to deliver innovative solutions that enhance how chemistry knowledge is discovered.\nAbout the Role: -\nAs a Cheminformatics Expert, you will bring chemistry expertise together with quality assurance practices to ensure the accuracy of an automated pipeline that extracts substances, reactions and chemistry-related concepts from documents. You will evaluate extraction outputs, identify systematic errors, build high-quality test sets, and collaborate with Data Science and Technology partners to drive continuous improvement of the data we deliver.\nResponsibilities:\n-\nAnalysing large chemistry datasets to identify quality issues and opportunities to improve data extraction, enrichment, and structure.\nDeveloping automated workflows and tests to monitor and validate the accuracy of chemistry‑related content.\nCollaborating with Data Science, Product, and Technology partners to enhance data quality and enrichment processes.\nApplying coding and data analysis skills to design scalable solutions that improve reliability and consistency of scientific data.\nRequirements:\n-\nPHD in Chemistry and experience working with large‑scale chemistry datasets.\nExperience applying cheminformatics methods to evaluate and improve data quality.\nUnderstanding of major life science or chemistry information databases.\nAbility to build automated workflows to monitor and validate content quality (Python, Knime or similar)\nAbility to work collaboratively and communicate effectively with scientific and technical partners..\nWork in a way that works for you: -\nWe promote a healthy work/life balance across the organization. With an average length of service of 9 years, we are confident that we offer an appealing working prospect for our people. With numerous wellbeing initiatives, family leave and tuition reimbursement, we will help you meet your immediate responsibilities and long-term goals.\nWorking flexible hours - flexing the times when you work in the day to help you fit everything in and work when you are the most productive.\nWorking for you: -\nAt Elsevier, we know that your wellbeing and happiness are key to a long and successful career. These are some of the benefits we are delighted to offer:\nGroup Health Insurance Policy (covering self and family)\nGroup Life insurance/accident policy\nGenerous long-service awards\nNew Baby gift\nSubsidized food provided (applies to India- Chennai)\nCasual Leave, Sick Leave, Privilege Leave, Compassionate Leave, Special Sick Leave, Gazetted Public Holiday and Maternity/Paternity Leave\nFree Transport provided to and from the office (applies to India-Chennai)\nAbout Us:\n-\nA global leader in information and analytics, we help researchers and healthcare professionals advance science and improve health outcomes for the benefit of society. Building on our publishing heritage, we combine quality information and vast data sets with analytics to support visionary science and research, health education and interactive learning, as well as exceptional healthcare and clinical practice. At Elsevier, your work contributes to the world’s\n&#xa;&#xa;&#xa;&#xa;&#xa;&#xa;\nWe know your well-being and happiness are key to a long and successful career. We are delighted to offer country specific benefits. Click\nhere\nto access benefits specific to your location.\nWe are committed to providing a fair and accessible hiring process. If you have a disability or other need that requires accommodation or adjustment, please let us know by completing our\nApplicant Request Support Form\nor please contact 1-855-833-5120.\nCriminals may pose as recruiters asking for money or personal information. We never request money or banking details from job applicants. Learn more about spotting and avoiding scams\nhere\n.\nPlease read our\nCandidate Privacy Policy\n.\nWe are an equal opportunity employer: qualified applicants are considered for and treated during employment without regard to race, color, creed, religion, sex, national origin, citizenship status, disability status, protected veteran status, age, marital status, sexual orientation, gender identity, genetic information, or any other characteristic protected by law.\nUSA Job Seekers:\nEEO Know Your Rights\n.",
+      "source_adapter": "workday_cxs",
+      "source_portal": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs",
+      "functional_score": 19.3,
+      "matched_stm_signals": [
+        "publishing",
+        "scientific",
+        "society"
+      ]
+    },
+    {
+      "company": "Elsevier",
+      "company_aliases": [
+        "RELX",
+        "Elsevier India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.5,
+      "title": "Credit Controller - French Language Expert",
+      "location": "Gurgaon",
+      "work_mode": "Onsite/Unspecified",
+      "posted_raw": "2026-11-26",
+      "posted_date": "2026-11-26",
+      "age_days": 33,
+      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Gurgaon/Credit-Controller---French-Language-Expert_R120148",
+      "department": "",
+      "description": "Credit Controller – French Language Expert\nDo You Have experience in dealing with French Customers (Voice & Non-Voice)?\nDo you have credit control or accounts receivable experience?\nAbout Our Team\nOur team is responsible for the on-time collection of outstanding balances.\nAbout the Role\nAs A Credit Controller You Will assess and advise on creditworthiness of prospective and existing French customers.\nResponsibilities:\nInvestigate and approve credit applications within established guidelines.\nLiaise with corporate customers and other departments to resolve credit issues.\nNegotiate payment terms on overdue accounts.\nPerform routine assignments in an entry-level professional role.\nConnect with clients via calls and emails for regular support.\nMinimize financial risk by assessing and advising on customer creditworthiness.\nRequirements:\nFluency in French and English, both written and spoken\nBachelor's degree in Translation, Linguistics, or a related field\n3+ years of professional translation experience\nStrong understanding of French culture and linguistic nuances\nExcellent attention to detail and organizational skills\nWork in a way that works for you\nWe promote a healthy work/life balance across the organization. We offer an appealing working prospect for our people. With numerous wellbeing initiatives, shared parental leave, study assistance and sabbaticals, we will help you meet your immediate responsibilities and your long-term goals.\nWorking flexible hours - flexing the times when you work in the day to help you fit everything in and   work when you are the most productive\nWorking for You\nWe know that your wellbeing and happiness are key to a long and successful career. These are some of the benefits we are delighted to offer:\n● Comprehensive Health Insurance: Covers you, your immediate family, and parents.\n● Enhanced Health Insurance Options: Competitive rates negotiated by the company.\n● Group Life Insurance: Ensuring financial security for your loved ones.\n● Group Accident Insurance: Extra protection for accidental death and permanent disablement.\n● Flexible Working Arrangement: Achieve a harmonious work-life balance.\n● Employee Assistance Program: Access support for personal and work-related challenges.\n● Medical Screening: Your well-being is a top priority.\n● Modern Family Benefits: Maternity, paternity, and adoption support.\n● Long-Service Awards: Recognizing dedication and commitment.\n● New Baby Gift: Celebrating the joy of parenthood.\n● Subsidized Meals in Chennai: Enjoy delicious meals at discounted rates.\n● Various Paid Time Off: Take time off with Casual Leave, Sick Leave, Privilege Leave, Compassionate Leave, Special Sick Leave, and Gazetted Public Holidays.\n● Free Transport pick up and drop from the home -office - home (applies in Chennai)\nAbout the Business\nA global leader in information and analytics, we help researchers and healthcare professionals' advance science and improve health outcomes for the benefit of society. Building on our publishing heritage, we combine quality information and vast data sets with analytics to support visionary science and research, health education and interactive learning, as well as exceptional healthcare and clinical practice. At Elsevier, your work contributes to the world's grand challenges and a more sustainable future. We harness innovative technologies to support science and healthcare to partner for a better world.\n&#xa;&#xa;&#xa;&#xa;&#xa;&#xa;\nWe know your well-being and happiness are key to a long and successful career. We are delighted to offer country specific benefits. Click\nhere\nto access benefits specific to your location.\nWe are committed to providing a fair and accessible hiring process. If you have a disability or other need that requires accommodation or adjustment, please let us know by completing our\nApplicant Request Support Form\nor please contact 1-855-833-5120.\nCriminals may pose as recruiters asking for money or personal information. We never request money or banking details from job applicants. Learn more about spotting and avoiding scams\nhere\n.\nPlease read our\nCandidate Privacy Policy\n.\nWe are an equal opportunity employer: qualified applicants are considered for and treated during employment without regard to race, color, creed, religion, sex, national origin, citizenship status, disability status, protected veteran status, age, marital status, sexual orientation, gender identity, genetic information, or any other characteristic protected by law.\nUSA Job Seekers:\nEEO Know Your Rights\n.",
+      "source_adapter": "workday_cxs",
+      "source_portal": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs",
+      "functional_score": 12.7,
+      "matched_stm_signals": [
+        "publishing",
+        "society"
+      ]
+    },
+    {
+      "company": "Elsevier",
+      "company_aliases": [
+        "RELX",
+        "Elsevier India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.5,
+      "title": "Product manager",
+      "location": "Bengaluru",
+      "work_mode": "Onsite/Unspecified",
+      "posted_raw": "2026-12-11",
+      "posted_date": "2026-12-11",
+      "age_days": 18,
+      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Bengaluru/Product-manager_R122216",
+      "department": "",
+      "description": "Product Mgr II\nDo you want to make signing in to Elsevier products simple and secure?\nCan you build identity and access products together with the product teams who depend on them?\nAbout Our Team:-\nOur team owns Identity, Access and API Management for Elsevier. We're focused on making access to our products frictionless and secure, with modern access solutions that make customer onboarding easier and sign-in simpler, without compromising security. We work closely with the product managers of Elsevier's products, and with Technology, Design, Data, Sales, Marketing, and Customer Success, to solve real customer access problems. We value curiosity, innovation, and continuous improvement, and are committed to delivering exceptional experiences for our customers.\nAbout the Role:-\nAs a Product Manager II on our team, you will work toward owning the end-to-end value and outcomes of identity and access features, from discovery through to delivery and adoption. You will act as the voice of the customer, using market insight, customer feedback, and data to identify opportunities and define solutions that make sign-in, onboarding and access management easy for customers, while meeting Elsevier's security and compliance bar.\nWorking closely with cross-functional teams, you will drive product requirements through specs for your feature area (using genAI and Spec-Driven Development (SDD) as part of your process), execute against the roadmap, and keep your features running well day to day. This role is ideal for a product professional who enjoys combining customer insight, a user-centric approach and data-driven decision-making.You'll partner directly with one or two engineering squads, running discovery through to delivery for your slice of the product, within an overall roadmap and prioritisation set by our Senior Product Manager for Identity and Access. From there, you'll grow into progressively larger scope, working toward owning the full arc of discovery, delivery, and outcomes for your own product area.\nResponsibilities:-\nOwn discovery and requirements for several product areas through the product lifecycle — including cross-product functionality (collaborating with other teams within the wider Identity and Access group) and end-to-end release process including collaboration with go-to-market.\nWork with the product managers of the Elsevier products that use your features. Identify customer problems and success measures, plan and sequence (shared) work, and make trade-offs together when identity and product priorities conflict.\nRepresent Identity and Access in those product teams. Bring their needs back to the IAM roadmap, and design solutions so that what you build for one product also works for other Elsevier products.\nCollaborate with the other product managers in the Identity and Access team on cross-product functionality, so shared capabilities stay consistent across products.\nDirectly support 1-2 engineering squads by answering engineering queries, using user-research insights and customer feedback to drive new product functionality, and collaborating with user experience to ensure the functionality delivered delights users.\nGather customer insights at the source (customers, institutional admins, Customer Support) and use them, with data and market analysis, to drive product requirements and decisions.\nOwn go-to-market and ongoing support for your features, including release plans and stakeholder communications for your product area\nOwn how success metrics are defined and calculated, including adoption after release, ensuring they reflect business outcomes.\nEffectively prioritise customer issues, defects, and feature requests for resolution against the ongoing product roadmap.\nMonitor market trends and competitor activity in the identity and access space to inform your product decisions.\nRequirements:-\nProven Product Management experience, typically with 4-6 years in a product-focused role.\nHands-on product experience in identity and access, for example authentication, single sign-on (SAML or OpenID Connect), user or customer onboarding, entitlements, or admin tools.\nExperience owning products, features, or significant areas of product functionality. Experience with platform products used by other product teams is a plus.\nExperience working closely with other product managers on shared roadmaps or cross-product features, including resolving conflicting priorities.\nStrong customer focus with the ability to identify and solve customer problems.\nDemonstrated success delivering product improvements with measurable business impact.\nExcellent analytical and data-driven decision-making skills.\nStrong stakeholder management, communication, and presentation abilities, including with teams in other time zones.\nExperience working within Agile software development environments. Experience using genAI in product work is a plus.\nCommercial awareness and understanding of product strategy and business objectives.\nBachelor's degree or equivalent experience required; a technical or business-related degree is preferred.\nWork in a way that works for you: -\nWe promote a healthy work/life balance across the organization. With an average length of service of 9 years, we are confident that we offer an appealing working prospect for our people. With numerous wellbeing initiatives, family leave and tuition reimbursement, we will help you meet your immediate responsibilities and long-term goals.Working flexible hours - flexing the times when you work in the day to help you fit everything in and work when you are the most productive.\nWorking for you: -\nAt Elsevier, we know that your wellbeing and happiness are key to a long and successful career. These are some of the benefits we are delighted to offer:\nGroup Health Insurance Policy (covering self and family)\nGroup Life insurance/accident policy\nGenerous long-service awards\nNew Baby gift\nSubsidized food provided (applies to India- Chennai)\nCasual Leave, Sick Leave, Privilege Leave, Compassionate Leave, Special Sick Leave, Gazetted Public Holiday and Maternity/Paternity Leave\nFree Transport provided to and from the office (applies to India-Chennai)\nAbout Us:\n-\nA global leader in information and analytics, we help researchers and healthcare professionals advance science and improve health outcomes for the benefit of society. Building on our publishing heritage, we combine quality information and vast data sets with analytics to support visionary science and res\n&#xa;&#xa;&#xa;&#xa;&#xa;&#xa;\nWe know your well-being and happiness are key to a long and successful career. We are delighted to offer country specific benefits. Click\nhere\nto access benefits specific to your location.\nWe are committed to providing a fair and accessible hiring process. If you have a disability or other need that requires accommodation or adjustment, please let us know by completing our\nApplicant Request Support Form\nor please contact 1-855-833-5120.\nCriminals may pose as recruiters asking for money or personal information. We never request money or banking details from job applicants. Learn more about spotting and avoiding scams\nhere\n.\nPlease read our\nCandidate Privacy Policy\n.\nWe are an equal opportunity employer: qualified applicants are considered for and treated during employment without regard to race, color, creed, religion, sex, national origin, citizenship status, disability status, protected veteran status, age, marital status, sexual orientation, gender identity, genetic information, or any other characteristic protected by law.\nUSA Job Seekers:\nEEO Know Your Rights\n.",
+      "source_adapter": "workday_cxs",
+      "source_portal": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs",
+      "functional_score": 12.7,
+      "matched_stm_signals": [
+        "publishing",
+        "society"
+      ]
+    },
+    {
+      "company": "Elsevier",
+      "company_aliases": [
+        "RELX",
+        "Elsevier India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.5,
+      "title": "Product manager II",
+      "location": "Bengaluru",
+      "work_mode": "Onsite/Unspecified",
+      "posted_raw": "2026-11-19",
+      "posted_date": "2026-11-19",
+      "age_days": 40,
+      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Bengaluru/Product-manager-II_R120820",
+      "department": "",
+      "description": "Product Mgr II\nDo you want to make signing in to Elsevier products simple and secure?\nCan you build identity and access products together with the product teams who depend on them?\nAbout Our Team:-\nOur team owns Identity, Access and API Management for Elsevier. We're focused on making access to our products frictionless and secure, with modern access solutions that make customer onboarding easier and sign-in simpler, without compromising security. We work closely with the product managers of Elsevier's products, and with Technology, Design, Data, Sales, Marketing, and Customer Success, to solve real customer access problems. We value curiosity, innovation, and continuous improvement, and are committed to delivering exceptional experiences for our customers.\nAbout the Role:-\nAs a Product Manager II on our team, you will work toward owning the end-to-end value and outcomes of identity and access features, from discovery through to delivery and adoption. You will act as the voice of the customer, using market insight, customer feedback, and data to identify opportunities and define solutions that make sign-in, onboarding and access management easy for customers, while meeting Elsevier's security and compliance bar.\nWorking closely with cross-functional teams, you will drive product requirements through specs for your feature area (using genAI and Spec-Driven Development (SDD) as part of your process), execute against the roadmap, and keep your features running well day to day. This role is ideal for a product professional who enjoys combining customer insight, a user-centric approach and data-driven decision-making.\nYou'll partner directly with one or two engineering squads, running discovery through to delivery for your slice of the product, within an overall roadmap and prioritisation set by our Senior Product Manager for Identity and Access. From there, you'll grow into progressively larger scope, working toward owning the full arc of discovery, delivery, and outcomes for your own product area.\nResponsibilities:-\nOwn discovery and requirements for several product areas through the product lifecycle — including cross-product functionality (collaborating with other teams within the wider Identity and Access group) and end-to-end release process including collaboration with go-to-market.\nWork with the product managers of the Elsevier products that use your features. Identify customer problems and success measures, plan and sequence (shared) work, and make trade-offs together when identity and product priorities conflict.\nRepresent Identity and Access in those product teams. Bring their needs back to the IAM roadmap, and design solutions so that what you build for one product also works for other Elsevier products.\nCollaborate with the other product managers in the Identity and Access team on cross-product functionality, so shared capabilities stay consistent across products.\nDirectly support 1-2 engineering squads by answering engineering queries, using user-research insights and customer feedback to drive new product functionality, and collaborating with user experience to ensure the functionality delivered delights users.\nGather customer insights at the source (customers, institutional admins, Customer Support) and use them, with data and market analysis, to drive product requirements and decisions.\nOwn go-to-market and ongoing support for your features, including release plans and stakeholder communications for your product area\nOwn how success metrics are defined and calculated, including adoption after release, ensuring they reflect business outcomes.\nEffectively prioritise customer issues, defects, and feature requests for resolution against the ongoing product roadmap.\nMonitor market trends and competitor activity in the identity and access space to inform your product decisions.\nRequirements:-\nProven Product Management experience, typically with 4-6 years in a product-focused role.\nHands-on product experience in identity and access, for example authentication, single sign-on (SAML or OpenID Connect), user or customer onboarding, entitlements, or admin tools.\nExperience owning products, features, or significant areas of product functionality. Experience with platform products used by other product teams is a plus.\nExperience working closely with other product managers on shared roadmaps or cross-product features, including resolving conflicting priorities.\nStrong customer focus with the ability to identify and solve customer problems.\nDemonstrated success delivering product improvements with measurable business impact.\nExcellent analytical and data-driven decision-making skills.\nStrong stakeholder management, communication, and presentation abilities, including with teams in other time zones.\nExperience working within Agile software development environments. Experience using genAI in product work is a plus.\nCommercial awareness and understanding of product strategy and business objectives.\nBachelor's degree or equivalent experience required; a technical or business-related degree is preferred.\nWork in a way that works for you: -\nWe promote a healthy work/life balance across the organization. With an average length of service of 9 years, we are confident that we offer an appealing working prospect for our people. With numerous wellbeing initiatives, family leave and tuition reimbursement, we will help you meet your immediate responsibilities and long-term goals.Working flexible hours - flexing the times when you work in the day to help you fit everything in and work when you are the most productive.\nWorking for you: -\nAt Elsevier, we know that your wellbeing and happiness are key to a long and successful career. These are some of the benefits we are delighted to offer:\nGroup Health Insurance Policy (covering self and family)\nGroup Life insurance/accident policy\nGenerous long-service awards\nNew Baby gift\nSubsidized food provided (applies to India- Chennai)\nCasual Leave, Sick Leave, Privilege Leave, Compassionate Leave, Special Sick Leave, Gazetted Public Holiday and Maternity/Paternity Leave\nFree Transport provided to and from the office (applies to India-Chennai)\nAbout Us:\n-\nA global leader in information and analytics, we help researchers and healthcare professionals advance science and improve health outcomes for the benefit of society. Building on our publishing heritage, we combine quality information and vast data sets with analytics to support visionary science and res\n&#xa;&#xa;&#xa;&#xa;&#xa;&#xa;\nWe know your well-being and happiness are key to a long and successful career. We are delighted to offer country specific benefits. Click\nhere\nto access benefits specific to your location.\nWe are committed to providing a fair and accessible hiring process. If you have a disability or other need that requires accommodation or adjustment, please let us know by completing our\nApplicant Request Support Form\nor please contact 1-855-833-5120.\nCriminals may pose as recruiters asking for money or personal information. We never request money or banking details from job applicants. Learn more about spotting and avoiding scams\nhere\n.\nPlease read our\nCandidate Privacy Policy\n.\nWe are an equal opportunity employer: qualified applicants are considered for and treated during employment without regard to race, color, creed, religion, sex, national origin, citizenship status, disability status, protected veteran status, age, marital status, sexual orientation, gender identity, genetic information, or any other characteristic protected by law.\nUSA Job Seekers:\nEEO Know Your Rights\n.",
+      "source_adapter": "workday_cxs",
+      "source_portal": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs",
+      "functional_score": 12.7,
+      "matched_stm_signals": [
+        "publishing",
+        "society"
+      ]
+    },
+    {
+      "company": "Elsevier",
+      "company_aliases": [
+        "RELX",
+        "Elsevier India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.5,
+      "title": "Senior Editor",
+      "location": "New York, NY; Cambridge, MA",
+      "work_mode": "Global",
+      "posted_raw": "2026-12-08",
+      "posted_date": "2026-12-08",
+      "age_days": 21,
+      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/New-York-NY/Senior-Editor_R121860",
+      "department": "",
+      "description": "Position: North American Senior Editor,\nThe Lancet\nLocation: United States, preferred New York City or Boston, hybrid (once per week in the office)\nAbout our Team\nThe team operates in a dynamic, values-aligned, and impactful environment. We are a friendly team handling a high volume of submissions while priding ourselves on offering a personalized service to the researchers who publish with us.\nAbout the Role\nThe North American Senior Editor at\nThe Lancet\nplays a primary role in shaping high-impact medical science by critically evaluating submissions, guiding peer review, and ensuring the highest standards of clinical and scientific reporting. In this role, you will engage with leading researchers worldwide, commission influential content, and represent\nThe Lancet\nacross the United States and Canada to strengthen partnerships and attract top-quality submissions. It is a highly collaborative editorial position with significant influence on clinical research communication.\nResponsibilities\nTo read and critically evaluate all papers allocated, present them to the\nLancet’s\neditorial team, arrange peer review for a select few with the highest potential clinical impact, and participate in consensual decision making.\nBe an integral team member to the Lancet’s Fast Track team. The Lancet offers a fast-track publication service for eligible research papers—primarily randomized controlled trials (RCTs) and urgent public health studies\nTo take part in the critical assessment of other editors’ papers at pre- and post-review stages, and to routinely provide clinical context.\nTo negotiate revisions with authors ensuring that manuscripts that are accepted for publication meet with the highest standards of medical and scientific reporting.\nTo regularly assess editorial working practices and think of new ways to make the peer review process timely and efficient.\nTo monitor ongoing research activity in allocated specialty areas, and across medicine, to regularly communicate with international key medical researchers, and pro-actively attract key clinical trials to\nThe Lancet\nfrom US and Canadian authors.\nTo contribute to the commissioning of Comments, Perspectives, Seminars, Reviews, Clinical, Global Health, and other\nLancet\nSeries and Commissions in agreement with the commissioning teams.\nTo take part in the weekly rotation of editorial writing and contribute clinical and scientific ideas for editorials and World Reports at the weekly meeting.\nComment regularly on other editors' drafts\nTo represent in person and virtually, the Lancet Group of journals in the US and Canada to promote the journal and to attract high-quality submissions.\nTo actively contribute to\nThe Lancet’s\nNorth American strategy for the Lancet Group.\nTo visit key opinion leaders, academic institutions, policymakers, and other health organizations in line with the North American strategy’s yearly objectives and create strong partnerships with key opinion leaders, academic institutions, policymakers, and other health organizations.\nRequirements\nEducated to PhD or MD level with substantial research experience.\nPrevious editorial experience in a leading general medical journal is an advantage.\nNegotiation and diplomatic skills with members of the medical profession, the media, and other editors.\nAble to work in a team and to keep strict deadlines.\nHave knowledge of medical and biological sciences, including socio-determinants of health.\nExcellent proven written and verbal skills, journal publications a plus coupled with fluency in English.\nAble to participate in team decisions and planning.\nHave organizational and planning skills to ensure deadlines are met and continuous improvement of processes is achieved.\nAble to communicate with authors, reviewers, commissioners, and high-level international leaders in health with authority and confidence, applying broad and in-depth clinical, scientific, and health policy knowledge.\nAre passionate about research, researchers, science, health care, and global health.\nAre purposeful, driven and results oriented; resilient and seeks to overcome challenges or barriers.\nAre proactive in seeking out content and making connections with research, clinical, and global health leaders.\nWork in a way that works for you\nWe promote a healthy work/life balance across the organization. We offer an appealing working prospect for our people. With numerous wellbeing initiatives, shared parental leave, study assistance and sabbaticals, we will help you meet your immediate responsibilities and your long-term goals.\nWorking flexible hours - flexing the times when you work in the day to help you fit everything in and work when you are the most productive\nAbout the Business\nA global leader in information and analytics, we help researchers and healthcare professionals' advance science and improve health outcomes for the benefit of society. Building on our publishing heritage, we combine quality information and vast data sets with analytics to support visionary science and research, health education and interactive learning, as well as exceptional healthcare and clinical practice. At Elsevier, your work contributes to the world’s grand challenges and a more sustainable future. We harness innovative technologies to support science and healthcare to partner for a better world.\n&#xa;&#xa;Primary Location Base Pay Range: New York, NY $85,900 - $143,300. &#xa;&#xa;U.S. National Base Pay Range: $71,600 - $119,400. Geographic differentials may apply in some locations to better reflect local market rates.&#xa;&#xa;&#xa;This job is eligible for an annual incentive bonus.&#xa;&#xa;&#xa;&#xa;&#xa;&#xa;\nWe know your well-being and happiness are key to a long and successful career. We are delighted to offer country specific benefits. Click\nhere\nto access benefits specific to your location.\nWe are committed to providing a fair and accessible hiring process. If you have a disability or other need that requires accommodation or adjustment, please let us know by completing our\nApplicant Request Support Form\nor please contact 1-855-833-5120.\nCriminals may pose as recruiters asking for money or personal information. We never request money or banking details from job applicants. Learn more about spotting and avoiding scams\nhere\n.\nPlease read our\nCandidate Privacy Policy\n.\nWe are an equal opportunity employer: qualified applicants are considered for and treated during employment without regard to race, color, creed, religion, sex, national origin, citizenship status, disability status, protected veteran status, age, marital status, sexual orientation, gender identity, genetic information, or any other characteristic protected by law.\nUSA Job Seekers:\nEEO Know Your Rights\n.",
+      "source_adapter": "workday_cxs",
+      "source_portal": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs",
+      "functional_score": 78.3,
+      "matched_stm_signals": [
+        "senior editor",
+        "journals",
+        "editorial",
+        "publishing",
+        "peer review",
+        "volume",
+        "journal",
+        "scientific",
+        "society"
+      ]
+    },
+    {
+      "company": "Elsevier",
+      "company_aliases": [
+        "RELX",
+        "Elsevier India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.5,
+      "title": "Senior Editor (Medical)",
+      "location": "London Wall",
+      "work_mode": "Global",
+      "posted_raw": "2026-11-20",
+      "posted_date": "2026-11-20",
+      "age_days": 39,
+      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/London-Wall/Senior-Editor--Medical-_R121307-2",
+      "department": "",
+      "description": "Would you like to play a key role in shaping global health policy, influencing clinical practice, and publishing research that drives meaningful change worldwide?\nAre you excited by the opportunity to work with leading researchers, clinicians, and global health experts to advance medical science and improve patient outcomes?\nAbout our Team\nThe Lancet team within our STMJ division is committed to advancing global health through rigorous, impactful research and thoughtful discourse. We bring together a diverse group of experts to disseminate critical findings and insights that inform policy, shape clinical practice, and improve patient outcomes. Our dynamic and forward-thinking team is at the forefront of medical publishing, driving progress and inspiring innovation across the healthcare spectrum.\nAbout the Role\nAs an Senior Editor at The Lancet, you will help identify, develop, and publish high-impact research and editorial content that can influence health policy, clinical practice, and global health outcomes. Working in a fast-paced, international environment, you will collaborate with leading researchers, clinicians, and policymakers to ensure the highest standards of scientific publishing while contributing to discussions on critical health challenges worldwide.\nResponsibilities\nRead and critically evaluate allocated manuscripts and present recommendations to the editorial team\nSelect and manage peer review for submissions with the highest potential clinical value\nParticipate in the assessment of manuscripts across The Lancet family at pre-review and post-review stages\nNegotiate revisions with authors to ensure accepted manuscripts meet the highest standards of medical and scientific reporting\nMonitor ongoing research activity in allocated specialty areas and build relationships with international medical researchers to attract key clinical trials\nCommission Seminars, Reviews, Series, and Commissions in collaboration with editorial leadership and commissioning teams\nContribute to editorial writing, including leader writing and commentary on clinical, public health, and policy issues\nTake responsibility for clinical content initiatives, including Lancet Clinical Rounds and clinician-focused podcast content\nRequirements\nEducated to MD level or equivalent with Clinical experience.\nAbility to work across the spectrum of material published in The Lancet within a team-based and fast-paced international environment\nFirst-class writing skills with the ability to communicate complex medical, public health, and policy topics to a global audience\nExperience evaluating research papers, attracting research submissions, organising peer review, and guiding papers through publication\nAbility to work with and guide internationally recognised experts in producing impactful scientific content\nAbility to lead meetings, chair conferences, and represent The Lancet at high-level external engagements\nExcellent written and verbal communication skills\nStrong organisational and planning skills to manage competing priorities, work under pressure, and meet deadlines\nPassion for research, science, health care, and global health, combined with a collaborative approach to working across teams and external partners\nWork in a Way That Works for You\nWe promote a healthy work/life balance across the organisation. We offer an appealing working prospect for our people. With numerous wellbeing initiatives, shared parental leave, study assistance, and sabbaticals, we will help you meet your immediate responsibilities and your long-term goals.\nWorking Pattern\nWorking flexible hours - flexing the times when you work in the day to help you fit everything in and work when you are the most productive.\nAbout the Business\nA global leader in information and analytics, we help researchers and healthcare professionals advance science and improve health outcomes for the benefit of society. Building on our publishing heritage, we combine quality information and vast data sets with analytics to support visionary science and research, health education and interactive learning, as well as exceptional healthcare and clinical practice. At Elsevier, your work contributes to the world's grand challenges and a more sustainable future. We harness innovative technologies to support science and healthcare to partner for a better world.\n&#xa;&#xa;&#xa;&#xa;&#xa;&#xa;\nWe know your well-being and happiness are key to a long and successful career. We are delighted to offer country specific benefits. Click\nhere\nto access benefits specific to your location.\nWe are committed to providing a fair and accessible hiring process. If you have a disability or other need that requires accommodation or adjustment, please let us know by completing our\nApplicant Request Support Form\nor please contact 1-855-833-5120.\nCriminals may pose as recruiters asking for money or personal information. We never request money or banking details from job applicants. Learn more about spotting and avoiding scams\nhere\n.\nPlease read our\nCandidate Privacy Policy\n.\nWe are an equal opportunity employer: qualified applicants are considered for and treated during employment without regard to race, color, creed, religion, sex, national origin, citizenship status, disability status, protected veteran status, age, marital status, sexual orientation, gender identity, genetic information, or any other characteristic protected by law.\nUSA Job Seekers:\nEEO Know Your Rights\n.",
+      "source_adapter": "workday_cxs",
+      "source_portal": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs",
+      "functional_score": 59.0,
+      "matched_stm_signals": [
+        "senior editor",
+        "editorial",
+        "publishing",
+        "peer review",
+        "scientific",
+        "society"
+      ]
+    },
+    {
+      "company": "Elsevier",
+      "company_aliases": [
+        "RELX",
+        "Elsevier India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.5,
+      "title": "Senior Editor, The Lancet Dermatology",
+      "location": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_raw": "2026-11-25",
+      "posted_date": "2026-11-25",
+      "age_days": 34,
+      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/London-Wall/Senior-Editor--The-Lancet-Dermatology_R121113-1",
+      "department": "",
+      "description": "In-house Senior Editor\nDo you enjoy using science to drive change in the world?\nWould you like to be part of the founding team of The Lancet’s new journal?\nLocation: UK, China (Beijing, Shenzhen and Shanghai), Barcelona, Madrid, Chennai, Rio and Munich.\nAbout our Team\nThe Lancet Dermatology will be the latest addition to The Lancet’s family of world-renowned medical journals committed to publishing the best science for better lives. The team will handle high quality research, reviews, and commentaries to drive thought leadership across all aspects of dermatology. They will build solid relationships with research communities to ensure we offer, exciting, interesting and thought-provoking content.\nAbout the Role\nAs an in-house Senior Editor, you will oversee the creation and publication of original material for our online-only hybrid journal. You will take ownership of overseeing submissions and performing quality peer review to ensure we publish high-quality content. You will build global relationships with experts in the community to disseminate and discuss practice-changing results from the field.\nAt the Lancet we are deeply committed to fostering an inclusive environment. In our pursuit of excellence, we recognise the strength in varied perspectives, experiences, and backgrounds. As part of our ongoing efforts to enhance the diversity of our editorial team, we welcome applications from individuals who bring unique skills and perspectives to the role.\nResponsibilities\nManaging peer review of high-quality research papers, and commissioning authors to ensure the successful production of new and engaging articles\nDeveloping and maintaining relationships with our global dermatology communities to attract high-quality research for the journal\nAttending conferences and events to represent the journal, keeping up to date with current developments in dermatology and identifying potential topics of interest\nWriting editorials and other content for the journal as required.\nHelping develop new initiatives for future development of the journal\nRequirements\nAn MD or PhD with postdoctoral experience in a relevant subject, or, a postgraduate higher degree in a relevant discipline plus substantial editorial experience at a senior level on a peer reviewed STM journal\nAbility to demonstrate thorough knowledge of biological and medical sciences and broader social issues pertaining to dermatology\nAbility to engage and build relationships with external stakeholders, including medical and research professionals, a range of internal teams, and members of the media\nExcellent organisational skills and the ability to work efficiently to demanding press deadlines\nExcellent command of the English language and the ability to write in an engaging and interesting manner\nProficiency with IT systems including MS Office\nWork in a way that works for you\nWe promote a healthy work/life balance across the organisation. With an average length of service of 9 years, we are confident that we offer an appealing working prospect for our people. With numerous wellbeing initiatives, family leave, and tuition reimbursement, we will help you meet both your immediate responsibilities and long-term goals.\nWorking remotely from home and at our office in a hybrid working style\nWorking flexible hours - flexing the times you work in the day\nWorking with us\nWe are an equal opportunity employer with a commitment to help you succeed. Here, you will find an inclusive, agile, collaborative, innovative, and fun environment, where everyone has a part to play. Regardless of the team you join, we promote a diverse environment with co-workers who are passionate about what they do and how they do it.\nWorking for you\nAt Elsevier, we know that your wellbeing and happiness are key to a long and successful career. These are some of the benefits we are delighted to offer:\nGenerous holiday allowance with the option to buy additional days\nHealth screening, eye care vouchers and private medical benefits\nWellbeing programs\nLife assurance\nAccess to a competitive contributory pension scheme\nLong service awards\nSave As You Earn share option scheme\nTravel Season ticket loan\nMaternity, paternity, and shared parental leave\nAccess to emergency care for both the elderly and children\nRECARES days, giving you time to support the charities and causes that matter to you\nAccess to employee resource groups with dedicated time to volunteer\nAccess to extensive learning and development resources\nAccess to employee discounts via Perks at Work\nAbout Us\nA global leader in information and analytics, we help researchers and healthcare professionals advance science and improve health outcomes for the benefit of society. Building on our publishing heritage, we combine quality information and vast data sets with analytics to support visionary science and research, health education and interactive learning, as well as exceptional healthcare and clinical practice. At Elsevier, your work contributes to the world’s grand challenges and a more sustainable future. We harness innovative technologies to support science and healthcare to partner for a better world.\n&#xa;&#xa;&#xa;&#xa;If performed in any of the following locations: DEU Home Based – Frankfurt; Germany – Frankfurt (Baseler Platz); Germany – Munich; Home Based – Bavaria; Home Based – Hamburg; Home Based – Hesse; Home Based – Munich; or Home Based – Saarland, the base pay range is €56,400 - €94,200.\nIf performed in any of the following locations: Barcelona, Madrid, Home Based - Madrid, Home Based - Barcelona, the base pay range is €38,300 - €63,600.&#xa;&#xa;This job may be subject to a collective labor agreement in Spain. Please consult with the hiring team for further details.&#xa;&#xa;\nWe know your well-being and happiness are key to a long and successful career. We are delighted to offer country specific benefits. Click\nhere\nto access benefits specific to your location.\nWe are committed to providing a fair and accessible hiring process. If you have a disability or other need that requires accommodation or adjustment, please let us know by completing our\nApplicant Request Support Form\nor please contact 1-855-833-5120.\nCriminals may pose as recruiters asking for money or personal information. We never request money or banking details from job applicants. Learn more about spotting and avoiding scams\nhere\n.\nPlease read our\nCandidate Privacy Policy\n.\nWe are an equal opportunity employer: qualified applicants are considered for and treated during employment without regard to race, color, creed, religion, sex, national origin, citizenship status, disability status, protected veteran status, age, marital status, sexual orientation, gender identity, genetic information, or any other characteristic protected by law.\nUSA Job Seekers:\nEEO Know Your Rights\n.",
+      "source_adapter": "workday_cxs",
+      "source_portal": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs",
+      "functional_score": 65.0,
+      "matched_stm_signals": [
+        "senior editor",
+        "journals",
+        "editorial",
+        "publishing",
+        "peer review",
+        "journal",
+        "society"
+      ]
+    },
+    {
+      "company": "Elsevier",
+      "company_aliases": [
+        "RELX",
+        "Elsevier India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.5,
+      "title": "Associate Scientific Editor, Matter and Cross-Journal, Cell Press",
+      "location": "Beijing; China-Shanghai (Tianshan-W-Rd); China - Shenzhen - Huahai Financial Center",
+      "work_mode": "Global",
+      "posted_raw": "2026-12-22",
+      "posted_date": "2026-12-22",
+      "age_days": 7,
+      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Beijing/Associate-Scientific-Editor--Matter-and-Cross-Journal--Cell-Press_R122062-1",
+      "department": "",
+      "description": "Do you have a passion for materials science and applied materials research?\nDo you have critical thinking skills and the willingness to learn and absorb new areas of research?\nAbout our Team\nWe are looking for a dynamic scientist to join the Cell Press physical science portfolio. Initially working primarily with the Matter and Device editorial teams, in this joint role you will be exposed to a wide range of innovative energy and materials research and shape the research, analyses, and commentaries that they publish. The journals value having diverse editorial teams and applications from candidates from minority groups currently under-represented in science are warmly welcomed.\nAbout the Role\nYou will be closely engaged in all editorial aspects of these journals, as described below. This is a full-time in-house editorial position. We have offices in Oxford and London, Amsterdam, Beijing, Shanghai, Shenzhen, Delhi and Chennai. For this role we have a preference for candidates located near one our Beijing, Shanghai or Shenzhen locations. Please include a cover letter describing why you are interested in the position and how your skills and knowledge could contribute to your success in this role. We will consider applications on a rolling basis.\nResponsibilities\nEvaluating submissions rigorously against the journals’ demanding requirements for reporting breakthrough research in the energy and materials science spaces\nBuilding global networks and commissioning world-leading submissions (including insightful front matter articles).\nContributing to and implementing topical, distinctive, impactful, and agenda-setting journal strategies.\nCollaborating with Cell Press colleagues to broaden our footprint. Ensuring we continue to meet the needs of the research communities we serve.\nTraveling domestically and internationally to engage with the research communities that the journals serve.\nRequirements\nHave a PhD degree and research experience in materials science research. Having existing and deep networks in the research community is advantageous.\nHave excellent interpersonal and communication skills, and an aptitude to develop exceptional links with, and influence, global energy researchers\nPossess critical thinking skills and the willingness to learn and absorb new areas of research.\nStrong teamwork skills and a collaborative problem-solving mindset\nHow to Apply\nPlease attach a copy of your English CV and an English cover letter outlining your reasons for interest in the position. We will consider applications on a rolling basis until the position is filled. We will not consider candidates that do not have the right to work in China.\nWork in a Way That Works for You\nWe promote a healthy work/life balance across the organisation. We offer an appealing working prospect for our people. With numerous wellbeing initiatives, shared parental leave, study assistance, and sabbaticals, we will help you meet your immediate responsibilities and your long-term goals.\nWorking flexible hours - flexing the times when you work in the day to help you fit everything in and work when you are the most productive\nWorking remotely from home and at our office in a hybrid working style\nWorking for You\nWe know that your wellbeing and happiness are key to a long and successful career. These are some of the benefits we are delighted to offer:\nMedical and Life Insurance\nLong‑Service Award\nMarriage and New Baby Gifts\nFestivals and Birthday Gifts\nAnnual Medical Check‑up\nFlexible Benefits via CIIC Platform\nPaid Time Off, including annual leave, family care leave, and public holidays\nAbout the Business\nA global leader in information and analytics, we help researchers and healthcare professionals advance science and improve health outcomes for the benefit of society. Building on our publishing heritage, we combine quality information and vast data sets with analytics to support visionary science and research, health education and interactive learning, as well as exceptional healthcare and clinical practice. At Elsevier, your work contributes to the world's grand challenges and a more sustainable future. We harness innovative technologies to support science and healthcare to partner for a better world.\n&#xa;&#xa;&#xa;&#xa;&#xa;&#xa;\nWe know your well-being and happiness are key to a long and successful career. We are delighted to offer country specific benefits. Click\nhere\nto access benefits specific to your location.\nWe are committed to providing a fair and accessible hiring process. If you have a disability or other need that requires accommodation or adjustment, please let us know by completing our\nApplicant Request Support Form\nor please contact 1-855-833-5120.\nCriminals may pose as recruiters asking for money or personal information. We never request money or banking details from job applicants. Learn more about spotting and avoiding scams\nhere\n.\nPlease read our\nCandidate Privacy Policy\n.\nWe are an equal opportunity employer: qualified applicants are considered for and treated during employment without regard to race, color, creed, religion, sex, national origin, citizenship status, disability status, protected veteran status, age, marital status, sexual orientation, gender identity, genetic information, or any other characteristic protected by law.\nUSA Job Seekers:\nEEO Know Your Rights\n.",
+      "source_adapter": "workday_cxs",
+      "source_portal": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs",
+      "functional_score": 39.3,
+      "matched_stm_signals": [
+        "journals",
+        "editorial",
+        "publishing",
+        "journal",
+        "scientific",
+        "society"
+      ]
+    },
+    {
+      "company": "Elsevier",
+      "company_aliases": [
+        "RELX",
+        "Elsevier India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.5,
+      "title": "Cross-Journal Scientific Editor, Life and Medical Portfolio, Cell Press",
+      "location": "Medford, MA",
+      "work_mode": "Global",
+      "posted_raw": "2026-09-15",
+      "posted_date": "2026-09-15",
+      "age_days": 105,
+      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Medford-MA/Cross-Journal-Scientific-Editor--Life-and-Medical-Portfolio--Cell-Press_R118065-2",
+      "department": "",
+      "description": "Cross-Journal Editor, Life and Medical Science Portfolio, Cell Press\nWould you love to work directly with the scientific community and learn about new areas of research?\nDo you want to be part of a dynamic interdisciplinary team of editors that supports authors across the Cell Press portfolio of Life and Medical Science journals?\nAbout our team\nWe are looking for an enthusiastic scientist to join the Research Integrity and Author Experience team as a cross-journal editor.  We work across the Cell Press Life and Medical Science portfolio of journals and a broad range of scientific topics. This is a dynamic and unique team that supports editors and authors to optimize publishing success and works on cross-journal projects and initiatives at Cell Press.\nAbout the role\nThis is an exciting opportunity to closely engage with editors and authors to help publish cutting-edge research while gaining familiarity with multiple Cell Press journals across a range of topics. You will be closely engaged in all aspects of editorial work at Cell Press and support innovation within the publishing process, with dynamic work arrangements considered. We will consider candidates with expertise across the areas of life and medical science covered by Cell Press journals. A wide interest in science outside of one’s own expertise is highly encouraged. This is a full-time editorial position and we have a preference for candidates located near our Massachusetts USA office.\nPlease include a cover letter describing why you are interested in the position and how your skills and knowledge could contribute to your success in this role.\nResponsibilities\nAssessing submitted research papers and overseeing the peer review and editorial process\nGuiding authors through various aspects of the publishing process\nSupporting authors’ publishing decisions related to transfer between journals\nBuilding effective working relationships with colleagues across Cell Press and beyond\nEstablishing relationships with researchers and representing Cell Press at scientific meetings and visits to research institutions\nImproving on the editorial process for editors and reviewers\nContributing to broader Cell Press initiatives to shape the future of science communication\nRequirements\nA Ph.D. in a relevant scientific discipline within the life or medical sciences\nPassion to think critically about a wide range of scientific issues, with a willingness to learn and absorb new areas of research\nTalent for distilling complex concepts and communicating them\nAbility to work flexibly and creatively, with a willingness to experiment and a desire to enhance author service\nStrong ability to communicate clearly, with an interest in science communication and publishing trends\nInterest in engaging with the scientific community\nStrong teamwork skills and a collaborative, problem-solving mindset and the ability to work well in diverse team settings, across time zones and countries\nStrong time management and organizational skills, with the ability to balance a range of priorities to achieve overall team goals\nWork in a way that works for you\nWe promote a healthy work/life balance across the organization. We offer an appealing working prospect for our people. With numerous wellbeing initiatives, shared parental leave, study assistance and sabbaticals, we will help you meet your immediate responsibilities and your long-term goals.\nWorking flexible hours - flexing the times when you work in the day to help you fit everything in and work when you are the most productive\nWorking with us\nWe are an equal opportunity employer with a commitment to help you succeed. Here, you will find an inclusive, agile, collaborative, innovative and fun environment, where everyone has a part to play. Regardless of the team you join, we promote a diverse environment with co-workers who are passionate about what they do, and how they do it.\nAbout the Business\nA global leader in information and analytics, we help researchers and healthcare professionals' advance science and improve health outcomes for the benefit of society. Building on our publishing heritage, we combine quality information and vast data sets with analytics to support visionary science and research, health education and interactive learning, as well as exceptional healthcare and clinical practice. At Elsevier, your work contributes to the world’s grand challenges and a more sustainable future. We harness innovative technologies to support science and healthcare to partner for a better world.\n&#xa;&#xa;U.S. National Base Pay Range: $59,200 - $98,600. Geographic differentials may apply in some locations to better reflect local market rates.&#xa;&#xa;&#xa;&#xa;&#xa;&#xa;\nWe know your well-being and happiness are key to a long and successful career. We are delighted to offer country specific benefits. Click\nhere\nto access benefits specific to your location.\nWe are committed to providing a fair and accessible hiring process. If you have a disability or other need that requires accommodation or adjustment, please let us know by completing our\nApplicant Request Support Form\nor please contact 1-855-833-5120.\nCriminals may pose as recruiters asking for money or personal information. We never request money or banking details from job applicants. Learn more about spotting and avoiding scams\nhere\n.\nPlease read our\nCandidate Privacy Policy\n.\nWe are an equal opportunity employer: qualified applicants are considered for and treated during employment without regard to race, color, creed, religion, sex, national origin, citizenship status, disability status, protected veteran status, age, marital status, sexual orientation, gender identity, genetic information, or any other characteristic protected by law.\nUSA Job Seekers:\nEEO Know Your Rights\n.",
+      "source_adapter": "workday_cxs",
+      "source_portal": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs",
+      "functional_score": 71.0,
+      "matched_stm_signals": [
+        "journals",
+        "editorial",
+        "publishing",
+        "peer review",
+        "research integrity",
+        "journal",
+        "scientific",
+        "society"
+      ]
+    },
+    {
+      "company": "SAGE Publishing",
+      "company_aliases": [
+        "Sage",
+        "SAGE India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.1,
+      "title": "Associate Managing Editor",
+      "location": "Unspecified",
+      "work_mode": "Global",
+      "posted_raw": "Sun, 25 Oct 2026 21:02:55 -0700",
+      "posted_date": "2026-10-25",
+      "age_days": 64,
+      "apply_url": "https://careers.sagepub.com/jobs/8612250-associate-managing-editor",
+      "department": "Research",
+      "description": "The Associate Managing Editor will be responsible for the end-to-end management and development of an assigned portfolio of journals. The role involves maintaining strong relationships with editors, reviewers, authors, societies, and internal stakeholders while ensuring high publishing standards, journal growth, process optimization, indexing advancement, and portfolio performance.\nKey Responsibilities\nJournal Portfolio Management\nManage assigned journals from onboarding through ongoing development and publication.\nMaintain society and editor relationships and act as the primary point of contact for journal-related matters.\nEnsure smooth transition of journals from acquisition to editorial management.\nMonitor publishing workflows, schedules, and issue delivery timelines.\nEditorial & Stakeholder Management\nLiaise with editors, authors, reviewers, and internal Sage teams.\nResolve escalations and ensure timely communication with all stakeholders.\nSupport editorial boards in achieving journal objectives and performance goals.\nMaintain excellent professional relationships across global teams.\nJournal Development & Performance\nDrive journal growth through process improvements and workflow standardization.\nMonitor submission flow, peer review efficiency, and publication timelines.\nSupport initiatives to improve Abstracting & Indexing (A&I) status and Impact Factor performance.\nGuide editors on indexing requirements and journal development strategies.\nMarketing & Promotion\nCollaborate with marketing teams on:\nCall for Papers campaigns\nSpecial Issue promotions\nImpact Factor announcements\nArticle and journal promotion activities\nSupport conference and event-related promotional activities.\nReporting & Business Management\nPrepare journal performance, publisher, and KPI reports.\nMonitor portfolio performance and contribute to overall P&L management.\nMaintain journal-specific reports and product-related documentation.\nEscalate risks and operational issues to management when required.\nContracts & Renewals\nUnderstand, draft, review, and support negotiation of journal contracts, renewals, and addenda.\nProduct & Content Solutions\nSupport onboarding, maintenance, and renewal of new products and content solutions.\nStay updated on publishing industry trends and market developments.\nRequired Skills & Experience\n2-3+ years' experience in journal publishing, editorial management, or scholarly publishing.\nStrong understanding of:\nPeer review processes\nAcademic publishing workflows\nPublication ethics\nJournal business models\nPublishing contracts\nExperience with Abstracting & Indexing applications and journal development initiatives.\nProficiency in:\nMicrosoft Excel\nPowerPoint\nSharePoint\nMicrosoft Teams\nOutlook\nExcellent written and verbal communication skills.\nStrong stakeholder management and problem-solving abilities.\nExperience with journal/peer-review management systems is preferred.\nKey Competencies\nStakeholder Management\nJournal Portfolio Management\nEditorial Operations\nData Analysis & Reporting\nCommunication & Relationship Building\nProcess Improvement\nTime Management\nCommercial Awareness\nAttention to Detail\nDiversity, Equity, and Inclusion\nAt Sage we are committed to building a diverse and inclusive team that is representative of all sections of society and to sustaining a culture that celebrates difference, encourages authenticity, and creates a deep sense of belonging. We welcome applications from all members of society irrespective of age, disability, sex or gender identity, sexual orientation, color, race, nationality, ethnic or national origin, religion or belief as creating value through diversity is what makes us strong.  As a business and as an organization with an increasingly agile workforce, we're open to flexible working arrangements where appropriate.",
+      "source_adapter": "teamtailor_rss",
+      "source_portal": "https://careers.sagepub.com/jobs",
+      "functional_score": 100.0,
+      "matched_stm_signals": [
+        "managing editor",
+        "journals",
+        "editorial",
+        "publishing",
+        "peer review",
+        "scholarly publishing",
+        "academic publishing",
+        "special issue",
+        "publication ethics",
+        "journal",
+        "society"
+      ]
+    },
+    {
+      "company": "SAGE Publishing",
+      "company_aliases": [
+        "Sage",
+        "SAGE India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.1,
+      "title": "Publishing Editor - Engineering & Materials Science",
+      "location": "Unspecified",
+      "work_mode": "Global",
+      "posted_raw": "Wed, 23 Dec 2026 22:20:17 -0800",
+      "posted_date": "2026-12-23",
+      "age_days": 5,
+      "apply_url": "https://careers.sagepub.com/jobs/8943619-publishing-editor-engineering-materials-science",
+      "department": "Research",
+      "description": "About Sage:\nSage is a global academic publisher of books, journals, and library resources with a growing range of technologies to enable discovery, access, and engagement. Believing that research and education are critical in shaping society, 24-year-old Sara Miller McCune founded Sage in 1965. Today, we are controlled by a group of trustees charged with maintaining our independence and mission indefinitely.\nYour new role:\nReport to\nPublisher - China, Engineering & Materials Science\n.\nTo actively manage a portfolio of Engineering and Materials Science journals, developing its quality, profile, market share and financial performance in line with Sage's strategy.\nTo work closely with publishing partners and journal editorial boards, maintaining positive relationships and providing high-quality service and guidance.\nTo support journal launch, purchase and take-over in line with Sage’s strategy.\nAs\nPublishing Editor\n, you will :\nGuide the quality, profile, market share, and financial performance of journals within the assigned portfolio.\nActively manage journal editor performance, establishing and implementing best practice with regard to manuscript submission, peer review process, revision and resubmission policies, and optimal editorial board function. Undertake recruitment of new editors or replace editors where necessary.\nMonitor the financial performance of journals in the assigned portfolio, maximising revenues and controlling costs.\nProvide information and advice to journal editors and partner societies to help them improve the quality of content published in their journals.\nSuccessfully negotiate editor and society contract renewals, produce profit and loss statements, prepare draft contracts and lead contract approval process through to contract signature.\nLead journal editorial board meetings and represent Sage at conferences where appropriate.\nLiaise with other departments to ensure that the journals are produced, marketed and distributed in an appropriate way and within acceptable costs.\nWhere required, be responsible for handling acquired titles from contract through to publication by Sage by coordinating with other departments to ensure necessary actions are completed on time.\nSupport the Publisher in launching journals with institutional partners and launching new Sage-owned journals, as well as purchasing and taking over journals to grow new business.\nSupport the Publisher as required with departmental projects and tasks.\nCould you be our new\nPublishing Editor\n?\nExperience in running journals, ideally at an academic or scientific journal publisher.\nGood understanding of the journal publication process and industry.\nStrong oral and written communication skills in English and Chinese, able to delivering presentations and communicate information confidently and clearly.\nExcellent relationship management skills.\nA cover letter is important to us -\nThis offers the hiring manager valuable insights into how your skill set aligns with the role, what unique contributions you can bring to the team and why you are interested in this position. Therefore, when applying for this role online, please upload your cover letter and CV as one document\n. Applications without a cover letter may regrettably not be reviewed.\nDiversity, Equity, and Inclusion\nAt Sage we are committed to building a diverse and inclusive team that is representative of all sections of society and to sustaining a culture that celebrates difference, encourages authenticity, and creates a deep sense of belonging. We welcome applications from all members of society irrespective of age, disability, sex or gender identity, sexual orientation, color, race, nationality, ethnic or national origin, religion or belief as creating value through diversity is what makes us strong.  As a business and as an organization with an increasingly agile workforce, we're open to flexible working arrangements where appropriate.\nCompany Acknowledgement\nThis job description is not contractual. To perform this role successfully, you must perform each of the key accountabilities satisfactorily. To meet changes in business operational, procedural or technical requirements Sage may add, remove or amend/change the accountabilities for this position and you should be aware that you may be asked to undertake reasonable tasks and activities outside those for which you are primarily employed.",
+      "source_adapter": "teamtailor_rss",
+      "source_portal": "https://careers.sagepub.com/jobs",
+      "functional_score": 100.0,
+      "matched_stm_signals": [
+        "publishing editor",
+        "journals",
+        "editorial",
+        "publishing",
+        "peer review",
+        "manuscript",
+        "editorial board",
+        "journal",
+        "scientific",
+        "society"
+      ]
+    },
+    {
+      "company": "SAGE Publishing",
+      "company_aliases": [
+        "Sage",
+        "SAGE India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.1,
+      "title": "Sharepoint Specialist",
+      "location": "Unspecified",
+      "work_mode": "Global",
+      "posted_raw": "Fri, 11 Dec 2026 09:10:45 -0800",
+      "posted_date": "2026-12-11",
+      "age_days": 17,
+      "apply_url": "https://careers.sagepub.com/jobs/8874986-sharepoint-specialist",
+      "department": "Technology",
+      "description": "Sharepoint Specialist – Permanent - £59,000 - £64,000p/a\nJoin us and be part of a mission-driven, independent publisher. You’ll work with a diverse group of people who share a passion for empowering researchers, educators, and institutions to shape the future.\nAbout Sage:\nSage is a global academic publisher of books, journals, and library resources with a growing range of technologies to enable discovery, access, and engagement. Believing that research and education are critical in shaping society, Sara Miller McCune founded Sage in 1965. Today, we are controlled by a group of trustees charged with maintaining our independence and mission indefinitely.\nOur guaranteed independence means we’re free to:\nDo more\n– supporting an equitable academic future, furthering disciplines that drive social change, and helping social and behavioural science make an impact\nWork together\n– building lasting relationships, championing diverse perspectives, and co-creating resources to transform teaching and learning\nThink long-term\n– experimenting, taking risks, and investing in new ideas\nAbout our Team:\nYou’ll join a collaborative, multi‑disciplinary engineering team that builds the publishing systems powering critical business operations across content delivery, access control, workflow, analytics, eCommerce, finance, and metadata management. Working closely with product managers, architects, designers, and stakeholders across multiple business units, the team focuses on creating reliable, scalable, and modern solutions that enable colleagues and customers to work, learn, and innovate with confidence. Together, we champion continuous improvement, shared learning, and inclusive engineering practices that help every team member thrive.\nCould you be our new Sharepoint Specialist?\nExtensive hands-on experience of SharePoint Online and modern SharePoint development, configuration, administration and support in a complex enterprise environment\nExpert knowledge of modern sites, hub sites, pages, web parts, lists, libraries, metadata, content types, navigation, search, permissions and external sharing.\nSharePoint architecture, administration and back-end dependencies including Purview, Powershell, or Microsoft Graph.\nPower Automate, with working knowledge of Power Apps and the wider Power Platform ecosystem.\nExperience designing, supporting or governing Microsoft 365 Copilot agents, SharePoint agents or comparable AI-enabled experience is desirable.\nSecurity, privacy, permissions, compliance and information protection principles within Microsoft 365.\nAbility to analyse requirements, challenge constructively and recommend solutions that balance customer need, technical quality, governance and long-term supportability.\nRelevant Microsoft certifications in SharePoint, Microsoft 365, Power Platform or Copilot technologies\nYour new role:\nProvide technical subject matter expertise and day-to-day service ownership for SharePoint Modern across Sage, with accountability for a sustainable service aligned to business needs.\nPartner with business teams, site and content owners, and Internal Communications, to translate their objectives into effective SharePoint experiences and develop sites beyond initial migration.\nProvide expert consultancy, design and configuration of intuitive, accessible and scalable SharePoint solutions aligned with organisational standards, covering site and hub architecture, navigation, lists, libraries, pages, web parts, metadata, content types, search, permissions and sharing\nOwn the SharePoint governance and information lifecycle standards, which encompasses provisioning, naming, ownership, access, information architecture, storage, archiving and deletion.\nPartner with content owners and the Technical Training team to support clear review cycles, publishing controls and records management, using content and space usage insights to address inactive, duplicated, unmanaged or outdated information.\nLead the SharePoint development, building capability among site owners, champions and Digital Workplace colleagues through reusable standards, guidance, demonstrations, clinics and knowledge-sharing that enable independent problem solving.\nSupport and build SharePoint-connected automations and lightweight business solutions using Power Automate and Power Apps.\nOwn Level 3 and above SharePoint tickets and work closely with Infrastructure, Tech Support, other Technology teams.\nServe as an escalation point for Level 2 and above support tickets, using root-cause analysis, technical expertise and industry best practice.\nOverview of benefits:\n25 days annual leave (plus bank holidays) with 2 additional floating personal days.\nHybrid working up to 2 days per week in office and a home working allowance.\nLife assurance, income protection, and travel insurance.\nPrivate medical cover and access to the company doctor.\nTuition scheme and support for pursuing professional qualifications, including access to Sage books and journals.\nVariety of snacks and beverages available in the office.\nHealthy lifestyle reimbursement and anniversary trips.\nAccess to Company loans (season ticket loan, rental deposit loan, cycle loan).\nWe’re a Disability Confident Employer (Level 1).\nIf you’d like to apply under this scheme, please let us know in your application.\nWe’re committed to making our recruitment process accessible and inclusive. If you’d like to request reasonable adjustments, please email\nhumanresources@sagepub.co.uk\n. Please note we only accept applications via email if an adjustment has been agreed.\nClosing date for applications: 5th of January 2027\nTo ensure we can give each application the attention it deserves, we may consider bringing the closing date forward. Therefore, we encourage you to submit your application as soon as possible to ensure it is considered.\nDiversity, Equity, and Inclusion\nAt Sage, we are committed to building a diverse and inclusive team and to sustaining a culture that celebrates diversity, encourages authenticity, and builds a deep sense of belonging. We encourage applications from all members of society irrespective of age, disability, sex or gender identity, sexual orientation, colour, race, nationality, ethnic or national origin, religion, or belief as crafting value through diversity is what makes us strong.",
+      "source_adapter": "teamtailor_rss",
+      "source_portal": "https://careers.sagepub.com/jobs",
+      "functional_score": 28.7,
+      "matched_stm_signals": [
+        "journals",
+        "publishing",
+        "metadata",
+        "society"
+      ]
+    },
+    {
+      "company": "SAGE Publishing",
+      "company_aliases": [
+        "Sage",
+        "SAGE India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.1,
+      "title": "Journal Development Editor",
+      "location": "Unspecified",
+      "work_mode": "Global",
+      "posted_raw": "Fri, 11 Dec 2026 05:28:03 -0800",
+      "posted_date": "2026-12-11",
+      "age_days": 18,
+      "apply_url": "https://careers.sagepub.com/jobs/8873584-journal-development-editor",
+      "department": "Research",
+      "description": "Journal Development Editor – £49,520 per annum – Permanent\nJoin us and be part of a mission-driven, independent publisher. You’ll work with a diverse group of people who share a passion for empowering researchers, educators, and institutions to shape the future.\nAbout Sage:\nSage  is a global academic publisher of books, journals, and library resources with a growing range of technologies to enable discovery, access, and engagement. Believing that research and education are critical in shaping society, Sara Miller McCune founded Sage in 1965. Today, we are controlled by a group of trustees charged with maintaining our independence and mission indefinitely.\nOur guaranteed independence means we’re free to:\nDo more\n– supporting an equitable academic future, furthering disciplines that drive social change, and helping social and behavioural science make an impact\nWork together\n– building lasting relationships, championing diverse perspectives, and co-creating resources to transform teaching and learning\nThink long-term\n– experimenting, taking risks, and investing in new ideas\nAbout our Team:\nThis role sits within a collaborative editorial team focused on developing and launching new open access academic journals. Working closely with colleagues across Sage, the team brings new journal concepts to life and builds the foundations they need for long-term development. The role involves working directly with academics, including Editors-in-Chief and editorial board members, bringing together internal expertise and external perspectives to create distinctive journals that serve their academic communities.\nCould you be our new Journal Development Editor? We are looking for someone who is:\nExperienced in launching, relaunching or developing academic journals within scholarly publishing, with a practical understanding of how journals operate and develop.\nKnowledgeable about the academic publishing lifecycle, including editorial structures, peer review, manuscript handling and production.\nFamiliar with open access publishing and interested in the commercial and operational factors that support sustainable journal development.\nExperienced in building productive relationships with academic editors, researchers or other external partners, ideally including experience of Editor-in-Chief recruitment.\nComfortable handling several projects or workstreams at once, keeping track of deadlines, dependencies and risks while adapting when priorities change.\nConfident using research and analysis to understand markets, competitors and communities and turn your findings into clear recommendations.\nA clear and collaborative communicator who can form relationships and influence effectively.\nCommercially aware, with the ability to consider audience needs, publishing goals and financial factors when making recommendations.\nYour new role:\nAs a\nJournal Development Editor\n, you will take a portfolio of new open access journal concepts from approval through to launch. You will shape each concept into a clear, differentiated academic proposition, build the editorial, operational and commercial foundations required for success, and bring together colleagues and academic partners to keep launches moving forward. From appointing Editors-in-Chief to establishing workflows and developing early content pipelines, you will play a central role in turning promising ideas into established new journals.\nIn this role, you’ll:\nDevelop new journal concepts into clear, evidence-based propositions, using market research, competitor insight and input from academic communities.\nShape the editorial and publishing model for each journal, including its aims and scope, peer-review approach, editorial structure and workflows.\nLead the recruitment and onboarding of Editors-in-Chief, from identifying and engaging candidates through to interviews, recommendations and contract discussions.\nPartner with Editors-in-Chief to build effective editorial teams and develop a strong pipeline of launch content.\nWork closely with the Research Community Engagement and Commissioning teams to expand editorial boards, develop special collections and build a strong content pipeline for each journal's launch and first year of development.\nCoordinate the operational set-up of new journals, working with colleagues across Sage to ensure the systems, workflows and other key elements are in place for launch.\nPartner with Marketing to support soft and hard launches, providing journal copy, content and assets for promotional and editorial recruitment activity.\nManage multiple launch plans, taking action to keep delivery on track and raising issues when needed.\nPrepare journals for their next stage of development and lead a structured handover to the Publishing Editor at hard launch.\nUndertake selected relaunch and focused development projects for existing journals in the portfolio, including reviewing journal positioning and scope, recruiting new editors, strengthening editorial boards and developing content pipelines.\nOverview of Benefits\n25 days annual leave (plus bank holidays) with 2 additional floating personal days.\nHybrid working up to 2 days per week in office and a home working allowance.\nLife assurance, income protection, and travel insurance.\nPrivate medical cover and access to the company doctor.\nTuition scheme and support for pursuing professional qualifications, including access to Sage books and journals.\nVariety of snacks and beverages available in the office.\nHealthy lifestyle reimbursement and anniversary trips.\nAccess to Company loans (season ticket loan, rental deposit loan, cycle loan).\nWe’re a Disability Confident Employer (Level 1).\nIf you’d like to apply under this scheme, please let us know in your application.\nWe’re committed to making our recruitment process accessible and inclusive. If you’d like to request reasonable adjustments, please email\nhumanresources@sagepub.co.uk\n. Please note we only accept applications via email if an adjustment has been agreed.\nClosing date for applications: Wednesday 6th January.\nTo ensure we can give each application the attention it deserves, we may consider bringing the closing date forward. Therefore, we encourage you to submit your application as soon as possible to ensure it is considered.\nDiversity, Equity, and Inclusion\nAt Sage, we are committed to building a diverse and inclusive team and to sustaining a culture that celebrates diversity, encourages authenticity, and builds a deep sense of belonging. We encourage applications from all members of society irrespective of age, disability, sex or gender identity, sexual orientation, colour, race, nationality, ethnic or national origin, religion, or belief as crafting value through diversity is what makes us strong.",
+      "source_adapter": "teamtailor_rss",
+      "source_portal": "https://careers.sagepub.com/jobs",
+      "functional_score": 100.0,
+      "matched_stm_signals": [
+        "publishing editor",
+        "journals",
+        "editorial",
+        "publishing",
+        "peer review",
+        "manuscript",
+        "scholarly publishing",
+        "academic publishing",
+        "editorial board",
+        "open access",
+        "journal",
+        "society"
+      ]
+    },
+    {
+      "company": "SAGE Publishing",
+      "company_aliases": [
+        "Sage",
+        "SAGE India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.1,
+      "title": "Advisor – Journal Operations",
+      "location": "Unspecified",
+      "work_mode": "Global",
+      "posted_raw": "Fri, 11 Dec 2026 10:28:01 -0800",
+      "posted_date": "2026-12-11",
+      "age_days": 17,
+      "apply_url": "https://careers.sagepub.com/jobs/8875085-advisor-journal-operations",
+      "department": "Customer Service & Fulfilment",
+      "description": "Role Purpose\nThe Advisor is responsible for delivering exceptional customer service by managing author queries and requests through email in a timely, accurate, and professional manner. The role requires proficiency in journal management systems, Open Access payment processes, and operational workflows. The Analyst is also expected to contribute to continuous improvement initiatives, knowledge management, training development, and cross-functional collaboration to enhance operational efficiency and customer experience.\nKey Accountabilities\nCustomer Support & Operations\nManage Journal Operations inboxes, ensuring customer satisfaction and adherence to established SLA, quality, and productivity targets.\nRespond to author and stakeholder inquiries accurately and efficiently through email communications.\nWork across multiple publishing platforms and applications, including ScholarOne, STS, SMART, and the Sage Open Access Portal.\nMaintain a strong understanding of author payment processes and journal operational workflows.\nKnowledge Management & Process Excellence\nDevelop, maintain, and optimize canned responses to improve response quality and efficiency.\nContribute to the creation, review, and maintenance of internal and external knowledge-base articles, ensuring content remains accurate and current.\nPrepare and maintain daily productivity and performance reports.\nActively identify opportunities for process improvement and recommend solutions for local and global implementation.\nRepresent the team in Continuous Improvement Initiatives (CII) and support operational excellence projects.\nTraining & Development\nDemonstrate continuous learning and self-development in relevant business and process areas.\nIdentify team training needs and support the creation of learning resources, including RISE and REACH courses.\nAssist in developing specialized knowledge and skills within the team through coaching and knowledge sharing.\nCollaboration & Stakeholder Management\nBuild effective working relationships with internal stakeholders across departments and regions.\nSupport coordination between multiple operational workstreams within the Open Access process.\nCollaborate with global teams and participate in meetings and calls during regular and occasional extended working hours as required.\nProvide operational support to team members and business functions as needed.\nSkills, Qualifications & Experience\nFunctional Knowledge & Skills\nStrong customer service orientation with a commitment to delivering high-quality support.\nExcellent written and verbal communication skills.\nStrong time management, prioritization, and organizational skills.\nHigh degree of accountability and attention to detail.\nProficiency in Microsoft Office applications; advanced Excel skills are desirable.\nFamiliarity with publishing and peer review systems such as ScholarOne, STS, SMARTJ, and A2R is desirable but not essential.\nAbility to analyze issues, solve problems, and recommend process improvements.\nQualifications & Experience\nGraduate or Postgraduate in any discipline.\n1–2 years of relevant experience in customer service, publishing operations, journal management, or a related field.\nExperience working in a service-oriented, SLA-driven environment is preferred.\nSage Management Competencies\nStrategic Awareness\nDemonstrates an understanding of organizational objectives and aligns activities to support Sage’s strategic goals.\nInterpersonal Effectiveness\nBuilds positive relationships by communicating with empathy, respect, and professionalism while embracing Sage values.\nResults Orientation\nConsistently strives to achieve service, quality, and productivity targets through ownership, commitment, and perseverance.\nPersonal Integrity\nDemonstrates honesty, accountability, reliability, and adherence to Sage’s Code of Conduct and Values.\nBusiness Judgment\nApplies sound judgment, analytical thinking, and problem-solving skills to address issues and make informed decisions.\nEffective Communication\nCommunicates clearly, professionally, and proactively with stakeholders while sharing relevant information and updates.\nAccelerates Execution\nDrives efficiency and continuous improvement by identifying opportunities to enhance processes and outcomes.\nWorks Effectively with Others\nCollaborates effectively across teams, functions, and geographies to achieve shared business objectives.\nDiversity, Equity, and Inclusion\nAt Sage we are committed to building a diverse and inclusive team that is representative of all sections of society and to sustaining a culture that celebrates difference, encourages authenticity, and creates a deep sense of belonging. We welcome applications from all members of society irrespective of age, disability, sex or gender identity, sexual orientation, color, race, nationality, ethnic or national origin, religion or belief as creating value through diversity is what makes us strong.  As a business and as an organization with an increasingly agile workforce, we're open to flexible working arrangements where appropriate.",
+      "source_adapter": "teamtailor_rss",
+      "source_portal": "https://careers.sagepub.com/jobs",
+      "functional_score": 100.0,
+      "matched_stm_signals": [
+        "publishing operations",
+        "journal operations",
+        "publishing",
+        "peer review",
+        "scholarone",
+        "sla",
+        "open access",
+        "journal",
+        "society"
+      ]
+    },
+    {
+      "company": "SAGE Publishing",
+      "company_aliases": [
+        "Sage",
+        "SAGE India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.1,
+      "title": "Royalty Administrator",
+      "location": "Unspecified",
+      "work_mode": "Onsite/Unspecified",
+      "posted_raw": "Tue, 08 Dec 2026 17:58:40 -0800",
+      "posted_date": "2026-12-08",
+      "age_days": 20,
+      "apply_url": "https://careers.sagepub.com/jobs/8857391-royalty-administrator",
+      "department": "Finance",
+      "description": "About our Team:\nSage's Royalty team makes sure the authors, editors and partners behind our books and journals are paid accurately and on time. We set up new contracts, run monthly royalty accruals and deliver quarterly, semi-annual and annual payment runs. We work closely with Editorial, Acquisitions and Legal, and with Global Royalty colleagues in the UK and India.\nRecent acquisitions have added royalties for several divisions, and we are moving our journal titles to a new royalty system. This new role will help us do both, covering book and journal contracts.\nYour new role:\nReporting to the Royalty Supervisor, you will make sure contractual advances, royalties, stipends and ad hoc payments are accurate and paid on time. You will:\nManage the timely payment of contractual royalties, advances, stipends and ad hoc payments for the Global Royalty team\nSet up new contracts in our royalty systems and work with Editorial, Legal, authors, editors and contracted partners to confirm every payment matches the contract\nCollect and maintain payee tax details, tax forms and contact information, and handle sensitive changes such as deceased-author documentation and payment assignments\nCalculate and post month-end journals for royalty accruals and advances, and run payment cycles on quarterly, semi-annual and annual schedules\nMaintain Finance and Editorial schedules and dashboards, and answer senior management questions about payments and royalty data\nHelp migrate our royalties to a new system: build deep system expertise, run user acceptance testing, confirm migrated data is accurate and set up controls to keep it that way\nCould you be our new Royalty Administrator? Do you have:\nRoyalty administration experience, or closely related experience such as setting up contract rates, calculating commissions or royalty-style accounting\nConfidence reading and interpreting a range of contracts, including advances and tiered royalty rates\nWorking knowledge of core accounting: double-entry bookkeeping, journal entries, reconciliations, provisions and accruals\nStrong Excel skills, including pivot tables and report analysis, plus Word and PowerPoint\nHigh attention to detail, strong organization and discretion with confidential payment data\nComfort juggling several priorities and deadlines, telling urgent from important\nClear, professional communication with colleagues and external partners, including Sage teams in the UK and India\nExperience with Power BI, financial systems or DocuSign is a plus. Royalty experience from music, entertainment or publishing is a great fit. We will train you on our royalty systems.\nLocation:\nThis is a hybrid role based at our Thousand Oaks, California office, and you will need to live within commuting distance. From January 2027, the team works in the office two days a week.\nIf you have a disability and you need any support during the application process, please contact hr.resume@sagepub.com. All qualified applicants are encouraged to apply.\nPay Transparency & Benefits Package:\nSage Publishing is committed to being an inclusive employer where all individuals are treated with fairness and respect. Sage is proud to be an equal opportunity workplace and is an affirmative action employer.\nCompensation at Sage is influenced by several factors, including but not limited to skill set, nature and level of experience, qualifications, and other relevant considerations. Please note that the compensation details listed in U.S. role postings reflect the base salary only and do not include bonuses or benefits. Your recruiter can share more about the specific salary range and additional aspects of the compensation/benefits package for this position during the hiring process. If your desired salary falls outside of this range, we hope you'll still apply as there may be other positions that better align.\nIn addition to compensation, Sage offers a highly competitive and comprehensive PPO medical, dental, and vision care benefits package with SAGE covering most of the premium costs. Unique program benefits that support a healthy life, a company-sponsored anniversary trip every 5 years, a 401(k)-matching program of 100% up to 5% of pay, and other significant meaningful benefits. In alignment with our value for education, Sage offers financial support for bachelor's and graduate-level degree programs as well as learning for personal interest.\nSage offers freedom and autonomy in your day-to-day with hybrid or remote work, depending on the role. Join the nearly 2,000 Sage employees worldwide who deliver products and services that serve to fulfill our noble goal of education and dissemination of knowledge globally. We’d love to meet you!\nDiversity, Equity, and Inclusion\nAt Sage we are committed to building a diverse and inclusive team that is representative of all sections of society and to sustaining a culture that celebrates difference, encourages authenticity, and creates a deep sense of belonging. We welcome applications from all members of society irrespective of age, disability, sex or gender identity, sexual orientation, color, race, nationality, ethnic or national origin, religion or belief as creating value through diversity is what makes us strong. As a business and as an organization with an increasingly agile workforce, we're open to flexible working arrangements where appropriate.",
+      "source_adapter": "teamtailor_rss",
+      "source_portal": "https://careers.sagepub.com/jobs",
+      "functional_score": 29.7,
+      "matched_stm_signals": [
+        "journals",
+        "editorial",
+        "publishing",
+        "journal",
+        "society"
+      ]
+    },
+    {
+      "company": "SAGE Publishing",
+      "company_aliases": [
+        "Sage",
+        "SAGE India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.1,
+      "title": "Publishing Editor I",
+      "location": "Unspecified",
+      "work_mode": "Global",
+      "posted_raw": "Tue, 08 Dec 2026 17:39:33 -0800",
+      "posted_date": "2026-12-08",
+      "age_days": 20,
+      "apply_url": "https://careers.sagepub.com/jobs/8857375-publishing-editor-i",
+      "department": "Research",
+      "description": "About our Team:\nSage's Research division publishes journals for scholars and societies worldwide. Our journals editorial team manages a portfolio of social and behavioral science journals, working closely with marketing, sales and production colleagues and with the societies and editors we publish for.\nYour new role:\nAs Publishing Editor I, you'll manage a portfolio of around 20–30 Sage-owned and society-owned journals in the social and behavioral sciences. You'll own each journal's editorial and financial development, from performance and indexing to contracts and editor relationships. This role supports the business, technical and administrative side of journal publishing. It does not involve writing or editing our content.\nIn this role you will:\nDevelop strategies to grow journal performance, usage, citations and visibility, including abstracting and indexing opportunities\nMonitor bibliometrics, finances and market trends, and use them to inform journal and portfolio strategy\nManage society and editor contracts, including renewals, amendments and negotiations\nTrack financial performance and make sure journals meet revenue and cost targets\nBuild strong relationships with editors, societies, authors and reviewers\nWork with marketing, sales and production to coordinate journal activity and resolve issues\nPrepare reports and organize editorial board meetings\nPartner with editors and societies to improve diversity and representation across authors, editors and boards\nCould you be our new Publishing Editor?\nBachelor's degree\nAt least two years of publishing experience, ideally with an academic or scientific journal publisher\nWorking knowledge of the journal publication process and how research is conducted\nExcellent written and verbal communication, and confidence presenting to internal and external groups\nStrong organizational, analytical and problem-solving skills, with close attention to detail\nComfort analyzing financial reports and managing multiple projects to deadline\nProficiency in Microsoft Office, including Excel\nWillingness to travel overnight occasionally\nNice to have:\nExperience as an editorial assistant, associate or assistant editor, managing editor or production editor\nIntermediate-to-advanced Excel, including VBA and macros\nFamiliarity with project management tools or HTML\nAll qualified applicants are encouraged to apply.\nPay Transparency & Benefits Package:\nSage Publishing is committed to being an inclusive employer where all individuals are treated with fairness and respect. Sage is proud to be an equal opportunity workplace and is an affirmative action employer.\nCompensation at Sage is influenced by several factors, including but not limited to skill set, nature and level of experience, qualifications, and other relevant considerations.  Please note that the compensation details listed in U.S. role postings reflect the base salary only and do not include bonuses or benefits. Your recruiter can share more about the specific salary range and additional aspects of the compensation/benefits package for this position during the hiring process. If your desired salary falls outside of this range, we hope you'll still apply as there may be other positions that better align.\nIn addition to compensation, Sage offers a highly competitive and comprehensive PPO medical, dental, and vision care benefits package with SAGE covering most of the premium costs. Unique program benefits that support a healthy life, a company-sponsored anniversary trip every 5 years, a 401(k)-matching program of 100% up to 5% of pay, and other significant meaningful benefits. In alignment with our value for education, Sage offers financial support for bachelor's and graduate-level degree programs as well as learning for personal interest.\nSage offers freedom and autonomy in your day-to-day with hybrid or remote work, depending on the role. Join the nearly 2,000 Sage employees worldwide who deliver products and services that serve to fulfill our noble goal of education and dissemination of knowledge globally. We’d love to meet you!\nDiversity, Equity, and Inclusion\nSage Publishing is committed to being an inclusive employer where all individuals are treated with fairness and respect, regardless of age, disability, gender identity, marriage and partnership status, pregnancy and parental responsibilities, race, religion and belief, sex, or sexual orientation.\nWe believe that diversity is a cornerstone of a vibrant culture. We want Sage to be an organization where the most talented staff and high-potential staff are recruited, have the opportunity to grow, and want to work. We strive to achieve a better representation of diverse talent at all levels, including leadership, across our workforce.",
+      "source_adapter": "teamtailor_rss",
+      "source_portal": "https://careers.sagepub.com/jobs",
+      "functional_score": 100.0,
+      "matched_stm_signals": [
+        "managing editor",
+        "production editor",
+        "publishing editor",
+        "editorial assistant",
+        "journals",
+        "editorial",
+        "publishing",
+        "editorial board",
+        "journal",
+        "scientific",
+        "society"
+      ]
+    },
+    {
+      "company": "SAGE Publishing",
+      "company_aliases": [
+        "Sage",
+        "SAGE India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.1,
+      "title": "Scientific Editor",
+      "location": "Unspecified",
+      "work_mode": "Global",
+      "posted_raw": "Wed, 25 Nov 2026 21:16:07 -0800",
+      "posted_date": "2026-11-25",
+      "age_days": 33,
+      "apply_url": "https://careers.sagepub.com/jobs/8797641-scientific-editor",
+      "department": "Research",
+      "description": "Job Purpose\nThe Senior Scientific Editor will oversee the editorial and strategic development of assigned academic journals, ensuring high-quality publishing standards and advancing journal impact. This role requires expertise in manuscript evaluation, team work, stakeholder engagement, and operational management. The successful candidate will contribute to journal growth and uphold diversity, equity, and inclusion (DEI) principles in publishing practices.\nPrimary Responsibilities\nManuscript Evaluation and Decision Making\nParticipate in the daily running of assigned journals.\nUnderstand and assess submitted papers on a broad range of topics within the aims and scopes of assigned journals.\nEvaluate and make final accept decisions on manuscripts at a level of deep understanding of the subject matter so that you can interrogate peer reviewers’ comments and author’s responses.\nStay up-to-date with latest relevant research and publishing practices to be: confident in making final decisions; provide expert input when required.\nJournal Strategy and Development\nProvide expert input in the following areas:\nLead Editorial Board recruitment and maintain a functioning editorial board\nResearch and suggest possible Special Collection topics, Guest Editors and article titles for the Commissioning team to enact\nMarketing initiatives to target specific researchers\nImprovements in journal processes and workflows that ensure maintenance of quality and ability to meet Key Performance Indicators (KPIs).\nTeam Leadership and Development\nAbility to coach other/new editorial team members, as required, fostering professional growth.\nWork within an inclusive and collaborative environment, promoting diversity, equity, and inclusion (DEI) for team members and academic contributors.\nStakeholder Engagement\nCollaborate with internal and external stakeholders to ensure journal quality and reputation.\nIn particular, work with Senior Scientific Editor and Journal Manager, as required, to ensure portfolio success\nAdvocate and implement DEI principles in manuscript evaluation and academic partnerships.\nOperational Management\nManage around 1200 submissions annually, ensuring journal performance metrics and KPIs are achieved, and that high-quality publishing is maintained.\nStay informed on organizational strategies and initiatives, incorporating them into editorial work.\nQualifications\nEducation:\nA PhD in a relevant scientific discipline and/or an advanced medical degree is preferred.\nAn MSc qualification in the subject area may be suitable but only if the person has appropriate editorial experience within scholarly publishing.\nExperience:\nIn-depth postgraduate research in a relevant scientific discipline is desired.\nPrevious editorial experience in assessing research manuscripts and handling manuscripts through peer review is an asset but not essential.\nExpertise in a broad range of topics within the subject area(s) of assigned journal(s) is the aim; however, candidates with in-depth knowledge of some of the areas and has the ability to learn on the job, will be considered.\nSkills:\nStrong analytical and decision-making abilities, and a keen eye for detail to ensure consistent quality of work.\nStrong communication and interpersonal skills to work effectively with diverse teams and stakeholders.\nKey Competencies\nAbility to efficiently manage and prioritize a high volume of manuscript submissions through to final decision.\nA proactive, growth-focused mindset, good commercial awareness and a strong understanding of the Open Access journals publishing business and processes\n.\nCommitment to advancing DEI initiatives in academic publishing.\nA cover letter is important to us,\nthis offers the hiring manager valuable insights into how your skill set aligns with the role, what unique contributions you can bring to the team and why you are interested in this position. Therefore, when applying for this role online, please upload your cover letter and CV as one document\n.\nApplications without a cover letter may regrettably not be reviewed.\nDiversity, Equity, and Inclusion\nAt Sage we are committed to building a diverse and inclusive team that is representative of all sections of society and to sustaining a culture that celebrates difference, encourages authenticity, and creates a deep sense of belonging. We welcome applications from all members of society irrespective of age, disability, sex or gender identity, sexual orientation, color, race, nationality, ethnic or national origin, religion or belief as creating value through diversity is what makes us strong.  As a business and as an organization with an increasingly agile workforce, we're open to flexible working arrangements where appropriate.",
+      "source_adapter": "teamtailor_rss",
+      "source_portal": "https://careers.sagepub.com/jobs",
+      "functional_score": 100.0,
+      "matched_stm_signals": [
+        "journal manager",
+        "journals",
+        "editorial",
+        "publishing",
+        "peer review",
+        "manuscript",
+        "scholarly publishing",
+        "academic publishing",
+        "editorial board",
+        "volume",
+        "open access",
+        "journal",
+        "scientific",
+        "society"
+      ]
+    },
+    {
+      "company": "SAGE Publishing",
+      "company_aliases": [
+        "Sage",
+        "SAGE India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.1,
+      "title": "Editorial Coordinator - Peer Review",
+      "location": "Unspecified",
+      "work_mode": "Global",
+      "posted_raw": "Thu, 19 Nov 2026 22:11:26 -0800",
+      "posted_date": "2026-11-19",
+      "age_days": 39,
+      "apply_url": "https://careers.sagepub.com/jobs/8771988-editorial-coordinator-peer-review",
+      "department": "Global Publishing",
+      "description": "To support peer review operations for assigned journals by coordinating vendor activities, managing journal workflows, and serving as a key liaison between editors, vendors, and internal stakeholders. The role is responsible for ensuring compliance with established processes, service standards, and timelines to facilitate efficient, high-quality, and timely journal delivery.\nKey Accountabilities\nManage day-to-day peer review operations for assigned journals, ensuring adherence to journal workflows, SLAs, quality standards, and turnaround times.\nCoordinate with external vendors to ensure the accurate and timely completion of operational tasks, escalating issues when necessary.\nAct as the editorial operations representative for assigned journals, collaborating closely with Publishing Editors, Production Editors, Research Integrity, Technical teams (e.g., Sage Journal Screening, Halo), and other key stakeholders to maintain seamless workflow execution.\nServe as a primary operational point of contact for editors, authors, reviewers, vendors, and internal teams, ensuring professional, clear, and timely communication.\nMonitor manuscript progress throughout the peer review lifecycle and proactively follow up on overdue actions to support timely editorial decisions.\nPerform peer review administration activities in accordance with journal workflow guidelines, including manuscript screening, task allocation, mailbox management, and workflow tracking.\nPrepare and maintain reports on journal performance, workflow efficiency, service levels, and vendor KPIs as required by management.\nApply standard operating procedures, tools, and policies consistently while exercising sound judgment in escalating exceptions and complex cases.\nIdentify process improvement opportunities, recurring operational challenges, and workflow efficiencies, contributing to continuous improvement initiatives.\nEscalate sensitive or challenging stakeholder communications appropriately and share positive feedback and success stories with the wider team.\nSupport operational excellence by ensuring high standards of accuracy, responsiveness, and customer service across all journal activities.\nSkills & Competencies\nProven experience in peer review and journal operations.\nStrong vendor management and stakeholder engagement skills.\nExcellent organizational and time-management abilities, with the capacity to manage multiple priorities simultaneously.\nStrong verbal and written communication skills, with the ability to work effectively with diverse global stakeholders.\nAnalytical and problem-solving mindset with sound decision-making and escalation judgment.\nProficiency in Microsoft Office applications, including Outlook, Word, Excel, and PowerPoint.\nAbility to work independently while maintaining a collaborative team-oriented approach.\nStrong attention to detail and commitment to service quality.\nQualifications & Experience\nBachelor's degree in any discipline.\n2-4 years of relevant experience in peer review, scholarly publishing, journal operations, or editorial management.\nExperience working with manuscript submission and peer review systems will be an advantage.\nDiversity, Equity, and Inclusion\nAt Sage we are committed to building a diverse and inclusive team that is representative of all sections of society and to sustaining a culture that celebrates difference, encourages authenticity, and creates a deep sense of belonging. We welcome applications from all members of society irrespective of age, disability, sex or gender identity, sexual orientation, color, race, nationality, ethnic or national origin, religion or belief as creating value through diversity is what makes us strong.  As a business and as an organization with an increasingly agile workforce, we're open to flexible working arrangements where appropriate.",
+      "source_adapter": "teamtailor_rss",
+      "source_portal": "https://careers.sagepub.com/jobs",
+      "functional_score": 100.0,
+      "matched_stm_signals": [
+        "editorial coordinator",
+        "journal operations",
+        "journals",
+        "editorial",
+        "publishing",
+        "peer review",
+        "manuscript",
+        "scholarly publishing",
+        "turnaround",
+        "vendor management",
+        "research integrity",
+        "journal",
+        "society"
+      ]
+    },
+    {
+      "company": "SAGE Publishing",
+      "company_aliases": [
+        "Sage",
+        "SAGE India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.1,
+      "title": "Analyst-Channel Support",
+      "location": "Unspecified",
+      "work_mode": "Global",
+      "posted_raw": "Wed, 18 Nov 2026 03:07:00 -0800",
+      "posted_date": "2026-11-18",
+      "age_days": 41,
+      "apply_url": "https://careers.sagepub.com/jobs/8760998-analyst-channel-support",
+      "department": "Customer Service & Fulfilment",
+      "description": "Job Purpose\nThe\nAnalyst – Channel Support\nis responsible for the accurate and timely processing of journal subscription orders, renewals, and payments received through subscription agents, electronic channels, and other customer touchpoints. The role ensures data integrity across subscription management systems by validating incoming order files, processing cash batches, resolving exceptions, and supporting effective invoicing, fulfilment, customer service, and revenue recognition.\nIn addition to operational processing, the Analyst leverages data and technology to enhance service delivery and operational efficiency. Using Excel, Microsoft applications, and emerging analytical tools, the role supports data analysis, process monitoring, automation initiatives, reporting, and continuous improvement activities. As expertise develops, the Analyst will build proficiency in SQL, Power BI, AI-enabled tools, and automation technologies to deliver data-driven insights and scalable process improvements.\nThe role works closely with global stakeholders, technical teams, subscription agents, and customer-facing functions to support business operations, system enhancements, testing activities, and journal transition projects.\nKey Responsibilities\nOrder Processing & Operational Excellence\nProcess subscription orders, renewals, claims, electronic orders, and cash batches accurately and within agreed service levels.\nValidate incoming subscription-agent files and ensure successful system uploads and postings.\nInvestigate, resolve, or appropriately escalate processing exceptions, discrepancies, and system-related issues.\nMonitor operational workflows to ensure data accuracy, timely fulfilment, and revenue integrity.\nSupport subscriber-data migration and journal transition activities in accordance with business, financial, and customer-service requirements.\nCustomer & Stakeholder Support\nRespond to customer and agent inquiries professionally and within agreed turnaround times.\nProvide accurate information regarding subscriptions, renewals, claims, payments, and account-related queries.\nCollaborate with internal and external stakeholders to resolve operational issues and improve customer experience.\nSupport telephone-based customer interactions when required.\nData Analysis & Reporting\nUtilize Excel, Microsoft applications, and reporting tools to analyze operational data and identify trends, exceptions, and improvement opportunities.\nMonitor key operational metrics and support the preparation of reports, dashboards, and business insights.\nConduct root-cause analysis on processing failures and recommend corrective actions.\nSupport evidence-based decision-making through data validation, analysis, and reporting.\nProcess Improvement, Automation & Change Support\nIdentify opportunities to streamline workflows, reduce manual effort, strengthen controls, and improve efficiency.\nSupport automation initiatives using digital, AI, and workflow technologies where applicable.\nParticipate in process reviews, user acceptance testing (UAT), implementation activities, and post-deployment evaluations.\nDocument process changes and contribute to the development of standard operating procedures (SOPs).\nTrack the performance and effectiveness of process improvements and automation solutions.\nCollaboration & Continuous Improvement\nPartner with global teams, technical specialists, and business stakeholders to support operational excellence.\nAssist with IPOs, JIRA tickets, work requests, and other agreed service-improvement initiatives.\nMaintain accurate process documentation and contribute to team knowledge-sharing activities.\nSupport training, change adoption, and continuous learning initiatives within the team.\nProactively identify risks and escalate issues that may impact service delivery, customer satisfaction, or business performance.\nSkills, Qualifications & Experience\nEssential Skills\nStrong written and verbal communication skills.\nExcellent attention to detail and commitment to data accuracy.\nStrong analytical, problem-solving, and organizational skills.\nAbility to prioritize workload, manage multiple tasks, and meet deadlines.\nExperience working with operational data and identifying trends, risks, and improvement opportunities.\nProficiency in Microsoft Office applications, particularly\nExcel\n.\nAbility to follow established processes while exercising sound judgment in issue resolution.\nCollaborative mindset with the ability to work effectively across cross-functional and global teams.\nAbility to document processes and communicate information clearly and effectively.\nPreferred Skills\nExperience with\nSQL\n,\nPower BI\n, or other data analysis and visualization tools.\nExposure to automation platforms, workflow technologies, or AI-enabled productivity tools.\nExperience supporting process improvement, operational change, testing, or transformation initiatives.\nUnderstanding of subscription management, order processing, customer service, or publishing operations would be advantageous.\nQualifications & Experience\nGraduate or Postgraduate degree in any discipline.\n1–2 years of experience in operations, customer support, subscription management, order processing, business operations, data analysis, or a related field.\nExperience working with large datasets, operational reporting, and process improvement initiatives is desirable.\nDiversity, Equity, and Inclusion\nAt Sage we are committed to building a diverse and inclusive team that is representative of all sections of society and to sustaining a culture that celebrates difference, encourages authenticity, and creates a deep sense of belonging. We welcome applications from all members of society irrespective of age, disability, sex or gender identity, sexual orientation, color, race, nationality, ethnic or national origin, religion or belief as creating value through diversity is what makes us strong.  As a business and as an organization with an increasingly agile workforce, we're open to flexible working arrangements where appropriate.",
+      "source_adapter": "teamtailor_rss",
+      "source_portal": "https://careers.sagepub.com/jobs",
+      "functional_score": 42.3,
+      "matched_stm_signals": [
+        "publishing operations",
+        "publishing",
+        "turnaround",
+        "journal",
+        "society"
+      ]
+    },
+    {
+      "company": "SAGE Publishing",
+      "company_aliases": [
+        "Sage",
+        "SAGE India"
+      ],
+      "tier": 1,
+      "side": "Client Publisher",
+      "company_weight": 1.1,
+      "title": "Advertising Operation Coordinator",
+      "location": "Unspecified",
+      "work_mode": "Global",
+      "posted_raw": "Mon, 02 Nov 2026 20:23:38 -0800",
+      "posted_date": "2026-11-02",
+      "age_days": 56,
+      "apply_url": "https://careers.sagepub.com/jobs/8654434-advertising-operation-coordinator",
+      "department": "Marketing",
+      "description": "The Advertising Operations Coordinator plays a critical role in supporting\nSage's\nglobal advertising sales business by ensuring the accurate execution, placement, and delivery of digital advertisements across assigned journal portfolios. This position serves as a key operational link between advertisers, sales teams, society partners, and internal stakeholders, helping safeguard advertising revenue through effective campaign management, quality control, and exceptional customer service.\nScope & Responsibility\nThe Advertising Operations Coordinator provides administrative support to the advertising sales operations of the global Commercial Sales department. This position ensures\nSage's\nprofitable growth by coordinating digital advertising in assigned journals and supporting the work of the Account Executives through administrative activities, providing customer service to internal and external stakeholders, and conducting quality reviews to ensure digital advertisements are executed accurately and without errors.\nKey Responsibilities\nAdvertising Operations & Campaign Management\nReceive, review, process, and traffic digital advertising artwork across assigned journals and platforms.\nEnsure all advertising materials meet technical specifications, quality standards, and publication requirements before deployment.\nCoordinate advertisement scheduling and placement to ensure campaigns are delivered accurately and on time.\nMonitor advertising campaigns and resolve any placement, delivery, or technical issues promptly.\nQuality Assurance & Revenue Protection\nConduct thorough quality checks on advertising artwork, links, creative assets, and campaign configurations.\nReview live advertisements to verify correct placement, functionality, and adherence to client requirements.\nIdentify and escalate discrepancies, ensuring corrective actions are implemented in a timely manner.\nSupport revenue protection efforts by minimizing campaign errors, missed placements, and delivery issues.\nStakeholder & Customer Support\nServe as a point of contact for advertisers, Account Executives, and internal stakeholders regarding campaign execution and artwork requirements.\nProvide responsive and professional customer service to internal and external customers.\nCollaborate with Sales, Advertising Operations, and Production teams to ensure smooth campaign delivery.\nMaintain strong working relationships with society partners, advertisers, and global commercial teams.\nAdministrative & Reporting Support\nMaintain accurate campaign records and documentation within relevant systems.\nAssist with reporting, data validation, and operational tracking activities.\nSupport sales teams with administrative tasks related to advertising campaign execution and management.\nContribute to process improvements aimed at enhancing efficiency, accuracy, and customer experience.\nKey Stakeholders\nThe Advertising Operations Coordinator works closely with:\nAdvertising Operations Supervisor\nSenior Advertising Coordinator\nAccount Executives\nAdvertising Manager\nDigital Advertising Operations Manager\nJournal Advertisers\nSociety Partners\nCommercial Sales Teams (US & UK)\nSkills & Competencies\nStrong attention to detail and commitment to quality.\nExcellent organizational and time-management skills.\nAbility to manage multiple campaigns and deadlines simultaneously.\nStrong customer service and stakeholder management capabilities.\nEffective verbal and written communication skills.\nProblem-solving mindset with a proactive approach.\nAbility to work collaboratively in a fast-paced, global environment.\nDesired Experience\nExperience in advertising operations, campaign management, digital publishing, customer support, sales operations, or related administrative roles.\nExposure to digital advertising platforms, content management systems, or campaign trafficking processes is preferred.\nExperience coordinating with multiple stakeholders and managing competing priorities.\nStrong proficiency in Microsoft Office applications, particularly Excel.\nImpact of the Role\nThis role has a direct impact on advertising revenue and client satisfaction by ensuring digital advertisements are executed accurately, delivered on time, and displayed as intended. Effective performance in this position minimizes revenue leakage, enhances operational efficiency, and supports the continued growth of\nSage's\nglobal advertising business.\nAll other content can remain unchanged unless you'd like the JD further modernized and made more candidate-friendly.\nDiversity, Equity, and Inclusion\nAt Sage we are committed to building a diverse and inclusive team that is representative of all sections of society and to sustaining a culture that celebrates difference, encourages authenticity, and creates a deep sense of belonging. We welcome applications from all members of society irrespective of age, disability, sex or gender identity, sexual orientation, color, race, nationality, ethnic or national origin, religion or belief as creating value through diversity is what makes us strong.  As a business and as an organization with an increasingly agile workforce, we're open to flexible working arrangements where appropriate.",
+      "source_adapter": "teamtailor_rss",
+      "source_portal": "https://careers.sagepub.com/jobs",
+      "functional_score": 25.3,
+      "matched_stm_signals": [
+        "journals",
+        "publishing",
+        "journal",
+        "society"
+      ]
+    },
+    {
+      "company": "TNQ Technologies",
+      "company_aliases": [
+        "TNQ",
+        "TNQTech",
+        "TNQ Books and Journals"
+      ],
+      "tier": 2,
+      "side": "Vendor",
+      "company_weight": 1.0,
+      "title": "Copy Editor",
+      "location": "Chennai, India",
+      "work_mode": "Onsite/Unspecified",
+      "posted_raw": "",
+      "posted_date": null,
+      "age_days": null,
+      "apply_url": "https://tnqtech.com/careers/copy-editor/",
+      "department": "Content / Editorial",
+      "description": "Copy Editor\nCopy Editor\n2 – 6 years of experience\nAPPLY NOW\nAbout the role\nTNQTech is looking for a copy editor to join our growing team of people working to redefine content and technology in the scholarly publishing landscape. As a copy editor, you’ll work both independently and with a team of editors to deliver manuscripts that are edited as per journal/publisher style guides. You will work with the team to maintain a high standard of work, while monitoring the work of trainee editors and giving them constructive feedback.\nResponsibilities\nCopy edit articles as per the journal’s and/or publisher’s expectations and deliver error-free work\nCheck and correct punctuation, spelling, and subject-verb agreement\nCommunicate with other departments where necessary to ensure your edits are accurate\nMentor and offer feedback to trainee editors\nThe ideal candidate\nA graduate with 2-6 years of experience in copy editing books/journals for any reputed STM publisher\nSomeone with a keen eye for detail, who possesses excellent verbal and written English skills\nAn MS Office expert\nAn enthusiastic learner with a passion for reading and editing\nSomeone who can train junior editors on a variety of topics relevant to TNQTech’s work\nSomeone who is available to work in rotational shifts\nBonus: a copy editor with experience in editing chemistry-related articles\nAPPLY NOW",
+      "source_adapter": "tnq_html",
+      "source_portal": "https://tnqtech.com/careers/open-positions/",
+      "functional_score": 61.7,
+      "matched_stm_signals": [
+        "copy editor",
+        "journals",
+        "publishing",
+        "scholarly publishing",
+        "copy editing",
+        "journal"
+      ]
+    },
+    {
+      "company": "TNQ Technologies",
+      "company_aliases": [
+        "TNQ",
+        "TNQTech",
+        "TNQ Books and Journals"
+      ],
+      "tier": 2,
+      "side": "Vendor",
+      "company_weight": 1.0,
+      "title": "Language Editor",
+      "location": "Chennai, India",
+      "work_mode": "Onsite/Unspecified",
+      "posted_raw": "",
+      "posted_date": null,
+      "age_days": null,
+      "apply_url": "https://tnqtech.com/careers/language-editor/",
+      "department": "Content / Editorial",
+      "description": "Language Editor\nLanguage Editor\n1 – 7 years of experience\nAPPLY NOW\nAbout the role\nTNQTech is looking for a language editor to join our growing team of people working to redefine content and technology in the scholarly publishing landscape. As a language editor, you’ll work both independently and with a team of editors to deliver manuscripts that are edited as per journal/publisher style guides, and review all corrections made by authors/publishers. You will be tasked with maintaining a high standard of work through quality circles, among other methods. You will mentor trainee editors and identify gaps in training. You will also have the opportunity to make processes more efficient and be involved in improving the tools used in-house.\nResponsibilities\nEdit manuscripts for books and journals, checking for spelling, grammar, punctuation, clarity, and consistency, and rephrase sentences if necessary\nEdit manuscripts according to each publisher’s language requirements\nMentor editor trainees, giving them constructive feedback, and review their manuscripts to maintain a high standard of work\nReview author and/or publisher corrections, analyse errors, and recommend training needs\nLead quality circles based on error analysis\nIdentify bugs in tools and record them for further analysis\nMake recommendations for automation where possible for more efficient processes\nThe ideal candidate\nA graduate with 1-7 years of experience in language editing of STM journals and books\nSomeone with a keen eye for detail, and excellent verbal and written English skills\nAn MS Office expert\nAn enthusiastic learner with a passion for reading and editing\nAPPLY NOW",
+      "source_adapter": "tnq_html",
+      "source_portal": "https://tnqtech.com/careers/open-positions/",
+      "functional_score": 48.3,
+      "matched_stm_signals": [
+        "language editor",
+        "journals",
+        "publishing",
+        "scholarly publishing",
+        "journal"
+      ]
+    },
+    {
+      "company": "Straive",
+      "company_aliases": [
+        "SPi Global",
+        "SPi",
+        "Straive India"
+      ],
+      "tier": 2,
+      "side": "Vendor",
+      "company_weight": 1.0,
+      "title": "REQ_0997 - Production Editor",
+      "location": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_raw": "",
+      "posted_date": null,
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a64196dfa13fd4",
+      "department": "Production Editing",
+      "description": "Job Summary:\nThe production editor communicates directly with the author and clients to facilitate the movement of all print and digital products within a program before it moves to the production phase.\nRole and Responsibilities:\n• Managing project schedules and scope, monitoring and overseeing authors, subject experts, and vendors in terms of meeting program requirements, schedule, budget, and quality for multiple projects simultenously.\n• Managing and mitigating risk, budget oversight, managing and updating stakeholders, and ensuring final product scope and quality.\n• Communicating with client, author, freelancers, and internal teams to follow up on deliveries, clarify instructions, and requirements.\n• Managing client SLA (Service Level Agreement) for all interim and final deliveries.\nDesired candidate:\n• Associate’s degree or higher, with preferred strong writing and self-review skills.\n• Excellent customer service skills, including written, verbal, and interpersonal skills.\n• Ability to use Microsoft Office (Word, Excel, and PowerPoint) and to understand, query, and implement feedback.\n• Experience – 1 to 5 Years",
+      "source_adapter": "straive_html",
+      "source_portal": "https://www.straive.com/careers/job-postings/",
+      "functional_score": 37.3,
+      "matched_stm_signals": [
+        "production editor",
+        "sla"
+      ]
+    },
+    {
+      "company": "Straive",
+      "company_aliases": [
+        "SPi Global",
+        "SPi",
+        "Straive India"
+      ],
+      "tier": 2,
+      "side": "Vendor",
+      "company_weight": 1.0,
+      "title": "REQ_1042 - Production Editor",
+      "location": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_raw": "",
+      "posted_date": null,
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a642692cc04d6e",
+      "department": "Production Editing",
+      "description": "Job Summary:\nThe production editor communicates directly with the author and clients to facilitate the movement of all print and digital products within a program before it moves to the production phase.\nRoles and responsibilities:\n• Managing project schedules and scope, monitoring and overseeing authors, subject experts, and vendors in terms of meeting program requirements, schedule, budget, and quality for multiple projects simultaneously.\n• Managing and mitigating risk, budget oversight, managing and updating stakeholders, and ensuring final product scope and quality.\n• Communicating with clients, authors, freelancers, and internal teams to follow up on deliveries, and clarify instructions, and requirements.\n• Managing client SLA (Service Level Agreement) for all interim and final deliveries.\nDesired skills and requirements:\n• Requires 0-1 year of experience\n• Associate’s degree or higher, with preferred strong writing and self-review skills.\n• Excellent customer service skills, including written, verbal, and interpersonal skills.\n• Ability to use Microsoft Office (Word, Excel, and PowerPoint) and to understand, query, and implement feedback.",
+      "source_adapter": "straive_html",
+      "source_portal": "https://www.straive.com/careers/job-postings/",
+      "functional_score": 37.3,
+      "matched_stm_signals": [
+        "production editor",
+        "sla"
+      ]
+    },
+    {
+      "company": "Straive",
+      "company_aliases": [
+        "SPi Global",
+        "SPi",
+        "Straive India"
+      ],
+      "tier": 2,
+      "side": "Vendor",
+      "company_weight": 1.0,
+      "title": "REQ_1307 - Production Editor",
+      "location": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_raw": "",
+      "posted_date": null,
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a643f970bd2cb7",
+      "department": "Production Editing",
+      "description": "Job summary:\nThe production editor communicates directly with the author and clients to facilitate the movement of all print and digital products within a program before it moves to the production phase.\nKey responsiblities:\n• Managing project schedules and scope, monitoring and overseeing authors, subject experts, and vendors in terms of meeting program requirements, schedule, budget, and quality for multiple projects simultenously.\n• Managing and mitigating risk, budget oversight, managing and updating stakeholders, and ensuring final product scope and quality.\n• Communicating with client, author, freelancers, and internal teams to follow up on deliveries, clarify instructions, and requirements.\n• Managing client SLA (Service Level Agreement) for all interim and final deliveries.\nSkills & Experience:\n• Associate’s degree or higher, with preferred strong writing and self-review skills.\n• Excellent customer service skills, including written, verbal, and interpersonal skills.\n• Ability to use Microsoft Office (Word, Excel, and PowerPoint) and to understand, query, and implement feedback.\n• Experience – 1 to 5 Years",
+      "source_adapter": "straive_html",
+      "source_portal": "https://www.straive.com/careers/job-postings/",
+      "functional_score": 37.3,
+      "matched_stm_signals": [
+        "production editor",
+        "sla"
+      ]
+    },
+    {
+      "company": "Straive",
+      "company_aliases": [
+        "SPi Global",
+        "SPi",
+        "Straive India"
+      ],
+      "tier": 2,
+      "side": "Vendor",
+      "company_weight": 1.0,
+      "title": "We Are Hiring: Copy Editor",
+      "location": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_raw": "",
+      "posted_date": null,
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a6621066f130ef",
+      "department": "Editing-Styling",
+      "description": "Job Description\nWe are seeking a\nseasoned Copy Editor to lead the development, processing, and quality\nenhancement of graphic materials for published works. You will be the bridge\nbetween raw creative inputs and flawless publication-ready assets, ensuring\nour multicolor images are expertly retouched, our color correction is precise,\nand our pre-flighting standards are world-class.\nKey responsibilities\n:\n•\nEnhancing author\n’\ns text to improve the overall readability of research articles.\n•\nHandling high level of copy editing which\nincludes both style and language aspects.\n•\nHandling heavy math articles/books.\n•\nHandling complex tables and chemical\nequations.\n•\nFamiliar with various style manuals such\nas Chicago, APA, CBE, AMA and MLA.\n•\nEnhancing the author\n’\ns language style.\n•\nEye for details to identify poorly\nwritten articles.\nDesired skills and Experience\n:\n•\nMinimum 5 years to 10 years of experience\nin Copy Editing / Language Editing of journals/books with high emphasis on\nquality.\n•\nSound knowledge in concepts of copy\nediting.\n•\nFamiliar with publisher\n’\ns house style and journal specifications.\n•\nExcellent command over English (both\nwritten and verbal skills).\n•\nStrong in English grammar, especially in\nsubject\n–\nverb agreement.\n•\nFlexible to work in rotational shift.\n•\nProficiency in MS Office suite: Excel,\nWord, PowerPoint\n•\nMastery of journal styles, usage, etc.\nRequired Education &\nExperience\nEducation:\nBachelor’s\ndegree in any field\nExperience: 5-10 years\nof\nrelevant experience\nRecognition & Achievements\nWe have been\nrecognized as a Star Performer in Data & AI Services Specialists -\nEverest’s\nNorth America\nPEAK Matrix 2025, and as a Leader in AIM’s Pema Quadrant of Agentic AI\nService\nProviders - 2025.\nIn\nNov 2023, Straive acquired Gramener, an award-winning, design-led data\nscience\ncompany, enhancing our data, analytics, and AI\ncapabilities. In June 2025, we acquired SG\nAnalytics, a leading\nprovider of AI-powered insights and contextual analytics services.\nFor\nmore information, please visit our\n🌐\nWebsite\nhttps://www.straive.com/",
+      "source_adapter": "straive_html",
+      "source_portal": "https://www.straive.com/careers/job-postings/",
+      "functional_score": 42.3,
+      "matched_stm_signals": [
+        "copy editor",
+        "journals",
+        "copy editing",
+        "journal"
+      ]
+    },
+    {
+      "company": "Straive",
+      "company_aliases": [
+        "SPi Global",
+        "SPi",
+        "Straive India"
+      ],
+      "tier": 2,
+      "side": "Vendor",
+      "company_weight": 1.0,
+      "title": "REQ-1029-Copy Editing",
+      "location": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_raw": "",
+      "posted_date": null,
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a63a6cb563abd2",
+      "department": "Editing-Language",
+      "description": "Job Description\nWe are looking for a meticulous and detail-oriented Copy Editor to join our editorial team. This role focuses on maintaining the highest quality standards for scientific, technical, medical, and academic publications. As a Copy Editor, you will ensure grammatical precision, stylistic consistency, and adherence to established style guides while managing complex content workflows within fast-paced production cycles. You will be responsible for refining manuscripts for clarity and impact, ensuring they are publication-ready and meet the specific requirements of global publishers.\nKey Responsibilities\nPerform comprehensive copyediting and proofreading of books, journals, and academic manuscripts to ensure grammatical accuracy, spelling, and punctuation.\nEnsure stylistic consistency and adherence to specified style guides (e.g., CMOS, APA, AMA, Harvard, Vancouver) and client-specific requirements.\nConduct factual checks, verify reference citations, and resolve inconsistencies in text, tables, and figures.\nIdentify, track, and resolve author queries, coordinating with project managers and editorial teams to ensure smooth production flow.\nEdit and format complex scientific and technical content, including equations, math notation, and diverse layout structures.\nPerform quality control (QC) checks on processed items to deliver error-free, publication-ready content within defined deadlines.\nKey Tech Stack and Skills\nEditorial Proficiency: Excellent command of English (grammar, syntax, and usage). Strong expertise in applying industry-standard style guides (Chicago Manual of Style, APA, AMA, etc.).\nSoftware Skills: Advanced proficiency in Microsoft Word (including Track Changes), Adobe Acrobat, and PDF editing. Familiarity with LaTeX, XML, or MathType is highly desirable.\nDomain Knowledge: Solid understanding of STM (Scientific, Technical, Medical) or HSS (Humanities and Social Sciences) publishing workflows.\nAnalytical Skills: High level of attention to detail with the ability to manage multiple projects simultaneously under tight deadlines.\nCommunication: Ability to communicate effectively with authors, internal teams, and clients to provide clarity and resolve editing discrepancies.\nRequired Education & Experience\nBachelor’s or Master’s degree in English, Life Sciences, Mathematics, or a closely related field.\nProven experience in copyediting, proofreading, or editorial roles within the publishing industry.\nDemonstrated experience handling STM or HSS manuscripts for international publishers.\nRecognition & Achievements\n● We have been recognized as a Star Performer in Data & AI Services Specialists - Everest’s North America PEAK Matrix 2025, and as a Leader in AIM’s Pema Quadrant of Agentic AI Service Providers - 2025.\n● In Nov 2023, Straive acquired Gramener, an award-winning, design-led data science company, enhancing our data, analytics, and AI capabilities. In June 2025, we acquired SG Analytics, a leading provider of AI-powered insights and contextual analytics services.\nFor more information, please visit our 🌐Website https://www.straive.com/\n\"Straive is an equal opportunity employer. We celebrate diversity and are committed to creating an inclusive environment for all employees. All employment decisions are based on business needs, job requirements, and individual qualifications, without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, veteran, or disability status.\"",
+      "source_adapter": "straive_html",
+      "source_portal": "https://www.straive.com/careers/job-postings/",
+      "functional_score": 89.9,
+      "matched_stm_signals": [
+        "copy editor",
+        "journals",
+        "editorial",
+        "publishing",
+        "xml",
+        "copyediting",
+        "copy editing",
+        "proofreading",
+        "latex",
+        "scientific"
+      ]
+    },
+    {
+      "company": "Straive",
+      "company_aliases": [
+        "SPi Global",
+        "SPi",
+        "Straive India"
+      ],
+      "tier": 2,
+      "side": "Vendor",
+      "company_weight": 1.0,
+      "title": "REQ_0647 - Copy Editing -Adyar",
+      "location": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_raw": "",
+      "posted_date": null,
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a639334951ff31",
+      "department": "Intake",
+      "description": "Key Responsibilities:\n• Analyzes projects assigned and carries out corrections according to job specifications and standards.\n• Processes documents according to guidelines as well as job specifications and standards.\n• Attends orientation and listens to instructions being disseminated and ensures that these are well understood.\n• Checks and corrects documents for possible errors according to job specifications and standards.\n• Accomplishes daily performance sheet and ensures that all necessary data recorded are correct.\n• Informs superiors of any discrepancies encountered while doing the assigned task.\n• Maintains the Company’s daily time requirement.\n• Asks for updates or changes in instructions in case he/she was absent for a short or long period of time.\n• Uses the necessary reference materials (e.g. dictionaries, updated forms, sample published book etc.) and non-consumable supplies (e.g. PC, printer, stapler, etc.) properly.\n• Adheres to process/es work instructions.\n• Ensure that the company’s quality system procedures are implemented.\n• Maintains cleanliness and orderliness in the work area.\n• Complies with the Company Code of Conduct and to all existing company policies.\n• Follows what is written and agreed in the Confidentiality Agreement.\n• Performs other duties as may be assigned.",
+      "source_adapter": "straive_html",
+      "source_portal": "https://www.straive.com/careers/job-postings/",
+      "functional_score": 16.0,
+      "matched_stm_signals": [
+        "copy editing"
+      ]
+    },
+    {
+      "company": "Straive",
+      "company_aliases": [
+        "SPi Global",
+        "SPi",
+        "Straive India"
+      ],
+      "tier": 2,
+      "side": "Vendor",
+      "company_weight": 1.0,
+      "title": "REQ_1780 - Copy Editing",
+      "location": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_raw": "",
+      "posted_date": null,
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a6566e23016c07",
+      "department": "Editing-Styling",
+      "description": "Job Summary:\nCopy Editing\nKey responsibilities:\n• Enhancing author’s text to improve the overall readability of research articles.\n• Handling high level of copy editing which includes both style and language aspects.\n• Handling heavy math articles/books.\n• Handling complex tables and chemical equations.\n• Familiar with various style manuals such as Chicago, APA, CBE, AMA and MLA.\n• Enhancing the author’s language style.\n• Eye for details to identify poorly written articles.\nSkill & Experience:\n• Minimum 6 months to 3 years of experience in Copy Editing / Language Editing of journals/books with high emphasis on quality.\n• Sound knowledge in concepts of copy editing.\n• Familiar with publisher’s house style and journal specifications.\n• Excellent command over English (both written and verbal skills).\n• Strong in English grammar, especially in subject–verb agreement.\n• Flexible to work in rotational shift.\n• Proficiency in MS Office suite: Excel, Word, PowerPoint\n• Mastery of journal styles, usage, etc.",
+      "source_adapter": "straive_html",
+      "source_portal": "https://www.straive.com/careers/job-postings/",
+      "functional_score": 28.7,
+      "matched_stm_signals": [
+        "journals",
+        "copy editing",
+        "journal"
+      ]
+    },
+    {
+      "company": "Straive",
+      "company_aliases": [
+        "SPi Global",
+        "SPi",
+        "Straive India"
+      ],
+      "tier": 2,
+      "side": "Vendor",
+      "company_weight": 1.0,
+      "title": "REQ_1535 - Latex Pagination",
+      "location": "Pondicherry",
+      "work_mode": "Onsite/Unspecified",
+      "posted_raw": "",
+      "posted_date": null,
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a650bc9c0b8a5e",
+      "department": "Pagination-Latex, Tex",
+      "description": "Job summary:\nLatex pagination\nKey responsibilities:\n• In-depth knowledge of pagination software.\n• XML knowledge.\n• Typography.\n• Equation breaking.\n• Table alignment.\n• Math knowledge.\nSkills & experience:\n• Minimum 1 year experience.\n• Willing to work in rotational shifts.\n• Ability to meet production target.\n• Willingness to learn.\n• Flexibility/adaptability.\n• Self-motivated.\n• Tex coding.\n• Good communication skills\n• Team player\n• Problem-solving and decision-making skills\n• Innovative and creative.",
+      "source_adapter": "straive_html",
+      "source_portal": "https://www.straive.com/careers/job-postings/",
+      "functional_score": 38.0,
+      "matched_stm_signals": [
+        "xml",
+        "pagination",
+        "latex"
+      ]
+    },
+    {
+      "company": "Straive",
+      "company_aliases": [
+        "SPi Global",
+        "SPi",
+        "Straive India"
+      ],
+      "tier": 2,
+      "side": "Vendor",
+      "company_weight": 1.0,
+      "title": "0412-XML-Pondy",
+      "location": "Pondicherry,",
+      "work_mode": "Onsite/Unspecified",
+      "posted_raw": "",
+      "posted_date": null,
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a63808a154861d",
+      "department": "Conversion",
+      "description": "",
+      "source_adapter": "straive_html",
+      "source_portal": "https://www.straive.com/careers/job-postings/",
+      "functional_score": 12.0,
+      "matched_stm_signals": [
+        "xml"
+      ]
+    },
+    {
+      "company": "Straive",
+      "company_aliases": [
+        "SPi Global",
+        "SPi",
+        "Straive India"
+      ],
+      "tier": 2,
+      "side": "Vendor",
+      "company_weight": 1.0,
+      "title": "Hiring for XML - Lateral",
+      "location": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_raw": "",
+      "posted_date": null,
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a670e7709658b4",
+      "department": "Packaging",
+      "description": "Responsibilities:\nDevelop, implement, and manage XML data structures and schemas to meet organizational needs.\nCollaborate with cross-functional teams to integrate XML with various applications and systems.\nOptimize XML workflows to improve data interchange and processing efficiency.\nEnsure compliance with industry standards and best practices in XML data management.\nTroubleshoot and resolve XML-related issues, providing technical support to team members.\nConduct training sessions and workshops to educate staff on XML best practices and tools.\nStay updated on emerging trends in XML technologies and recommend improvements.\nQualifications:\nBachelor’s degree in Computer Science, Information Technology, or a related field.\nProven experience in XML development and management, including XSLT, XPath, and XML Schema.\nStrong understanding of data interchange formats and standards (e.g., JSON, HTML).\nExperience with XML tools and libraries (e.g., Saxon, Apache Xerces).\nExcellent analytical and problem-solving skills.\nStrong communication skills, with the ability to convey complex technical concepts to non-technical stakeholders.",
+      "source_adapter": "straive_html",
+      "source_portal": "https://www.straive.com/careers/job-postings/",
+      "functional_score": 12.0,
+      "matched_stm_signals": [
+        "xml"
+      ]
+    },
+    {
+      "company": "Straive",
+      "company_aliases": [
+        "SPi Global",
+        "SPi",
+        "Straive India"
+      ],
+      "tier": 2,
+      "side": "Vendor",
+      "company_weight": 1.0,
+      "title": "REQ_2452 - XML",
+      "location": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_raw": "",
+      "posted_date": null,
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a665ee814205d6",
+      "department": "Conversion",
+      "description": "",
+      "source_adapter": "straive_html",
+      "source_portal": "https://www.straive.com/careers/job-postings/",
+      "functional_score": 12.0,
+      "matched_stm_signals": [
+        "xml"
+      ]
+    }
+  ]
+}

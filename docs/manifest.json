@@ -1,0 +1,25 @@
+{
+  "name": "STM Publishing Jobs Radar",
+  "short_name": "STM Jobs",
+  "description": "Live India STM publishing openings across Tier 1 publishers and Tier 2 vendors, ranked by functional role match.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1220",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

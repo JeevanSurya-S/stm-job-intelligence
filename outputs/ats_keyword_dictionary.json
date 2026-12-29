@@ -1,0 +1,4506 @@
+{
+  "generated_at": "2026-12-29T14:50:44.069176+00:00",
+  "corpus_summary": {
+    "total_jds": 34,
+    "elsevier_jds": 10,
+    "company_breakdown": {
+      "Elsevier": 10,
+      "SAGE Publishing": 11,
+      "TNQ Technologies": 2,
+      "Straive": 11
+    }
+  },
+  "buckets": {
+    "exact_ats_keywords": [
+      {
+        "term": "peer review",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 10,
+        "weighted_jd_score": 12.6,
+        "total_occurrences": 22,
+        "df_percent": 29.4,
+        "elsevier_jd_count": 4,
+        "elsevier_percent": 40.0,
+        "impact_score": 36.12,
+        "companies": [
+          "Elsevier",
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "scholarly publishing",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 6,
+        "weighted_jd_score": 6.4,
+        "total_occurrences": 6,
+        "df_percent": 17.6,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 18.88,
+        "companies": [
+          "SAGE Publishing",
+          "TNQ Technologies"
+        ]
+      },
+      {
+        "term": "stakeholder management",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 5,
+        "weighted_jd_score": 6.3,
+        "total_occurrences": 7,
+        "df_percent": 14.7,
+        "elsevier_jd_count": 2,
+        "elsevier_percent": 20.0,
+        "impact_score": 18.83,
+        "companies": [
+          "Elsevier",
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "editorial board",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 4,
+        "weighted_jd_score": 4.4,
+        "total_occurrences": 6,
+        "df_percent": 11.8,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 13.89,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "production editor",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 4,
+        "weighted_jd_score": 4.1,
+        "total_occurrences": 7,
+        "df_percent": 11.8,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 13.34,
+        "companies": [
+          "SAGE Publishing",
+          "Straive"
+        ]
+      },
+      {
+        "term": "open access",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 3,
+        "weighted_jd_score": 3.3,
+        "total_occurrences": 7,
+        "df_percent": 8.8,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 11.35,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "academic publishing",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 3,
+        "weighted_jd_score": 3.3,
+        "total_occurrences": 3,
+        "df_percent": 8.8,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 10.31,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "journal manager",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 2,
+        "weighted_jd_score": 2.6,
+        "total_occurrences": 4,
+        "df_percent": 5.9,
+        "elsevier_jd_count": 1,
+        "elsevier_percent": 10.0,
+        "impact_score": 8.9,
+        "companies": [
+          "Elsevier",
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "quality assurance",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 2,
+        "weighted_jd_score": 2.6,
+        "total_occurrences": 2,
+        "df_percent": 5.9,
+        "elsevier_jd_count": 1,
+        "elsevier_percent": 10.0,
+        "impact_score": 8.13,
+        "companies": [
+          "Elsevier",
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "research integrity",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 2,
+        "weighted_jd_score": 2.6,
+        "total_occurrences": 2,
+        "df_percent": 5.9,
+        "elsevier_jd_count": 1,
+        "elsevier_percent": 10.0,
+        "impact_score": 8.13,
+        "companies": [
+          "Elsevier",
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "managing editor",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 2,
+        "weighted_jd_score": 2.2,
+        "total_occurrences": 3,
+        "df_percent": 5.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 7.57,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "publishing operations",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 2,
+        "weighted_jd_score": 2.2,
+        "total_occurrences": 2,
+        "df_percent": 5.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 7.13,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "quality control",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 2,
+        "weighted_jd_score": 2.1,
+        "total_occurrences": 2,
+        "df_percent": 5.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 6.88,
+        "companies": [
+          "SAGE Publishing",
+          "Straive"
+        ]
+      },
+      {
+        "term": "journal management",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.1,
+        "total_occurrences": 2,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 4.39,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "copyediting",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.0,
+        "total_occurrences": 2,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 4.14,
+        "companies": [
+          "Straive"
+        ]
+      },
+      {
+        "term": "proofreading",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.0,
+        "total_occurrences": 2,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 4.14,
+        "companies": [
+          "Straive"
+        ]
+      },
+      {
+        "term": "editorial coordinator",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.1,
+        "total_occurrences": 1,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 3.78,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "metadata management",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.1,
+        "total_occurrences": 1,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 3.78,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "publication ethics",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.1,
+        "total_occurrences": 1,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 3.78,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "vendor management",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.1,
+        "total_occurrences": 1,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 3.78,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "apc waivers",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "article processing charge",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "author correspondence",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "cope",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "copyright compliance",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "doi",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "editorial office",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "editorial workflow",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "embargo",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "galley proof",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "issue compilation",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "journal administration",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "journal production",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "license compliance",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "manuscript management",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "manuscript tracking",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "metadata validation",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "orcid",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "peer review coordinator",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "peer review management",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "post-publication",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "production workflow",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "proof corrections",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "publishing workflow",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "reviewer selection",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "sla management",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "special issues",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "stm publishing",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "supplier management",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "tat",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "turnaround time",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "typesetting",
+        "bucket": "exact_ats_keywords",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      }
+    ],
+    "tools_systems_standards": [
+      {
+        "term": "excel",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 12,
+        "weighted_jd_score": 12.7,
+        "total_occurrences": 15,
+        "df_percent": 35.3,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 35.83,
+        "companies": [
+          "SAGE Publishing",
+          "Straive"
+        ]
+      },
+      {
+        "term": "powerpoint",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 8,
+        "weighted_jd_score": 8.3,
+        "total_occurrences": 8,
+        "df_percent": 23.5,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 23.99,
+        "companies": [
+          "SAGE Publishing",
+          "Straive"
+        ]
+      },
+      {
+        "term": "xml",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 5,
+        "weighted_jd_score": 5.0,
+        "total_occurrences": 15,
+        "df_percent": 14.7,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 16.63,
+        "companies": [
+          "Straive"
+        ]
+      },
+      {
+        "term": "sharepoint",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 2,
+        "weighted_jd_score": 2.2,
+        "total_occurrences": 16,
+        "df_percent": 5.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 9.74,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "power bi",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 2,
+        "weighted_jd_score": 2.2,
+        "total_occurrences": 3,
+        "df_percent": 5.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 7.57,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "latex",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 2,
+        "weighted_jd_score": 2.0,
+        "total_occurrences": 3,
+        "df_percent": 5.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 7.07,
+        "companies": [
+          "Straive"
+        ]
+      },
+      {
+        "term": "html",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 2,
+        "weighted_jd_score": 2.1,
+        "total_occurrences": 2,
+        "df_percent": 5.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 6.88,
+        "companies": [
+          "SAGE Publishing",
+          "Straive"
+        ]
+      },
+      {
+        "term": "scholarone",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.1,
+        "total_occurrences": 2,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 4.39,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "jira",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.1,
+        "total_occurrences": 1,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 3.78,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "microsoft excel",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.1,
+        "total_occurrences": 1,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 3.78,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "adobe acrobat",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.0,
+        "total_occurrences": 1,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 3.53,
+        "companies": [
+          "Straive"
+        ]
+      },
+      {
+        "term": "microsoft word",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.0,
+        "total_occurrences": 1,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 3.53,
+        "companies": [
+          "Straive"
+        ]
+      },
+      {
+        "term": "pdf",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.0,
+        "total_occurrences": 1,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 3.53,
+        "companies": [
+          "Straive"
+        ]
+      },
+      {
+        "term": "3b2",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "arbortext",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "cc by",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "creative commons",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "creativecommons",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "crossmark",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "crossref",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "doi",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "editorial central",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "editorial manager",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "elsevier pts",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "epub",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "evise",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "ew site",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "indesign",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "ithenticate",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "jats",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "jats xml",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "journal style sheets",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "jss",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "kriya",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "orcid",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "production tracking system",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "proof central",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "pubmed",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "salesforce",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "scopus",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "servicenow",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "similarity check",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "smartsheet",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "web of science",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "zendesk",
+        "bucket": "tools_systems_standards",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      }
+    ],
+    "core_domain_skills": [
+      {
+        "term": "peer review",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 10,
+        "weighted_jd_score": 12.6,
+        "total_occurrences": 22,
+        "df_percent": 29.4,
+        "elsevier_jd_count": 4,
+        "elsevier_percent": 40.0,
+        "impact_score": 36.12,
+        "companies": [
+          "Elsevier",
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "continuous improvement",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 9,
+        "weighted_jd_score": 11.9,
+        "total_occurrences": 12,
+        "df_percent": 26.5,
+        "elsevier_jd_count": 5,
+        "elsevier_percent": 50.0,
+        "impact_score": 33.52,
+        "companies": [
+          "Elsevier",
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "reporting",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 7,
+        "weighted_jd_score": 8.9,
+        "total_occurrences": 14,
+        "df_percent": 20.6,
+        "elsevier_jd_count": 3,
+        "elsevier_percent": 30.0,
+        "impact_score": 26.26,
+        "companies": [
+          "Elsevier",
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "commissioning",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 6,
+        "weighted_jd_score": 8.2,
+        "total_occurrences": 7,
+        "df_percent": 17.6,
+        "elsevier_jd_count": 4,
+        "elsevier_percent": 40.0,
+        "impact_score": 23.57,
+        "companies": [
+          "Elsevier",
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "process improvement",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 5,
+        "weighted_jd_score": 5.9,
+        "total_occurrences": 7,
+        "df_percent": 14.7,
+        "elsevier_jd_count": 1,
+        "elsevier_percent": 10.0,
+        "impact_score": 17.83,
+        "companies": [
+          "Elsevier",
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "training",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 5,
+        "weighted_jd_score": 5.3,
+        "total_occurrences": 8,
+        "df_percent": 14.7,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 16.51,
+        "companies": [
+          "SAGE Publishing",
+          "Straive",
+          "TNQ Technologies"
+        ]
+      },
+      {
+        "term": "onboarding",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 4,
+        "weighted_jd_score": 5.2,
+        "total_occurrences": 9,
+        "df_percent": 11.8,
+        "elsevier_jd_count": 2,
+        "elsevier_percent": 20.0,
+        "impact_score": 16.42,
+        "companies": [
+          "Elsevier",
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "data analysis",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 3,
+        "weighted_jd_score": 3.7,
+        "total_occurrences": 6,
+        "df_percent": 8.8,
+        "elsevier_jd_count": 1,
+        "elsevier_percent": 10.0,
+        "impact_score": 12.15,
+        "companies": [
+          "Elsevier",
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "journal development",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 2,
+        "weighted_jd_score": 2.2,
+        "total_occurrences": 8,
+        "df_percent": 5.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 8.78,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "automation",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 2,
+        "weighted_jd_score": 2.1,
+        "total_occurrences": 7,
+        "df_percent": 5.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 8.36,
+        "companies": [
+          "SAGE Publishing",
+          "TNQ Technologies"
+        ]
+      },
+      {
+        "term": "global stakeholders",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 2,
+        "weighted_jd_score": 2.2,
+        "total_occurrences": 2,
+        "df_percent": 5.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 7.13,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "pagination",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.0,
+        "total_occurrences": 3,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 4.57,
+        "companies": [
+          "Straive"
+        ]
+      },
+      {
+        "term": "cross-functional collaboration",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.1,
+        "total_occurrences": 1,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 3.78,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "manuscript screening",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.1,
+        "total_occurrences": 1,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 3.78,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "team leadership",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.1,
+        "total_occurrences": 1,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 3.78,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "ai workflows",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "artwork review",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "author support",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "business continuity",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "color graphics",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "conflict of interest",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "copyediting coordination",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "editor query resolution",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "editorial board liaison",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "editorial independence",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "editorial office management",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "escalation management",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "ethics checks",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "exception handling",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "issue scheduling",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "kpi reporting",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "mentoring",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "plagiarism checking",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "production scheduling",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "reviewer management",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "risk management",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "society relations",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "special issue management",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "supplementary files",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "technical checks",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "time zone alignment",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "typesetting coordination",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "volume management",
+        "bucket": "core_domain_skills",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      }
+    ],
+    "vendor_to_client_framing": [
+      {
+        "term": "journal performance",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 4,
+        "weighted_jd_score": 4.4,
+        "total_occurrences": 4,
+        "df_percent": 11.8,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 13.39,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "operational excellence",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 3,
+        "weighted_jd_score": 3.3,
+        "total_occurrences": 4,
+        "df_percent": 8.8,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 10.64,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "author experience",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.5,
+        "total_occurrences": 1,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 1,
+        "elsevier_percent": 10.0,
+        "impact_score": 4.78,
+        "companies": [
+          "Elsevier"
+        ]
+      },
+      {
+        "term": "impact factor",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.1,
+        "total_occurrences": 2,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 4.39,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "revenue protection",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 1,
+        "weighted_jd_score": 1.1,
+        "total_occurrences": 2,
+        "df_percent": 2.9,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 4.39,
+        "companies": [
+          "SAGE Publishing"
+        ]
+      },
+      {
+        "term": "budget management",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "change management",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "content quality governance",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "contractual sla",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "cost optimization",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "cross-regional operations",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "editorial strategy",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "executive reporting",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "open access transition",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "policy compliance",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "portfolio ownership",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "process standardization",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "publication ethics governance",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "publisher strategy",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "read and publish",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "research integrity investigations",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "researcher engagement",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "root cause analysis",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "service delivery governance",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "society partnerships",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "stakeholder alignment",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "submission growth",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "supplier performance",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "transformative agreements",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "turnaround reduction",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      },
+      {
+        "term": "vendor oversight",
+        "bucket": "vendor_to_client_framing",
+        "raw_jd_count": 0,
+        "weighted_jd_score": 0.0,
+        "total_occurrences": 0,
+        "df_percent": 0.0,
+        "elsevier_jd_count": 0,
+        "elsevier_percent": 0.0,
+        "impact_score": 0.0,
+        "companies": []
+      }
+    ]
+  },
+  "empirical_top_phrases": [
+    {
+      "phrase": "peer review",
+      "weighted_count": 27.4
+    },
+    {
+      "phrase": "help researchers",
+      "weighted_count": 15.0
+    },
+    {
+      "phrase": "benefit society",
+      "weighted_count": 15.0
+    },
+    {
+      "phrase": "society building",
+      "weighted_count": 15.0
+    },
+    {
+      "phrase": "publishing heritage",
+      "weighted_count": 15.0
+    },
+    {
+      "phrase": "here access",
+      "weighted_count": 15.0
+    },
+    {
+      "phrase": "accessible hiring",
+      "weighted_count": 15.0
+    },
+    {
+      "phrase": "analytics help researchers",
+      "weighted_count": 15.0
+    },
+    {
+      "phrase": "benefit society building",
+      "weighted_count": 15.0
+    },
+    {
+      "phrase": "publishing heritage combine",
+      "weighted_count": 15.0
+    },
+    {
+      "phrase": "click here access",
+      "weighted_count": 15.0
+    },
+    {
+      "phrase": "accessible hiring process",
+      "weighted_count": 15.0
+    },
+    {
+      "phrase": "research health",
+      "weighted_count": 12.0
+    },
+    {
+      "phrase": "research health education",
+      "weighted_count": 12.0
+    },
+    {
+      "phrase": "members society",
+      "weighted_count": 11.0
+    },
+    {
+      "phrase": "society irrespective",
+      "weighted_count": 11.0
+    },
+    {
+      "phrase": "members society irrespective",
+      "weighted_count": 11.0
+    },
+    {
+      "phrase": "society irrespective age",
+      "weighted_count": 11.0
+    },
+    {
+      "phrase": "assigned journals",
+      "weighted_count": 10.3
+    },
+    {
+      "phrase": "journal development",
+      "weighted_count": 8.8
+    },
+    {
+      "phrase": "sections society",
+      "weighted_count": 8.8
+    },
+    {
+      "phrase": "workforce open",
+      "weighted_count": 8.8
+    },
+    {
+      "phrase": "open flexible",
+      "weighted_count": 8.8
+    },
+    {
+      "phrase": "agile workforce open",
+      "weighted_count": 8.8
+    },
+    {
+      "phrase": "workforce open flexible",
+      "weighted_count": 8.8
+    },
+    {
+      "phrase": "stakeholder management",
+      "weighted_count": 8.5
+    },
+    {
+      "phrase": "authors reviewers",
+      "weighted_count": 8.2
+    },
+    {
+      "phrase": "society partners",
+      "weighted_count": 7.8
+    },
+    {
+      "phrase": "publishing editor",
+      "weighted_count": 7.7
+    },
+    {
+      "phrase": "open access",
+      "weighted_count": 7.7
+    },
+    {
+      "phrase": "production editor",
+      "weighted_count": 7.1
+    },
+    {
+      "phrase": "editorial board",
+      "weighted_count": 6.6
+    },
+    {
+      "phrase": "scholarly publishing",
+      "weighted_count": 6.4
+    },
+    {
+      "phrase": "research communities",
+      "weighted_count": 6.0
+    },
+    {
+      "phrase": "research papers",
+      "weighted_count": 6.0
+    },
+    {
+      "phrase": "areas research",
+      "weighted_count": 6.0
+    },
+    {
+      "phrase": "journal manager",
+      "weighted_count": 5.6
+    },
+    {
+      "phrase": "portfolio journals",
+      "weighted_count": 5.6
+    },
+    {
+      "phrase": "internal stakeholders",
+      "weighted_count": 5.5
+    },
+    {
+      "phrase": "books journals",
+      "weighted_count": 5.3
+    }
+  ],
+  "ranked_master_terms": [
+    {
+      "term": "peer review",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 10,
+      "weighted_jd_score": 12.6,
+      "total_occurrences": 22,
+      "df_percent": 29.4,
+      "elsevier_jd_count": 4,
+      "elsevier_percent": 40.0,
+      "impact_score": 36.12,
+      "companies": [
+        "Elsevier",
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "excel",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 12,
+      "weighted_jd_score": 12.7,
+      "total_occurrences": 15,
+      "df_percent": 35.3,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 35.83,
+      "companies": [
+        "SAGE Publishing",
+        "Straive"
+      ]
+    },
+    {
+      "term": "continuous improvement",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 9,
+      "weighted_jd_score": 11.9,
+      "total_occurrences": 12,
+      "df_percent": 26.5,
+      "elsevier_jd_count": 5,
+      "elsevier_percent": 50.0,
+      "impact_score": 33.52,
+      "companies": [
+        "Elsevier",
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "reporting",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 7,
+      "weighted_jd_score": 8.9,
+      "total_occurrences": 14,
+      "df_percent": 20.6,
+      "elsevier_jd_count": 3,
+      "elsevier_percent": 30.0,
+      "impact_score": 26.26,
+      "companies": [
+        "Elsevier",
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "powerpoint",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 8,
+      "weighted_jd_score": 8.3,
+      "total_occurrences": 8,
+      "df_percent": 23.5,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 23.99,
+      "companies": [
+        "SAGE Publishing",
+        "Straive"
+      ]
+    },
+    {
+      "term": "commissioning",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 6,
+      "weighted_jd_score": 8.2,
+      "total_occurrences": 7,
+      "df_percent": 17.6,
+      "elsevier_jd_count": 4,
+      "elsevier_percent": 40.0,
+      "impact_score": 23.57,
+      "companies": [
+        "Elsevier",
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "scholarly publishing",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 6,
+      "weighted_jd_score": 6.4,
+      "total_occurrences": 6,
+      "df_percent": 17.6,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 18.88,
+      "companies": [
+        "SAGE Publishing",
+        "TNQ Technologies"
+      ]
+    },
+    {
+      "term": "stakeholder management",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 5,
+      "weighted_jd_score": 6.3,
+      "total_occurrences": 7,
+      "df_percent": 14.7,
+      "elsevier_jd_count": 2,
+      "elsevier_percent": 20.0,
+      "impact_score": 18.83,
+      "companies": [
+        "Elsevier",
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "process improvement",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 5,
+      "weighted_jd_score": 5.9,
+      "total_occurrences": 7,
+      "df_percent": 14.7,
+      "elsevier_jd_count": 1,
+      "elsevier_percent": 10.0,
+      "impact_score": 17.83,
+      "companies": [
+        "Elsevier",
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "xml",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 5,
+      "weighted_jd_score": 5.0,
+      "total_occurrences": 15,
+      "df_percent": 14.7,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 16.63,
+      "companies": [
+        "Straive"
+      ]
+    },
+    {
+      "term": "training",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 5,
+      "weighted_jd_score": 5.3,
+      "total_occurrences": 8,
+      "df_percent": 14.7,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 16.51,
+      "companies": [
+        "SAGE Publishing",
+        "Straive",
+        "TNQ Technologies"
+      ]
+    },
+    {
+      "term": "onboarding",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 4,
+      "weighted_jd_score": 5.2,
+      "total_occurrences": 9,
+      "df_percent": 11.8,
+      "elsevier_jd_count": 2,
+      "elsevier_percent": 20.0,
+      "impact_score": 16.42,
+      "companies": [
+        "Elsevier",
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "editorial board",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 4,
+      "weighted_jd_score": 4.4,
+      "total_occurrences": 6,
+      "df_percent": 11.8,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 13.89,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "journal performance",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 4,
+      "weighted_jd_score": 4.4,
+      "total_occurrences": 4,
+      "df_percent": 11.8,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 13.39,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "production editor",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 4,
+      "weighted_jd_score": 4.1,
+      "total_occurrences": 7,
+      "df_percent": 11.8,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 13.34,
+      "companies": [
+        "SAGE Publishing",
+        "Straive"
+      ]
+    },
+    {
+      "term": "data analysis",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 3,
+      "weighted_jd_score": 3.7,
+      "total_occurrences": 6,
+      "df_percent": 8.8,
+      "elsevier_jd_count": 1,
+      "elsevier_percent": 10.0,
+      "impact_score": 12.15,
+      "companies": [
+        "Elsevier",
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "open access",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 3,
+      "weighted_jd_score": 3.3,
+      "total_occurrences": 7,
+      "df_percent": 8.8,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 11.35,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "operational excellence",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 3,
+      "weighted_jd_score": 3.3,
+      "total_occurrences": 4,
+      "df_percent": 8.8,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 10.64,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "academic publishing",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 3,
+      "weighted_jd_score": 3.3,
+      "total_occurrences": 3,
+      "df_percent": 8.8,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 10.31,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "sharepoint",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 2,
+      "weighted_jd_score": 2.2,
+      "total_occurrences": 16,
+      "df_percent": 5.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 9.74,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "journal manager",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 2,
+      "weighted_jd_score": 2.6,
+      "total_occurrences": 4,
+      "df_percent": 5.9,
+      "elsevier_jd_count": 1,
+      "elsevier_percent": 10.0,
+      "impact_score": 8.9,
+      "companies": [
+        "Elsevier",
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "journal development",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 2,
+      "weighted_jd_score": 2.2,
+      "total_occurrences": 8,
+      "df_percent": 5.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 8.78,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "automation",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 2,
+      "weighted_jd_score": 2.1,
+      "total_occurrences": 7,
+      "df_percent": 5.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 8.36,
+      "companies": [
+        "SAGE Publishing",
+        "TNQ Technologies"
+      ]
+    },
+    {
+      "term": "quality assurance",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 2,
+      "weighted_jd_score": 2.6,
+      "total_occurrences": 2,
+      "df_percent": 5.9,
+      "elsevier_jd_count": 1,
+      "elsevier_percent": 10.0,
+      "impact_score": 8.13,
+      "companies": [
+        "Elsevier",
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "research integrity",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 2,
+      "weighted_jd_score": 2.6,
+      "total_occurrences": 2,
+      "df_percent": 5.9,
+      "elsevier_jd_count": 1,
+      "elsevier_percent": 10.0,
+      "impact_score": 8.13,
+      "companies": [
+        "Elsevier",
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "managing editor",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 2,
+      "weighted_jd_score": 2.2,
+      "total_occurrences": 3,
+      "df_percent": 5.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 7.57,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "power bi",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 2,
+      "weighted_jd_score": 2.2,
+      "total_occurrences": 3,
+      "df_percent": 5.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 7.57,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "global stakeholders",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 2,
+      "weighted_jd_score": 2.2,
+      "total_occurrences": 2,
+      "df_percent": 5.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 7.13,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "publishing operations",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 2,
+      "weighted_jd_score": 2.2,
+      "total_occurrences": 2,
+      "df_percent": 5.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 7.13,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "latex",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 2,
+      "weighted_jd_score": 2.0,
+      "total_occurrences": 3,
+      "df_percent": 5.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 7.07,
+      "companies": [
+        "Straive"
+      ]
+    },
+    {
+      "term": "html",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 2,
+      "weighted_jd_score": 2.1,
+      "total_occurrences": 2,
+      "df_percent": 5.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 6.88,
+      "companies": [
+        "SAGE Publishing",
+        "Straive"
+      ]
+    },
+    {
+      "term": "quality control",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 2,
+      "weighted_jd_score": 2.1,
+      "total_occurrences": 2,
+      "df_percent": 5.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 6.88,
+      "companies": [
+        "SAGE Publishing",
+        "Straive"
+      ]
+    },
+    {
+      "term": "author experience",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.5,
+      "total_occurrences": 1,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 1,
+      "elsevier_percent": 10.0,
+      "impact_score": 4.78,
+      "companies": [
+        "Elsevier"
+      ]
+    },
+    {
+      "term": "pagination",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.0,
+      "total_occurrences": 3,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 4.57,
+      "companies": [
+        "Straive"
+      ]
+    },
+    {
+      "term": "impact factor",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.1,
+      "total_occurrences": 2,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 4.39,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "journal management",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.1,
+      "total_occurrences": 2,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 4.39,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "revenue protection",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.1,
+      "total_occurrences": 2,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 4.39,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "scholarone",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.1,
+      "total_occurrences": 2,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 4.39,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "copyediting",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.0,
+      "total_occurrences": 2,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 4.14,
+      "companies": [
+        "Straive"
+      ]
+    },
+    {
+      "term": "proofreading",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.0,
+      "total_occurrences": 2,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 4.14,
+      "companies": [
+        "Straive"
+      ]
+    },
+    {
+      "term": "cross-functional collaboration",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.1,
+      "total_occurrences": 1,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 3.78,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "editorial coordinator",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.1,
+      "total_occurrences": 1,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 3.78,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "jira",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.1,
+      "total_occurrences": 1,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 3.78,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "manuscript screening",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.1,
+      "total_occurrences": 1,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 3.78,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "metadata management",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.1,
+      "total_occurrences": 1,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 3.78,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "microsoft excel",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.1,
+      "total_occurrences": 1,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 3.78,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "publication ethics",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.1,
+      "total_occurrences": 1,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 3.78,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "team leadership",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.1,
+      "total_occurrences": 1,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 3.78,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "vendor management",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.1,
+      "total_occurrences": 1,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 3.78,
+      "companies": [
+        "SAGE Publishing"
+      ]
+    },
+    {
+      "term": "adobe acrobat",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.0,
+      "total_occurrences": 1,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 3.53,
+      "companies": [
+        "Straive"
+      ]
+    },
+    {
+      "term": "microsoft word",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.0,
+      "total_occurrences": 1,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 3.53,
+      "companies": [
+        "Straive"
+      ]
+    },
+    {
+      "term": "pdf",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 1,
+      "weighted_jd_score": 1.0,
+      "total_occurrences": 1,
+      "df_percent": 2.9,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 3.53,
+      "companies": [
+        "Straive"
+      ]
+    },
+    {
+      "term": "3b2",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "ai workflows",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "apc waivers",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "arbortext",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "article processing charge",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "artwork review",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "author correspondence",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "author support",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "budget management",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "business continuity",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "cc by",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "change management",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "color graphics",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "conflict of interest",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "content quality governance",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "contractual sla",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "cope",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "copyediting coordination",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "copyright compliance",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "cost optimization",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "creative commons",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "creativecommons",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "cross-regional operations",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "crossmark",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "crossref",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "doi",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "editor query resolution",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "editorial board liaison",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "editorial central",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "editorial independence",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "editorial manager",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "editorial office",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "editorial office management",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "editorial strategy",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "editorial workflow",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "elsevier pts",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "embargo",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "epub",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "escalation management",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "ethics checks",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "evise",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "ew site",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "exception handling",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "executive reporting",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "galley proof",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "indesign",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "issue compilation",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "issue scheduling",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "ithenticate",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "jats",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "jats xml",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "journal administration",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "journal production",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "journal style sheets",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "jss",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "kpi reporting",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "kriya",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "license compliance",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "manuscript management",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "manuscript tracking",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "mentoring",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "metadata validation",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "open access transition",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "orcid",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "peer review coordinator",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "peer review management",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "plagiarism checking",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "policy compliance",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "portfolio ownership",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "post-publication",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "process standardization",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "production scheduling",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "production tracking system",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "production workflow",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "proof central",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "proof corrections",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "publication ethics governance",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "publisher strategy",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "publishing workflow",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "pubmed",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "read and publish",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "research integrity investigations",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "researcher engagement",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "reviewer management",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "reviewer selection",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "risk management",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "root cause analysis",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "salesforce",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "scopus",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "service delivery governance",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "servicenow",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "similarity check",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "sla management",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "smartsheet",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "society partnerships",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "society relations",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "special issue management",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "special issues",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "stakeholder alignment",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "stm publishing",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "submission growth",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "supplementary files",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "supplier management",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "supplier performance",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "tat",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "technical checks",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "time zone alignment",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "transformative agreements",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "turnaround reduction",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "turnaround time",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "typesetting",
+      "bucket": "exact_ats_keywords",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "typesetting coordination",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "vendor oversight",
+      "bucket": "vendor_to_client_framing",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "volume management",
+      "bucket": "core_domain_skills",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "web of science",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    },
+    {
+      "term": "zendesk",
+      "bucket": "tools_systems_standards",
+      "raw_jd_count": 0,
+      "weighted_jd_score": 0.0,
+      "total_occurrences": 0,
+      "df_percent": 0.0,
+      "elsevier_jd_count": 0,
+      "elsevier_percent": 0.0,
+      "impact_score": 0.0,
+      "companies": []
+    }
+  ]
+}

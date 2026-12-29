@@ -1,0 +1,810 @@
+{
+  "last_updated": "2026-12-29T14:57:21.431130+00:00",
+  "profile_source": "resume.pdf",
+  "total_active_jobs": 23,
+  "publisher_count": 10,
+  "vendor_count": 13,
+  "counts_by_company": {
+    "Elsevier": 6,
+    "Springer Nature": 4,
+    "Straive": 11,
+    "TNQ Technologies": 2
+  },
+  "http_stats": {
+    "live_requests": 21,
+    "cache_hits": 82,
+    "min_delay_seconds": 2.0
+  },
+  "portal_statuses": [
+    {
+      "company": "Elsevier",
+      "side": "Client Publisher",
+      "adapter": "workday_cxs",
+      "status": "ok",
+      "portal_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs",
+      "raw_listings": 96,
+      "live_matches": 6,
+      "note": ""
+    },
+    {
+      "company": "Springer Nature",
+      "side": "Client Publisher",
+      "adapter": "workday_cxs",
+      "status": "ok",
+      "portal_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers",
+      "raw_listings": 66,
+      "live_matches": 4,
+      "note": "HTTP 429 rate limited at https://springernature.wd3.myworkdayjobs.com/wday/cxs/springernature/SpringerNatureCareers/job/Shanghai/Associate-or-Senior-Editor--Nature-Chemical-Engineering_JR107695"
+    },
+    {
+      "company": "Wiley",
+      "side": "Client Publisher",
+      "adapter": "workday_cxs",
+      "status": "ok",
+      "portal_url": "https://wiley.wd1.myworkdayjobs.com/en-US/wiley_careers",
+      "raw_listings": 22,
+      "live_matches": 0,
+      "note": "Partial fetch before stop: HTTP 429 rate limited at https://wiley.wd1.myworkdayjobs.com/wday/cxs/wiley/wiley_careers/jobs; HTTP 429 rate limited at https://wiley.wd1.myworkdayjobs.com/wday/cxs/wiley/wiley_careers/job/Oxford-GBR/Partner-Peer-Review-Performance-Coordinator---12-month-FTC_R2601565"
+    },
+    {
+      "company": "SAGE Publishing",
+      "side": "Client Publisher",
+      "adapter": "teamtailor_rss",
+      "status": "ok",
+      "portal_url": "https://careers.sagepub.com/jobs",
+      "raw_listings": 45,
+      "live_matches": 0,
+      "note": ""
+    },
+    {
+      "company": "Emerald Publishing",
+      "side": "Client Publisher",
+      "adapter": "generic_html",
+      "status": "blocked",
+      "portal_url": "https://www.emerald.com/about-us/pages/start-your-new-chapter",
+      "raw_listings": 0,
+      "live_matches": 0,
+      "note": "HTTP 403 access denied / WAF protection at https://www.emerald.com/about-us/pages/start-your-new-chapter (Cloudflare/WAF may return HTTP 403 from automated clients; logged cleanly without bypass.)"
+    },
+    {
+      "company": "TNQ Technologies",
+      "side": "Vendor",
+      "adapter": "tnq_html",
+      "status": "ok",
+      "portal_url": "https://tnqtech.com/careers/open-positions/",
+      "raw_listings": 14,
+      "live_matches": 2,
+      "note": ""
+    },
+    {
+      "company": "Straive",
+      "side": "Vendor",
+      "adapter": "straive_html",
+      "status": "ok",
+      "portal_url": "https://www.straive.com/careers/job-postings/",
+      "raw_listings": 696,
+      "live_matches": 11,
+      "note": ""
+    },
+    {
+      "company": "Newgen KnowledgeWorks",
+      "side": "Vendor",
+      "adapter": "generic_html",
+      "status": "blocked",
+      "portal_url": "https://www.newgen.co/careers-home.php",
+      "raw_listings": 0,
+      "live_matches": 0,
+      "note": "SiteGround anti-bot CAPTCHA gate at https://www.newgen.co/careers-home.php (SiteGround CAPTCHA challenge detected; never bypassed.)"
+    },
+    {
+      "company": "Integra Software Services",
+      "side": "Vendor",
+      "adapter": "generic_html",
+      "status": "no_public_feed",
+      "portal_url": "https://integranxt.com/career/",
+      "raw_listings": 0,
+      "live_matches": 0,
+      "note": "Links to PeopleStrong SPA which renders client-side / currently returns 404 on direct GET."
+    },
+    {
+      "company": "Macmillan",
+      "side": "Vendor",
+      "adapter": "generic_html",
+      "status": "blocked",
+      "portal_url": "https://macmillaneducation.in/careers/",
+      "raw_listings": 0,
+      "live_matches": 0,
+      "note": "HTTP 403 access denied / WAF protection at https://macmillaneducation.in/careers/ (Part of Springer Nature Group for many India roles; standalone site may return HTTP 403.)"
+    },
+    {
+      "company": "diacriTech",
+      "side": "Vendor",
+      "adapter": "generic_html",
+      "status": "blocked",
+      "portal_url": "https://www.luminadatamatics.com/careers/join-us/",
+      "raw_listings": 0,
+      "live_matches": 0,
+      "note": "Network/TLS error fetching https://www.luminadatamatics.com/careers/join-us/: HTTPSConnectionPool(host='www.luminadatamatics.com', port=443): Max retries exceeded with url: /careers/join-us/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)'))) (diacritech.com redirects to parent Lumina Datamatics; TLS check strictly enforced.)"
+    },
+    {
+      "company": "Chennai Publishing Services",
+      "side": "Vendor",
+      "adapter": "generic_html",
+      "status": "no_public_feed",
+      "portal_url": "https://chennaipublishing.com/",
+      "raw_listings": 0,
+      "live_matches": 0,
+      "note": "No public job-listings feed currently exposed on website."
+    }
+  ],
+  "jobs": [
+    {
+      "company": "Springer Nature",
+      "base_company": "Springer Nature",
+      "side": "Client Publisher",
+      "tier": 1,
+      "title": "Associate or Senior Editor (Materials Science), Nature Communications",
+      "location": "New Delhi / Pune",
+      "city_bucket": "Pune, Delhi/NCR",
+      "work_mode": "Hybrid",
+      "posted_date": "2026-12-21",
+      "posted_age": "8 days ago",
+      "age_days": 8,
+      "apply_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers/job/Shanghai/Associate-or-Senior-Editor--Materials-Science---Nature-Communications_JR107726",
+      "department": "",
+      "match_score": 86,
+      "functional_score": 100.0,
+      "candidate_overlap_pct": 75.0,
+      "top_matched_keywords": [
+        "open access",
+        "manuscript",
+        "publishing",
+        "editorial",
+        "journals",
+        "journal"
+      ],
+      "missing_keywords": [
+        "senior editor",
+        "peer review"
+      ],
+      "summary": "Job title: Associate or Senior Editor (Materials science), Nature Communications Locations: Shanghai, Beijing, Nanjing, Pune or New Delhi (hybrid) - Hybrid Working Model Closing date: 15th January 2027 About Springer…",
+      "source_adapter": "workday_cxs"
+    },
+    {
+      "company": "Springer Nature",
+      "base_company": "Springer Nature",
+      "side": "Client Publisher",
+      "tier": 1,
+      "title": "Senior Editor or Associate Editor",
+      "location": "Pune",
+      "city_bucket": "Pune",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": "2026-12-21",
+      "posted_age": "8 days ago",
+      "age_days": 8,
+      "apply_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers/job/Pune/Senior-Editor-or-Associate-Editor_JR107383",
+      "department": "",
+      "match_score": 81,
+      "functional_score": 98.7,
+      "candidate_overlap_pct": 62.5,
+      "top_matched_keywords": [
+        "open access",
+        "manuscript",
+        "publishing",
+        "editorial",
+        "journals"
+      ],
+      "missing_keywords": [
+        "associate editor",
+        "senior editor",
+        "peer review"
+      ],
+      "summary": "Job Profile - Senior Editor or Associate Editor Location - Pune About Springer Nature: Springer Nature opens the doors to discovery for researchers, educators, clinicians, and other professionals. Every day, around the…",
+      "source_adapter": "workday_cxs"
+    },
+    {
+      "company": "Springer Nature",
+      "base_company": "Springer Nature",
+      "side": "Client Publisher",
+      "tier": 1,
+      "title": "Associate Editor or Senior Editor, Communications Engineering",
+      "location": "Pune",
+      "city_bucket": "Pune",
+      "work_mode": "Hybrid",
+      "posted_date": "2026-12-21",
+      "posted_age": "8 days ago",
+      "age_days": 8,
+      "apply_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers/job/Shanghai/Associate-Editor-or-Senior-Editor--Communications-Engineering_JR107666",
+      "department": "",
+      "match_score": 79,
+      "functional_score": 100.0,
+      "candidate_overlap_pct": 54.5,
+      "top_matched_keywords": [
+        "open access",
+        "manuscript",
+        "publishing",
+        "editorial",
+        "journals",
+        "journal"
+      ],
+      "missing_keywords": [
+        "manuscript management",
+        "associate editor",
+        "editorial board",
+        "senior editor",
+        "peer review"
+      ],
+      "summary": "Job Title: Associate Editor or Senior Editor, Communications Engineering Location: Shanghai, Milan and Pune - Hybrid Working Model. Closing date: 8th January 2027 About Springer Nature Springer Nature is one of the…",
+      "source_adapter": "workday_cxs"
+    },
+    {
+      "company": "Springer Nature",
+      "base_company": "Springer Nature",
+      "side": "Client Publisher",
+      "tier": 1,
+      "title": "Associate or Senior Editor (Computer Science)",
+      "location": "Pune",
+      "city_bucket": "Pune",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": "2026-12-29",
+      "posted_age": "Today",
+      "age_days": 0,
+      "apply_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers/job/Pune/Associate-or-Senior-Editor--Computer-Science-_JR107692",
+      "department": "",
+      "match_score": 76,
+      "functional_score": 92.3,
+      "candidate_overlap_pct": 57.1,
+      "top_matched_keywords": [
+        "open access",
+        "editorial",
+        "journals",
+        "journal"
+      ],
+      "missing_keywords": [
+        "editorial board",
+        "senior editor",
+        "peer review"
+      ],
+      "summary": "Job Profile - Associate or Senior Editor (Computer Science) Location - Pune About Springer Nature Group Springer Nature opens the doors to discovery for researchers, educators, clinicians and other professionals. Every…",
+      "source_adapter": "workday_cxs"
+    },
+    {
+      "company": "Elsevier",
+      "base_company": "Elsevier",
+      "side": "Client Publisher",
+      "tier": 1,
+      "title": "Editor-in-Chief, The Lancet Dermatology",
+      "location": "Chennai",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": "2026-11-25",
+      "posted_age": "34 days ago",
+      "age_days": 34,
+      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/London-Wall/Editor-in-Chief--The-Lancet-Dermatology_R121111-1",
+      "department": "",
+      "match_score": 71,
+      "functional_score": 71.7,
+      "candidate_overlap_pct": 57.1,
+      "top_matched_keywords": [
+        "publishing",
+        "editorial",
+        "journals",
+        "journal"
+      ],
+      "missing_keywords": [
+        "journal production",
+        "senior editor",
+        "peer review"
+      ],
+      "summary": "In-house Editor-in-Chief Do you enjoy using science to drive change in the world? Would you like to be part of the founding team of The Lancet’s new journal? Location: UK, China (Beijing, Shenzhen and Shanghai),…",
+      "source_adapter": "workday_cxs"
+    },
+    {
+      "company": "Elsevier",
+      "base_company": "Elsevier",
+      "side": "Client Publisher",
+      "tier": 1,
+      "title": "Senior Editor, The Lancet Dermatology",
+      "location": "Chennai",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": "2026-11-25",
+      "posted_age": "34 days ago",
+      "age_days": 34,
+      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/London-Wall/Senior-Editor--The-Lancet-Dermatology_R121113-1",
+      "department": "",
+      "match_score": 71,
+      "functional_score": 65.0,
+      "candidate_overlap_pct": 66.7,
+      "top_matched_keywords": [
+        "publishing",
+        "editorial",
+        "journals",
+        "journal"
+      ],
+      "missing_keywords": [
+        "senior editor",
+        "peer review"
+      ],
+      "summary": "In-house Senior Editor Do you enjoy using science to drive change in the world? Would you like to be part of the founding team of The Lancet’s new journal? Location: UK, China (Beijing, Shenzhen and Shanghai),…",
+      "source_adapter": "workday_cxs"
+    },
+    {
+      "company": "Straive",
+      "base_company": "Straive",
+      "side": "Vendor",
+      "tier": 2,
+      "title": "REQ-1029-Copy Editing",
+      "location": "Chennai",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a63a6cb563abd2",
+      "department": "Editing-Language",
+      "match_score": 69,
+      "functional_score": 89.9,
+      "candidate_overlap_pct": 58.3,
+      "top_matched_keywords": [
+        "quality control",
+        "adobe acrobat",
+        "copyediting",
+        "publishing",
+        "editorial",
+        "journals",
+        "xml"
+      ],
+      "missing_keywords": [
+        "microsoft word",
+        "copy editing",
+        "proofreading",
+        "copy editor",
+        "latex"
+      ],
+      "summary": "Job Description We are looking for a meticulous and detail-oriented Copy Editor to join our editorial team. This role focuses on maintaining the highest quality standards for scientific, technical, medical, and…",
+      "source_adapter": "straive_html"
+    },
+    {
+      "company": "Elsevier",
+      "base_company": "Elsevier",
+      "side": "Client Publisher",
+      "tier": 1,
+      "title": "Deputy Editor, The Lancet Dermatology",
+      "location": "Chennai",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": "2026-11-25",
+      "posted_age": "34 days ago",
+      "age_days": 34,
+      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/London-Wall/Deputy-Editor--The-Lancet-Dermatology_R121112-1",
+      "department": "",
+      "match_score": 66,
+      "functional_score": 46.3,
+      "candidate_overlap_pct": 80.0,
+      "top_matched_keywords": [
+        "publishing",
+        "editorial",
+        "journals",
+        "journal"
+      ],
+      "missing_keywords": [
+        "peer review"
+      ],
+      "summary": "In-house Deputy Editor Do you enjoy using science to drive change in the world? Would you like to be part of the founding team of The Lancet’s new journal? Location: UK, China (Beijing, Shenzhen and Shanghai),…",
+      "source_adapter": "workday_cxs"
+    },
+    {
+      "company": "Elsevier",
+      "base_company": "Elsevier",
+      "side": "Client Publisher",
+      "tier": 1,
+      "title": "Data Discovery and Enrichment Expert II",
+      "location": "Chennai / Bengaluru",
+      "city_bucket": "Chennai, Bengaluru",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": "2026-11-25",
+      "posted_age": "34 days ago",
+      "age_days": 34,
+      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Chennai/Data-Discovery-and-Enrichment-Expert-II_R120536",
+      "department": "",
+      "match_score": 56,
+      "functional_score": 12.7,
+      "candidate_overlap_pct": 100.0,
+      "top_matched_keywords": [
+        "quality assurance",
+        "publishing"
+      ],
+      "missing_keywords": [],
+      "summary": "Would you like to be part of a dedicated team and create innovative products for Life Science? Would you like to join our growing team? About our Team Our Life Science Knowledge Strategy & Engineering team develops and…",
+      "source_adapter": "workday_cxs"
+    },
+    {
+      "company": "TNQ Technologies",
+      "base_company": "TNQ Technologies",
+      "side": "Vendor",
+      "tier": 2,
+      "title": "Copy Editor",
+      "location": "Chennai, India",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://tnqtech.com/careers/copy-editor/",
+      "department": "Content / Editorial",
+      "match_score": 52,
+      "functional_score": 61.7,
+      "candidate_overlap_pct": 50.0,
+      "top_matched_keywords": [
+        "publishing",
+        "journals",
+        "journal"
+      ],
+      "missing_keywords": [
+        "scholarly publishing",
+        "copy editing",
+        "copy editor"
+      ],
+      "summary": "Copy Editor Copy Editor 2 – 6 years of experience APPLY NOW About the role TNQTech is looking for a copy editor to join our growing team of people working to redefine content and technology in the scholarly publishing…",
+      "source_adapter": "tnq_html"
+    },
+    {
+      "company": "Straive",
+      "base_company": "Straive",
+      "side": "Vendor",
+      "tier": 2,
+      "title": "REQ_0997 - Production Editor",
+      "location": "Chennai",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a64196dfa13fd4",
+      "department": "Production Editing",
+      "match_score": 51,
+      "functional_score": 37.3,
+      "candidate_overlap_pct": 80.0,
+      "top_matched_keywords": [
+        "service level agreement",
+        "powerpoint",
+        "excel",
+        "sla"
+      ],
+      "missing_keywords": [
+        "production editor"
+      ],
+      "summary": "Job Summary: The production editor communicates directly with the author and clients to facilitate the movement of all print and digital products within a program before it moves to the production phase. Role and…",
+      "source_adapter": "straive_html"
+    },
+    {
+      "company": "Straive",
+      "base_company": "Straive",
+      "side": "Vendor",
+      "tier": 2,
+      "title": "REQ_1042 - Production Editor",
+      "location": "Chennai",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a642692cc04d6e",
+      "department": "Production Editing",
+      "match_score": 51,
+      "functional_score": 37.3,
+      "candidate_overlap_pct": 80.0,
+      "top_matched_keywords": [
+        "service level agreement",
+        "powerpoint",
+        "excel",
+        "sla"
+      ],
+      "missing_keywords": [
+        "production editor"
+      ],
+      "summary": "Job Summary: The production editor communicates directly with the author and clients to facilitate the movement of all print and digital products within a program before it moves to the production phase. Roles and…",
+      "source_adapter": "straive_html"
+    },
+    {
+      "company": "Straive",
+      "base_company": "Straive",
+      "side": "Vendor",
+      "tier": 2,
+      "title": "REQ_1307 - Production Editor",
+      "location": "Chennai",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a643f970bd2cb7",
+      "department": "Production Editing",
+      "match_score": 51,
+      "functional_score": 37.3,
+      "candidate_overlap_pct": 80.0,
+      "top_matched_keywords": [
+        "service level agreement",
+        "powerpoint",
+        "excel",
+        "sla"
+      ],
+      "missing_keywords": [
+        "production editor"
+      ],
+      "summary": "Job summary: The production editor communicates directly with the author and clients to facilitate the movement of all print and digital products within a program before it moves to the production phase. Key…",
+      "source_adapter": "straive_html"
+    },
+    {
+      "company": "TNQ Technologies",
+      "base_company": "TNQ Technologies",
+      "side": "Vendor",
+      "tier": 2,
+      "title": "Language Editor",
+      "location": "Chennai, India",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://tnqtech.com/careers/language-editor/",
+      "department": "Content / Editorial",
+      "match_score": 51,
+      "functional_score": 48.3,
+      "candidate_overlap_pct": 66.7,
+      "top_matched_keywords": [
+        "language editing",
+        "publishing",
+        "journals",
+        "journal"
+      ],
+      "missing_keywords": [
+        "scholarly publishing",
+        "language editor"
+      ],
+      "summary": "Language Editor Language Editor 1 – 7 years of experience APPLY NOW About the role TNQTech is looking for a language editor to join our growing team of people working to redefine content and technology in the scholarly…",
+      "source_adapter": "tnq_html"
+    },
+    {
+      "company": "Straive",
+      "base_company": "Straive",
+      "side": "Vendor",
+      "tier": 2,
+      "title": "We Are Hiring: Copy Editor",
+      "location": "Chennai",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a6621066f130ef",
+      "department": "Editing-Styling",
+      "match_score": 50,
+      "functional_score": 42.3,
+      "candidate_overlap_pct": 71.4,
+      "top_matched_keywords": [
+        "language editing",
+        "powerpoint",
+        "journals",
+        "journal",
+        "excel"
+      ],
+      "missing_keywords": [
+        "copy editing",
+        "copy editor"
+      ],
+      "summary": "Job Description We are seeking a seasoned Copy Editor to lead the development, processing, and quality enhancement of graphic materials for published works. You will be the bridge between raw creative inputs and…",
+      "source_adapter": "straive_html"
+    },
+    {
+      "company": "Straive",
+      "base_company": "Straive",
+      "side": "Vendor",
+      "tier": 2,
+      "title": "REQ_1780 - Copy Editing",
+      "location": "Chennai",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a6566e23016c07",
+      "department": "Editing-Styling",
+      "match_score": 48,
+      "functional_score": 28.7,
+      "candidate_overlap_pct": 83.3,
+      "top_matched_keywords": [
+        "language editing",
+        "powerpoint",
+        "journals",
+        "journal",
+        "excel"
+      ],
+      "missing_keywords": [
+        "copy editing"
+      ],
+      "summary": "Job Summary: Copy Editing Key responsibilities: • Enhancing author’s text to improve the overall readability of research articles. • Handling high level of copy editing which includes both style and language aspects. •…",
+      "source_adapter": "straive_html"
+    },
+    {
+      "company": "Straive",
+      "base_company": "Straive",
+      "side": "Vendor",
+      "tier": 2,
+      "title": "REQ_1535 - Latex Pagination",
+      "location": "Pondicherry",
+      "city_bucket": "Puducherry",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a650bc9c0b8a5e",
+      "department": "Pagination-Latex, Tex",
+      "match_score": 46,
+      "functional_score": 38.0,
+      "candidate_overlap_pct": 66.7,
+      "top_matched_keywords": [
+        "pagination",
+        "xml"
+      ],
+      "missing_keywords": [
+        "latex"
+      ],
+      "summary": "Job summary: Latex pagination Key responsibilities: • In-depth knowledge of pagination software. • XML knowledge. • Typography. • Equation breaking. • Table alignment. • Math knowledge. Skills & experience: • Minimum 1…",
+      "source_adapter": "straive_html"
+    },
+    {
+      "company": "Straive",
+      "base_company": "Straive",
+      "side": "Vendor",
+      "tier": 2,
+      "title": "0412-XML-Pondy",
+      "location": "Pondicherry,",
+      "city_bucket": "Puducherry",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a63808a154861d",
+      "department": "Conversion",
+      "match_score": 45,
+      "functional_score": 12.0,
+      "candidate_overlap_pct": 100.0,
+      "top_matched_keywords": [
+        "xml"
+      ],
+      "missing_keywords": [],
+      "summary": "",
+      "source_adapter": "straive_html"
+    },
+    {
+      "company": "Straive",
+      "base_company": "Straive",
+      "side": "Vendor",
+      "tier": 2,
+      "title": "REQ_2452 - XML",
+      "location": "Chennai",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a665ee814205d6",
+      "department": "Conversion",
+      "match_score": 45,
+      "functional_score": 12.0,
+      "candidate_overlap_pct": 100.0,
+      "top_matched_keywords": [
+        "xml"
+      ],
+      "missing_keywords": [],
+      "summary": "",
+      "source_adapter": "straive_html"
+    },
+    {
+      "company": "Elsevier",
+      "base_company": "Elsevier",
+      "side": "Client Publisher",
+      "tier": 1,
+      "title": "Product manager",
+      "location": "Bengaluru",
+      "city_bucket": "Bengaluru",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": "2026-12-11",
+      "posted_age": "18 days ago",
+      "age_days": 18,
+      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Bengaluru/Product-manager_R122216",
+      "department": "",
+      "match_score": 39,
+      "functional_score": 12.7,
+      "candidate_overlap_pct": 50.0,
+      "top_matched_keywords": [
+        "publishing"
+      ],
+      "missing_keywords": [
+        "stakeholder management"
+      ],
+      "summary": "Product Mgr II Do you want to make signing in to Elsevier products simple and secure? Can you build identity and access products together with the product teams who depend on them? About Our Team:- Our team owns…",
+      "source_adapter": "workday_cxs"
+    },
+    {
+      "company": "Elsevier",
+      "base_company": "Elsevier",
+      "side": "Client Publisher",
+      "tier": 1,
+      "title": "Product manager II",
+      "location": "Bengaluru",
+      "city_bucket": "Bengaluru",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": "2026-11-19",
+      "posted_age": "40 days ago",
+      "age_days": 40,
+      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Bengaluru/Product-manager-II_R120820",
+      "department": "",
+      "match_score": 39,
+      "functional_score": 12.7,
+      "candidate_overlap_pct": 50.0,
+      "top_matched_keywords": [
+        "publishing"
+      ],
+      "missing_keywords": [
+        "stakeholder management"
+      ],
+      "summary": "Product Mgr II Do you want to make signing in to Elsevier products simple and secure? Can you build identity and access products together with the product teams who depend on them? About Our Team:- Our team owns…",
+      "source_adapter": "workday_cxs"
+    },
+    {
+      "company": "Straive",
+      "base_company": "Straive",
+      "side": "Vendor",
+      "tier": 2,
+      "title": "REQ_1824 - Proof reading",
+      "location": "Chennai",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a657322b51fcf7",
+      "department": "Pagination-Proof Reading",
+      "match_score": 33,
+      "functional_score": 23.3,
+      "candidate_overlap_pct": 50.0,
+      "top_matched_keywords": [
+        "pagination"
+      ],
+      "missing_keywords": [
+        "proofreading"
+      ],
+      "summary": "Job Summary: Proof reading Key responsibilities: Review the work assigned by the Team in-charge/team leader •Review all the mails, special instructions and global corrections (if any) •Raise queries, if the client…",
+      "source_adapter": "straive_html"
+    },
+    {
+      "company": "Straive",
+      "base_company": "Straive",
+      "side": "Vendor",
+      "tier": 2,
+      "title": "Hiring for XML - Lateral",
+      "location": "Chennai",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a670e7709658b4",
+      "department": "Packaging",
+      "match_score": 28,
+      "functional_score": 12.0,
+      "candidate_overlap_pct": 50.0,
+      "top_matched_keywords": [
+        "xml"
+      ],
+      "missing_keywords": [
+        "xml workflows"
+      ],
+      "summary": "Responsibilities: Develop, implement, and manage XML data structures and schemas to meet organizational needs. Collaborate with cross-functional teams to integrate XML with various applications and systems. Optimize…",
+      "source_adapter": "straive_html"
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="Live India STM publishing job openings across Tier 1 publishers and Tier 2 vendors, ranked by functional role match.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="STM Jobs">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <title>STM Publishing Jobs Radar</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#jobs-heading" class="skip-link visually-hidden">Skip to job openings</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <path d="M9 8h7M9 12h5"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>STM Jobs Radar</h1>
+          <p class="subtitle">Public career feeds · Functional STM match · India &amp; Remote</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="btn-portals" class="btn btn-ghost">
+          Portal Health
+        </button>
+        <button type="button" id="btn-refresh" class="btn btn-primary">
+          Run Fresh Scrape
+        </button>
+      </div>
+    </div>
+
+    <div class="meta-strip" aria-label="Feed summary">
+      <div class="meta-pill">
+        <span class="meta-label">Last Updated</span>
+        <strong id="last-updated">Loading…</strong>
+      </div>
+      <div class="meta-pill">
+        <span class="meta-label">Active Roles</span>
+        <strong id="stat-total">—</strong>
+      </div>
+      <div class="meta-pill">
+        <span class="meta-label">Publishers (Tier 1)</span>
+        <strong id="stat-publishers">—</strong>
+      </div>
+      <div class="meta-pill">
+        <span class="meta-label">Vendors (Tier 2)</span>
+        <strong id="stat-vendors">—</strong>
+      </div>
+      <div class="meta-pill">
+        <span class="meta-label">Saved</span>
+        <strong id="stat-saved">0</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <search aria-label="Filter and sort job openings">
+      <form id="filter-form" class="filter-bar">
+        <div class="filter-field field-search">
+          <label for="search-input">Search roles, skills, or companies</label>
+          <input
+            type="search"
+            id="search-input"
+            name="q"
+            placeholder="e.g. Elsevier, peer review, Open Access, Chennai"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="filter-field">
+          <label for="filter-side">Employer Side</label>
+          <select id="filter-side" name="side">
+            <option value="all">All (Publishers &amp; Vendors)</option>
+            <option value="Client Publisher">Client Publishers (Tier 1)</option>
+            <option value="Vendor">STM Vendors (Tier 2)</option>
+            <option value="saved">Saved Bookmarks</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="filter-company">Company</label>
+          <select id="filter-company" name="company">
+            <option value="all">All Companies</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label for="filter-location">Location</label>
+          <select id="filter-location" name="location">
+            <option value="all">All India Locations</option>
+          </select>
+        </div>
+
+        <div class="filter-field field-score">
+          <label for="filter-score">Min Match: <output id="score-output" for="filter-score">0%</output></label>
+          <input type="range" id="filter-score" name="minScore" min="0" max="90" step="5" value="0">
+        </div>
+
+        <div class="filter-field">
+          <label for="sort-select">Sort By</label>
+          <select id="sort-select" name="sort">
+            <option value="score">Match Score</option>
+            <option value="newest">Newest Posted</option>
+            <option value="company">Company (A–Z)</option>
+          </select>
+        </div>
+
+        <div class="filter-actions">
+          <button type="button" id="btn-reset" class="btn btn-subtle">Reset Filters</button>
+        </div>
+      </form>
+    </search>
+
+    <section class="results-section" aria-labelledby="jobs-heading">
+      <div class="results-header">
+        <h2 id="jobs-heading" tabindex="-1">Open Positions</h2>
+        <p id="results-count" class="results-count" aria-live="polite">Loading feed…</p>
+      </div>
+
+      <p id="reorder-status" role="status" class="visually-hidden"></p>
+
+      <div id="jobs-grid" class="jobs-grid" aria-busy="true"></div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <h3>No matching roles right now</h3>
+        <p>Try lowering the minimum match score, switching Employer Side back to All, or triggering a fresh scrape via GitHub Actions.</p>
+        <button type="button" id="btn-empty-reset" class="btn btn-primary">Show All Openings</button>
+      </div>
+
+      <div id="error-state" class="error-state" role="alert" hidden>
+        <h3>Unable to load job feed</h3>
+        <p id="error-message">Check your connection or run script2_live_jobs.py to generate docs/data/active_jobs.json.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Zero logins · Zero cookies · Public career portals &amp; Workday/RSS feeds only. Add to iOS Home Screen via Safari Share → Add to Home Screen.</p>
+  </footer>
+
+  <!-- Portal Health Dialog -->
+  <dialog id="dialog-portals" class="modal-dialog" aria-labelledby="portals-dialog-title">
+    <form method="dialog" class="dialog-header">
+      <h2 id="portals-dialog-title">Career Portal Health (12 Targets)</h2>
+      <button type="submit" class="btn btn-ghost btn-close" aria-label="Close portal health dialog">Close</button>
+    </form>
+    <p class="dialog-intro">Portals with WAF, CAPTCHA, or TLS blocks are logged cleanly without bypassing protections.</p>
+    <div id="portals-list" class="portals-list" role="region" aria-label="Company scraper statuses"></div>
+  </dialog>
+
+  <!-- GitHub Actions Fresh Scrape Dialog -->
+  <dialog id="dialog-refresh" class="modal-dialog" aria-labelledby="refresh-dialog-title">
+    <form method="dialog" class="dialog-header">
+      <h2 id="refresh-dialog-title">Trigger Fresh Scrape (GitHub Actions)</h2>
+      <button type="submit" class="btn btn-ghost btn-close" aria-label="Close refresh dialog">Close</button>
+    </form>
+    <div class="dialog-body">
+      <p>Your repo runs <code>script2_live_jobs.py</code> automatically twice daily (06:30 &amp; 18:30 IST). Use the button below to open GitHub Actions and click <strong>Run workflow</strong> for an immediate refresh.</p>
+      <div class="filter-field">
+        <label for="repo-slug">GitHub Repository (owner/repo)</label>
+        <input type="text" id="repo-slug" placeholder="e.g. JeevanSurya-S/stm-job-intelligence" autocomplete="off">
+      </div>
+      <div class="dialog-actions">
+        <a id="actions-link" class="btn btn-primary" href="https://github.com" target="_blank" rel="noopener noreferrer">Open Actions Workflow</a>
+        <button type="button" id="btn-reload-feed" class="btn btn-subtle">Reload Local JSON</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
