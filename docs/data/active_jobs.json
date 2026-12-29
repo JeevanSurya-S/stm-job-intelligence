@@ -1,17 +1,17 @@
 {
-  "last_updated": "2026-12-29T15:54:05.223557+00:00",
-  "profile_source": "resume.pdf",
-  "total_active_jobs": 18,
-  "publisher_count": 5,
-  "vendor_count": 13,
+  "last_updated": "2026-12-29T16:04:30.921725+00:00",
+  "profile_source": "config_fallback",
+  "total_active_jobs": 22,
+  "publisher_count": 1,
+  "vendor_count": 21,
   "counts_by_company": {
-    "Elsevier": 5,
-    "Straive": 11,
-    "TNQ Technologies": 2
+    "Straive": 19,
+    "TNQ Technologies": 2,
+    "Wiley": 1
   },
   "http_stats": {
-    "live_requests": 13,
-    "cache_hits": 106,
+    "live_requests": 103,
+    "cache_hits": 0,
     "min_delay_seconds": 2.0
   },
   "portal_statuses": [
@@ -22,8 +22,8 @@
       "status": "ok",
       "portal_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs",
       "raw_listings": 96,
-      "live_matches": 5,
-      "note": ""
+      "live_matches": 0,
+      "note": "HTTP 429 rate limited at https://relx.wd3.myworkdayjobs.com/wday/cxs/relx/ElsevierJobs/job/Bengaluru/Product-manager_R122216"
     },
     {
       "company": "Springer Nature",
@@ -33,7 +33,7 @@
       "portal_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers",
       "raw_listings": 66,
       "live_matches": 0,
-      "note": ""
+      "note": "HTTP 429 rate limited at https://springernature.wd3.myworkdayjobs.com/wday/cxs/springernature/SpringerNatureCareers/job/Pune/Senior-Editor-or-Associate-Editor_JR107383"
     },
     {
       "company": "Wiley",
@@ -41,9 +41,9 @@
       "adapter": "workday_cxs",
       "status": "ok",
       "portal_url": "https://wiley.wd1.myworkdayjobs.com/en-US/wiley_careers",
-      "raw_listings": 49,
-      "live_matches": 0,
-      "note": "Partial fetch before stop: HTTP 429 rate limited at https://wiley.wd1.myworkdayjobs.com/wday/cxs/wiley/wiley_careers/jobs"
+      "raw_listings": 68,
+      "live_matches": 1,
+      "note": "HTTP 429 rate limited at https://wiley.wd1.myworkdayjobs.com/wday/cxs/wiley/wiley_careers/job/Pune-Maharashtra-IND/Digital-Advertising-Delivery-Specialist_R2601655"
     },
     {
       "company": "SAGE Publishing",
@@ -82,7 +82,7 @@
       "status": "ok",
       "portal_url": "https://www.straive.com/careers/job-postings/",
       "raw_listings": 696,
-      "live_matches": 26,
+      "live_matches": 27,
       "note": ""
     },
     {
@@ -93,7 +93,7 @@
       "portal_url": "https://www.newgen.co/careers-home.php",
       "raw_listings": 0,
       "live_matches": 0,
-      "note": "Network/TLS error fetching https://www.newgen.co/careers-home.php: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')) (SiteGround CAPTCHA challenge detected; never bypassed.)"
+      "note": "SiteGround anti-bot CAPTCHA gate at https://www.newgen.co/careers-home.php (SiteGround CAPTCHA challenge detected; never bypassed.)"
     },
     {
       "company": "Integra Software Services",
@@ -113,7 +113,7 @@
       "portal_url": "https://macmillaneducation.in/careers/",
       "raw_listings": 0,
       "live_matches": 0,
-      "note": "HTTP 403 access denied / WAF protection at https://macmillaneducation.in/careers/ (Part of Springer Nature Group for many India roles; standalone site may return HTTP 403.)"
+      "note": "Unexpected HTTP 503 at https://macmillaneducation.in/careers/ (Part of Springer Nature Group for many India roles; standalone site may return HTTP 403.)"
     },
     {
       "company": "diacriTech",
@@ -151,9 +151,9 @@
       "age_days": null,
       "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a64196dfa13fd4",
       "department": "Production Editing",
-      "match_score": 68,
+      "match_score": 74,
       "functional_score": 49.0,
-      "candidate_overlap_pct": 80.0,
+      "candidate_overlap_pct": 100.0,
       "top_matched_keywords": [
         "service level agreement",
         "production editor",
@@ -179,18 +179,17 @@
       "age_days": null,
       "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a642692cc04d6e",
       "department": "Production Editing",
-      "match_score": 68,
+      "match_score": 74,
       "functional_score": 49.0,
-      "candidate_overlap_pct": 80.0,
+      "candidate_overlap_pct": 100.0,
       "top_matched_keywords": [
         "service level agreement",
+        "production editor",
         "powerpoint",
         "excel",
         "sla"
       ],
-      "missing_keywords": [
-        "production editor"
-      ],
+      "missing_keywords": [],
       "summary": "Job Summary: The production editor communicates directly with the author and clients to facilitate the movement of all print and digital products within a program before it moves to the production phase. Roles and…",
       "source_adapter": "straive_html"
     },
@@ -208,9 +207,9 @@
       "age_days": null,
       "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a643f970bd2cb7",
       "department": "Production Editing",
-      "match_score": 68,
+      "match_score": 74,
       "functional_score": 49.0,
-      "candidate_overlap_pct": 80.0,
+      "candidate_overlap_pct": 100.0,
       "top_matched_keywords": [
         "service level agreement",
         "production editor",
@@ -236,11 +235,12 @@
       "age_days": null,
       "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a63a6cb563abd2",
       "department": "Editing-Language",
-      "match_score": 62,
+      "match_score": 65,
       "functional_score": 91.0,
-      "candidate_overlap_pct": 58.3,
+      "candidate_overlap_pct": 66.7,
       "top_matched_keywords": [
         "quality control",
+        "microsoft word",
         "adobe acrobat",
         "copyediting",
         "publishing",
@@ -249,7 +249,6 @@
         "xml"
       ],
       "missing_keywords": [
-        "microsoft word",
         "copy editing",
         "proofreading",
         "copy editor",
@@ -259,56 +258,6 @@
       "source_adapter": "straive_html"
     },
     {
-      "company": "Elsevier",
-      "base_company": "Elsevier",
-      "side": "Client Publisher",
-      "tier": 1,
-      "title": "Senior Data Discovery and Enrichment Expert I",
-      "location": "Chennai / Bengaluru",
-      "city_bucket": "Chennai, Bengaluru",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": "2026-11-26",
-      "posted_age": "33 days ago",
-      "age_days": 33,
-      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Chennai/Senior-Data-Discovery-and-Enrichment-Expert-I_R121092",
-      "department": "",
-      "match_score": 54,
-      "functional_score": 19.3,
-      "candidate_overlap_pct": 100.0,
-      "top_matched_keywords": [
-        "quality assurance",
-        "publishing"
-      ],
-      "missing_keywords": [],
-      "summary": "Would you like to be part of a dedicated team and create innovative products for Clinical Health/Medical? Would you like to join our growing team? About our Team Join our AI Evaluation, DDE and Process Innovation…",
-      "source_adapter": "workday_cxs"
-    },
-    {
-      "company": "Elsevier",
-      "base_company": "Elsevier",
-      "side": "Client Publisher",
-      "tier": 1,
-      "title": "Data Discovery and Enrichment Expert II",
-      "location": "Chennai / Bengaluru",
-      "city_bucket": "Chennai, Bengaluru",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": "2026-11-25",
-      "posted_age": "34 days ago",
-      "age_days": 34,
-      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Chennai/Data-Discovery-and-Enrichment-Expert-II_R120536",
-      "department": "",
-      "match_score": 51,
-      "functional_score": 12.7,
-      "candidate_overlap_pct": 100.0,
-      "top_matched_keywords": [
-        "quality assurance",
-        "publishing"
-      ],
-      "missing_keywords": [],
-      "summary": "Would you like to be part of a dedicated team and create innovative products for Life Science? Would you like to join our growing team? About our Team Our Life Science Knowledge Strategy & Engineering team develops and…",
-      "source_adapter": "workday_cxs"
-    },
-    {
       "company": "TNQ Technologies",
       "base_company": "TNQ Technologies",
       "side": "Vendor",
@@ -322,38 +271,8 @@
       "age_days": null,
       "apply_url": "https://tnqtech.com/careers/copy-editor/",
       "department": "Content / Editorial",
-      "match_score": 48,
+      "match_score": 53,
       "functional_score": 64.0,
-      "candidate_overlap_pct": 50.0,
-      "top_matched_keywords": [
-        "publishing",
-        "journals",
-        "journal"
-      ],
-      "missing_keywords": [
-        "scholarly publishing",
-        "copy editing",
-        "copy editor"
-      ],
-      "summary": "Copy Editor Copy Editor 2 – 6 years of experience APPLY NOW About the role TNQTech is looking for a copy editor to join our growing team of people working to redefine content and technology in the scholarly publishing…",
-      "source_adapter": "tnq_html"
-    },
-    {
-      "company": "TNQ Technologies",
-      "base_company": "TNQ Technologies",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "Copy Editor",
-      "location": "Chennai, India",
-      "city_bucket": "Chennai",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://tnqtech.com/careers/copy-editor/",
-      "department": "Content / Editorial",
-      "match_score": 58,
-      "functional_score": 61.7,
       "candidate_overlap_pct": 66.7,
       "top_matched_keywords": [
         "scholarly publishing",
@@ -367,6 +286,30 @@
       ],
       "summary": "Copy Editor Copy Editor 2 – 6 years of experience APPLY NOW About the role TNQTech is looking for a copy editor to join our growing team of people working to redefine content and technology in the scholarly publishing…",
       "source_adapter": "tnq_html"
+    },
+    {
+      "company": "Wiley",
+      "base_company": "Wiley",
+      "side": "Client Publisher",
+      "tier": 1,
+      "title": "Demand Generation Manager, AI & DA",
+      "location": "Pune, Maharashtra, IND",
+      "city_bucket": "Pune",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": "2026-12-17",
+      "posted_age": "12 days ago",
+      "age_days": 12,
+      "apply_url": "https://wiley.wd1.myworkdayjobs.com/wiley_careers/job/Pune-Maharashtra-IND/Demand-Generation-Manager--AI---DA_R2601730",
+      "department": "",
+      "match_score": 52,
+      "functional_score": 26.0,
+      "candidate_overlap_pct": 100.0,
+      "top_matched_keywords": [
+        "publishing"
+      ],
+      "missing_keywords": [],
+      "summary": "We believe in bold ideas, diverse perspectives, and the drive to transform knowledge into impact. Here, your curiosity fuels progress, your voice shapes innovation, and your ambition helps redefine what’s possible…",
+      "source_adapter": "workday_cxs"
     },
     {
       "company": "TNQ Technologies",
@@ -382,9 +325,9 @@
       "age_days": null,
       "apply_url": "https://tnqtech.com/careers/language-editor/",
       "department": "Content / Editorial",
-      "match_score": 47,
+      "match_score": 52,
       "functional_score": 50.7,
-      "candidate_overlap_pct": 66.7,
+      "candidate_overlap_pct": 83.3,
       "top_matched_keywords": [
         "scholarly publishing",
         "language editing",
@@ -397,55 +340,6 @@
       ],
       "summary": "Language Editor Language Editor 1 – 7 years of experience APPLY NOW About the role TNQTech is looking for a language editor to join our growing team of people working to redefine content and technology in the scholarly…",
       "source_adapter": "tnq_html"
-    },
-    {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "REQ_1042 - Production Editor",
-      "location": "Chennai",
-      "city_bucket": "Chennai",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a642692cc04d6e",
-      "department": "Production Editing",
-      "match_score": 52,
-      "functional_score": 25.7,
-      "candidate_overlap_pct": 100.0,
-      "top_matched_keywords": [
-        "production editor"
-      ],
-      "missing_keywords": [],
-      "summary": "",
-      "source_adapter": "straive_html"
-    },
-    {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "Junior Executive",
-      "location": "Chennai, India",
-      "city_bucket": "Chennai",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a67f4fd94a57c5",
-      "department": "Pagination-Latex, Tex",
-      "match_score": 50,
-      "functional_score": 21.7,
-      "candidate_overlap_pct": 100.0,
-      "top_matched_keywords": [
-        "pagination",
-        "xml"
-      ],
-      "missing_keywords": [],
-      "summary": "Summary: Pagination is the process of dividing (content) into discrete pages, either electronic pages or printed pages. Today the latter are usually simply instances of the former that have been output to a printing…",
-      "source_adapter": "straive_html"
     },
     {
       "company": "Straive",
@@ -477,34 +371,6 @@
       ],
       "summary": "Job Description We are seeking a seasoned Copy Editor to lead the development, processing, and quality enhancement of graphic materials for published works. You will be the bridge between raw creative inputs and…",
       "source_adapter": "straive_html"
-    },
-    {
-      "company": "Elsevier",
-      "base_company": "Elsevier",
-      "side": "Client Publisher",
-      "tier": 1,
-      "title": "Product Manager, Input Zone",
-      "location": "Chennai / India-Delhi (DLF Shivaji Marg) / Bengaluru",
-      "city_bucket": "Chennai, Bengaluru, Delhi/NCR",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": "2026-11-21",
-      "posted_age": "38 days ago",
-      "age_days": 38,
-      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Chennai/Product-Manager--Input-Zone_R120867-1",
-      "department": "",
-      "match_score": 43,
-      "functional_score": 12.7,
-      "candidate_overlap_pct": 75.0,
-      "top_matched_keywords": [
-        "publishing",
-        "journal",
-        "excel"
-      ],
-      "missing_keywords": [
-        "jira"
-      ],
-      "summary": "Product Manager, Input Zone About our Team:- DSM Product is the product management team within Data Source Management (DSM, led by Adrian Scotney), part of Data Operations (led by Kanwar Singh). It is led by the Head…",
-      "source_adapter": "workday_cxs"
     },
     {
       "company": "Straive",
@@ -541,6 +407,35 @@
       "base_company": "Straive",
       "side": "Vendor",
       "tier": 2,
+      "title": "We Are Hiring: Managing Editor",
+      "location": "Chennai",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a650d3e183c9d9",
+      "department": "Managing Editing",
+      "match_score": 42,
+      "functional_score": 45.0,
+      "candidate_overlap_pct": 60.0,
+      "top_matched_keywords": [
+        "manuscript",
+        "powerpoint",
+        "excel"
+      ],
+      "missing_keywords": [
+        "managing editor",
+        "latex"
+      ],
+      "summary": "Job Summary: The Managing Editor is responsible for the successful delivery of projects for a particular product line, from contract signing until delivery of the final product. This includes managing costs, schedules,…",
+      "source_adapter": "straive_html"
+    },
+    {
+      "company": "Straive",
+      "base_company": "Straive",
+      "side": "Vendor",
+      "tier": 2,
       "title": "REQ_1535 - Latex Pagination",
       "location": "Pondicherry",
       "city_bucket": "Puducherry",
@@ -561,6 +456,33 @@
         "latex"
       ],
       "summary": "Job summary: Latex pagination Key responsibilities: • In-depth knowledge of pagination software. • XML knowledge. • Typography. • Equation breaking. • Table alignment. • Math knowledge. Skills & experience: • Minimum 1…",
+      "source_adapter": "straive_html"
+    },
+    {
+      "company": "Straive",
+      "base_company": "Straive",
+      "side": "Vendor",
+      "tier": 2,
+      "title": "0480 - Latex Paginator - Noida",
+      "location": "Chennai",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a637f74370bfa9",
+      "department": "Pagination-Latex, Tex",
+      "match_score": 40,
+      "functional_score": 35.7,
+      "candidate_overlap_pct": 66.7,
+      "top_matched_keywords": [
+        "pagination",
+        "xml"
+      ],
+      "missing_keywords": [
+        "latex"
+      ],
+      "summary": "Key Responsibilities: • In depth knowledge of pagination software. • XML knowledge. • Typography. • Equation breaking. • Table alignment. • Math knowledge. Skill & Experience: • Minimum 1 year experience. • Willing to…",
       "source_adapter": "straive_html"
     },
     {
@@ -592,33 +514,6 @@
       "base_company": "Straive",
       "side": "Vendor",
       "tier": 2,
-      "title": "0480 - Latex Paginator - Noida",
-      "location": "Chennai",
-      "city_bucket": "Chennai",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a637f74370bfa9",
-      "department": "Pagination-Latex, Tex",
-      "match_score": 45,
-      "functional_score": 35.7,
-      "candidate_overlap_pct": 66.7,
-      "top_matched_keywords": [
-        "pagination",
-        "xml"
-      ],
-      "missing_keywords": [
-        "latex"
-      ],
-      "summary": "Key Responsibilities: • In depth knowledge of pagination software. • XML knowledge. • Typography. • Equation breaking. • Table alignment. • Math knowledge. Skill & Experience: • Minimum 1 year experience. • Willing to…",
-      "source_adapter": "straive_html"
-    },
-    {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
       "title": "Associate Project Manager",
       "location": "Pune, India",
       "city_bucket": "Pune",
@@ -628,7 +523,7 @@
       "age_days": null,
       "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a6afd4d829d840",
       "department": "Investment Research",
-      "match_score": 45,
+      "match_score": 39,
       "functional_score": 11.7,
       "candidate_overlap_pct": 100.0,
       "top_matched_keywords": [
@@ -652,7 +547,7 @@
       "age_days": null,
       "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a69c6631151da0",
       "department": "Investment Research",
-      "match_score": 45,
+      "match_score": 39,
       "functional_score": 11.7,
       "candidate_overlap_pct": 100.0,
       "top_matched_keywords": [
@@ -676,14 +571,15 @@
       "age_days": null,
       "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a670e7709658b4",
       "department": "Packaging",
-      "match_score": 45,
+      "match_score": 39,
       "functional_score": 12.0,
       "candidate_overlap_pct": 100.0,
       "top_matched_keywords": [
+        "xml workflows",
         "xml"
       ],
       "missing_keywords": [],
-      "summary": "",
+      "summary": "Responsibilities: Develop, implement, and manage XML data structures and schemas to meet organizational needs. Collaborate with cross-functional teams to integrate XML with various applications and systems. Optimize…",
       "source_adapter": "straive_html"
     },
     {
@@ -700,7 +596,7 @@
       "age_days": null,
       "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a6a7b1c6f914f5",
       "department": "Corporate Research",
-      "match_score": 45,
+      "match_score": 39,
       "functional_score": 11.7,
       "candidate_overlap_pct": 100.0,
       "top_matched_keywords": [
@@ -724,7 +620,7 @@
       "age_days": null,
       "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a69f3210e09a47",
       "department": "Data Analytics",
-      "match_score": 45,
+      "match_score": 39,
       "functional_score": 11.7,
       "candidate_overlap_pct": 100.0,
       "top_matched_keywords": [
@@ -748,7 +644,7 @@
       "age_days": null,
       "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a6afdc091889a3",
       "department": "Project Management",
-      "match_score": 45,
+      "match_score": 39,
       "functional_score": 11.7,
       "candidate_overlap_pct": 100.0,
       "top_matched_keywords": [
@@ -791,44 +687,18 @@
       "location": "Chennai, India",
       "city_bucket": "Chennai",
       "work_mode": "Onsite/Unspecified",
-      "posted_date": "2026-12-11",
-      "posted_age": "18 days ago",
-      "age_days": 18,
-      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Bengaluru/Product-manager_R122216",
-      "department": "",
-      "match_score": 36,
-      "functional_score": 12.7,
-      "candidate_overlap_pct": 50.0,
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a6b04384479420",
+      "department": "Data Analytics",
+      "match_score": 39,
+      "functional_score": 11.7,
+      "candidate_overlap_pct": 100.0,
       "top_matched_keywords": [
         "project manager"
       ],
       "missing_keywords": [],
-      "summary": "",
-      "source_adapter": "straive_html"
-    },
-    {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "REQ_1535 - Latex Pagination",
-      "location": "Pondicherry",
-      "city_bucket": "Puducherry",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": "2026-11-19",
-      "posted_age": "40 days ago",
-      "age_days": 40,
-      "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Bengaluru/Product-manager-II_R120820",
-      "department": "",
-      "match_score": 36,
-      "functional_score": 12.7,
-      "candidate_overlap_pct": 50.0,
-      "top_matched_keywords": [
-        "pagination"
-      ],
-      "missing_keywords": [
-        "latex"
-      ],
       "summary": "",
       "source_adapter": "straive_html"
     },
@@ -856,32 +726,6 @@
         "proofreading"
       ],
       "summary": "Job Summary: Proof reading Key responsibilities: Review the work assigned by the Team in-charge/team leader •Review all the mails, special instructions and global corrections (if any) •Raise queries, if the client…",
-      "source_adapter": "straive_html"
-    },
-    {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "Hiring for XML - Lateral",
-      "location": "Chennai",
-      "city_bucket": "Chennai",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a670e7709658b4",
-      "department": "Packaging",
-      "match_score": 24,
-      "functional_score": 12.0,
-      "candidate_overlap_pct": 50.0,
-      "top_matched_keywords": [
-        "xml"
-      ],
-      "missing_keywords": [
-        "xml workflows"
-      ],
-      "summary": "Responsibilities: Develop, implement, and manage XML data structures and schemas to meet organizational needs. Collaborate with cross-functional teams to integrate XML with various applications and systems. Optimize…",
       "source_adapter": "straive_html"
     }
   ]
