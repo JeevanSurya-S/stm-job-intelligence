@@ -319,9 +319,9 @@ def test_snapshot_preservation_on_http_429_and_clean_ok_replacement(tmp_path: Pa
                 "company": "Elsevier",
                 "base_company": "Elsevier",
                 "side": "Client Publisher",
-                "title": "Senior Data Discovery and Enrichment Expert I",
+                "title": "Production Editor",
                 "location": "Chennai, India",
-                "summary": "STM metadata and data discovery.",
+                "summary": "STM journal production workflow, Proof Central, XML, and SLA management.",
                 "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Chennai/R121092",
                 "stale": False,
                 "last_successful_fetch": prior_ts,
@@ -353,7 +353,7 @@ def test_snapshot_preservation_on_http_429_and_clean_ok_replacement(tmp_path: Pa
         CFG,
     )
     assert len(preserved) == 1
-    assert preserved[0]["title"] == "Senior Data Discovery and Enrichment Expert I"
+    assert preserved[0]["title"] == "Production Editor"
     assert preserved[0]["stale"] is True
     assert preserved[0]["last_successful_fetch"] == prior_ts
     assert st["fallback_used"] is True
@@ -517,4 +517,53 @@ def test_fallback_candidate_profile_locked_facts_and_zero_pii() -> None:
     fb_str = json.dumps(fb)
     assert "@" not in fb_str
     assert not re.search(r"\d{10,}", fb_str)
+
+
+def test_generic_data_curation_roles_excluded_unless_stm_production() -> None:
+    assert is_excluded_role(
+        "Subject Matter Expert – Data Curation (CSD)",
+        "Improve data quality and research metadata accuracy for AI initiatives.",
+        CFG,
+    )
+    assert is_excluded_role(
+        "Senior Data Discovery and Enrichment Expert I",
+        "AI Evaluation, DDE, Clinical Health data pipelines and QA.",
+        CFG,
+    )
+    assert is_excluded_role(
+        "Data Discovery and Enrichment Expert II",
+        "Life Science Knowledge Strategy and ontology tagging.",
+        CFG,
+    )
+    assert is_excluded_role(
+        "Sr. Data Research Analyst II",
+        "Own end-to-end data curation initiatives and analytics.",
+        CFG,
+    )
+    # Allowed ONLY if JD explicitly requires STM journal/manuscript production workflows
+    assert is_excluded_role(
+        "Data Curation Specialist – Journals",
+        "Own manuscript production workflow, Elsevier PTS, Proof Central, and JATS XML orders.",
+        CFG,
+    ) is None
+
+
+def test_all_targets_have_verified_careers_url_and_strict_thresholds() -> None:
+    companies = CFG["companies"]
+    assert len(companies) == 25
+    names = [c["name"] for c in companies]
+    assert len(names) == len(set(names)), "Duplicate company names in targets.yaml"
+
+    tier1 = [c for c in companies if int(c["tier"]) == 1]
+    tier2 = [c for c in companies if int(c["tier"]) == 2]
+    assert len(tier1) == 11
+    assert len(tier2) == 14
+
+    for c in companies:
+        url = str(c.get("careers_url") or "")
+        assert url.startswith("https://"), f"Missing https careers_url for {c['name']}"
+
+    assert int(CFG["settings"]["min_match_score"]) >= 45
+    assert float(CFG["settings"]["min_functional_score"]) >= 25.0
+
 

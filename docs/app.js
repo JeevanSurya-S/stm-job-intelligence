@@ -43,7 +43,11 @@
     errorMessage: document.getElementById("error-message"),
     btnPortals: document.getElementById("btn-portals"),
     dialogPortals: document.getElementById("dialog-portals"),
+    portalsDialogTitle: document.getElementById("portals-dialog-title"),
     portalsList: document.getElementById("portals-list"),
+    manualCheckBar: document.getElementById("manual-check-bar"),
+    manualCheckSummary: document.getElementById("manual-check-summary"),
+    manualCheckLinks: document.getElementById("manual-check-links"),
     btnRefresh: document.getElementById("btn-refresh"),
     dialogRefresh: document.getElementById("dialog-refresh"),
     repoSlug: document.getElementById("repo-slug"),
@@ -429,9 +433,56 @@
     }
   }
 
+  const MANUAL_CHECK_STATUSES = new Set([
+    "blocked",
+    "http_429",
+    "no_public_feed",
+    "error",
+    "timeout",
+    "partial",
+  ]);
+
+  function portalHref(ps) {
+    return safeHttpUrl(ps.careers_url || ps.portal_url || "");
+  }
+
+  function renderManualCheckBar(statuses) {
+    const manual = (statuses || []).filter((ps) => {
+      const st = String(ps.status || "").toLowerCase();
+      return MANUAL_CHECK_STATUSES.has(st) && Boolean(portalHref(ps));
+    });
+    els.manualCheckLinks.replaceChildren();
+    if (manual.length === 0) {
+      els.manualCheckBar.hidden = true;
+      return;
+    }
+    const blockedCount = manual.filter((p) => ["blocked", "http_429", "partial", "error", "timeout"].includes(String(p.status || "").toLowerCase())).length;
+    els.manualCheckSummary.textContent = `${manual.length} portal${manual.length === 1 ? "" : "s"} need manual check (${blockedCount} rate-limited/blocked) — tap to open directly`;
+    for (const ps of manual) {
+      const st = String(ps.status || "").toLowerCase();
+      const li = makeEl("li");
+      const a = makeEl(
+        "a",
+        st === "no_public_feed" ? "manual-chip" : "manual-chip manual-chip-alert",
+        `${ps.company} ↗`
+      );
+      a.href = portalHref(ps);
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.title = `${ps.company} (${st.replace(/_/g, " ")}) — open official careers page`;
+      li.append(a);
+      els.manualCheckLinks.append(li);
+    }
+    els.manualCheckBar.hidden = false;
+  }
+
   function renderPortalsDialog(statuses) {
+    const list = statuses || [];
+    if (els.portalsDialogTitle) {
+      els.portalsDialogTitle.textContent = `Career Portal Health (${list.length} Targets)`;
+    }
     els.portalsList.replaceChildren();
-    for (const ps of statuses || []) {
+    for (const ps of list) {
       const row = makeEl("div", "portal-row");
       const left = makeEl("div");
       left.append(makeEl("p", "portal-name", ps.company));
@@ -449,7 +500,8 @@
       }
       left.append(makeEl("p", "subtitle", parts.join(" · ")));
 
-      const st = String(ps.status || "unknown");
+      const st = String(ps.status || "unknown").toLowerCase();
+      const needsManual = MANUAL_CHECK_STATUSES.has(st);
       const badgeLabel = ps.fallback_used
         ? `${st.replace(/_/g, " ").toUpperCase()} · CACHED`
         : st.replace(/_/g, " ").toUpperCase();
@@ -462,7 +514,24 @@
             : "portal-status portal-neutral",
         badgeLabel
       );
-      row.append(left, statusBadge);
+
+      const actions = makeEl("div", "portal-actions");
+      actions.append(statusBadge);
+      const href = portalHref(ps);
+      if (href) {
+        const link = makeEl(
+          "a",
+          needsManual ? "portal-link portal-link-manual" : "portal-link",
+          needsManual ? "Manual Check ↗" : "Open Portal ↗"
+        );
+        link.href = href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("aria-label", `${needsManual ? "Manually check" : "Open"} ${ps.company} careers page`);
+        actions.append(link);
+      }
+
+      row.append(left, actions);
       if (ps.note) {
         row.append(makeEl("p", "portal-note", ps.note));
       }
@@ -500,7 +569,9 @@
 
       populateSelectOptions(els.company, companies, "All Companies");
       populateSelectOptions(els.location, [...cities].sort(), "All India Locations");
-      renderPortalsDialog(data.portal_statuses || []);
+      const health = Array.isArray(data.portal_health) ? data.portal_health : (data.portal_statuses || []);
+      renderManualCheckBar(health);
+      renderPortalsDialog(health);
       applyFiltersAndSort(false);
     } catch (err) {
       els.errorState.hidden = false;

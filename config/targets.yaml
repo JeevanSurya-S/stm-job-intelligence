@@ -12,6 +12,9 @@ settings:
   max_live_jd_fetches_per_company: 45
   # Maximum posting age (days) for active-only filtering; null/missing posted date kept if listed live
   max_posting_age_days: 120
+  # Strict minimum resume-fit thresholds for active_jobs.json inclusion
+  min_match_score: 45
+  min_functional_score: 25.0
 
 target_locations:
   country: "India"
@@ -151,6 +154,7 @@ companies:
     weight: 1.5
     adapter: "workday_cxs"
     portal_url: "https://relx.wd3.myworkdayjobs.com/ElsevierJobs"
+    careers_url: "https://relx.wd3.myworkdayjobs.com/ElsevierJobs"
     workday:
       base_url: "https://relx.wd3.myworkdayjobs.com"
       tenant: "relx"
@@ -172,6 +176,7 @@ companies:
     weight: 1.2
     adapter: "workday_cxs"
     portal_url: "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers"
+    careers_url: "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers"
     workday:
       base_url: "https://springernature.wd3.myworkdayjobs.com"
       tenant: "springernature"
@@ -193,6 +198,7 @@ companies:
     weight: 1.2
     adapter: "workday_cxs"
     portal_url: "https://wiley.wd1.myworkdayjobs.com/en-US/wiley_careers"
+    careers_url: "https://wiley.wd1.myworkdayjobs.com/en-US/wiley_careers"
     workday:
       base_url: "https://wiley.wd1.myworkdayjobs.com"
       tenant: "wiley"
@@ -204,35 +210,124 @@ companies:
         - "publishing"
         - "production"
 
+  - name: "Taylor & Francis"
+    aliases: ["Informa", "Taylor and Francis", "T&F", "Routledge", "CRC Press"]
+    tier: 1
+    side: "Client Publisher"
+    priority: 4
+    weight: 1.2
+    adapter: "smartrecruiters"
+    portal_url: "https://careers.smartrecruiters.com/InformaGroupPlc/taylor-and-francis"
+    careers_url: "https://careers.smartrecruiters.com/InformaGroupPlc/taylor-and-francis"
+    smartrecruiters:
+      company_id: "InformaGroupPlc"
+      country: "in"
+      brand_keywords: ["taylor & francis", "taylor and francis", "t&f", "routledge", "crc press", "journal", "editorial", "publishing"]
+    notes: "Public SmartRecruiters JSON API under InformaGroupPlc; filtered to Taylor & Francis / publishing roles in India."
+
   - name: "SAGE Publishing"
     aliases: ["Sage", "SAGE India"]
     tier: 1
     side: "Client Publisher"
-    priority: 4
+    priority: 5
     weight: 1.1
     adapter: "teamtailor_rss"
     portal_url: "https://careers.sagepub.com/jobs"
+    careers_url: "https://careers.sagepub.com/jobs"
     rss_url: "https://careers.sagepub.com/jobs.rss"
 
   - name: "Emerald Publishing"
     aliases: ["Emerald", "Emerald Group Publishing"]
     tier: 1
     side: "Client Publisher"
-    priority: 5
+    priority: 6
     weight: 1.1
     adapter: "generic_html"
     portal_url: "https://www.emerald.com/about-us/pages/start-your-new-chapter"
+    careers_url: "https://www.emerald.com/about-us/pages/start-your-new-chapter"
     notes: "Cloudflare/WAF may return HTTP 403 from automated clients; logged cleanly without bypass."
 
-  # Tier 2 — STM Publishing Vendors
+  - name: "Oxford University Press"
+    aliases: ["OUP", "OUP India"]
+    tier: 1
+    side: "Client Publisher"
+    priority: 7
+    weight: 1.1
+    adapter: "successfactors_html"
+    portal_url: "https://careers.oup.com/search/?createNewAlert=false&q=&locationsearch=India"
+    careers_url: "https://careers.oup.com/"
+    notes: "SAP SuccessFactors public search HTML (India filter)."
+
+  - name: "Cambridge University Press"
+    aliases: ["CUP", "Cambridge University Press & Assessment"]
+    tier: 1
+    side: "Client Publisher"
+    priority: 8
+    weight: 1.1
+    adapter: "generic_html"
+    portal_url: "https://careers.cambridge.org/jobs/vacancy/find/results/"
+    careers_url: "https://careers.cambridge.org/jobs/vacancy/find/results/"
+    notes: "Portal returns HTTP 202 / JS challenge to automated clients; logged cleanly without bypass."
+
+  - name: "Wolters Kluwer"
+    aliases: ["WK", "Lippincott", "Medknow", "Ovid"]
+    tier: 1
+    side: "Client Publisher"
+    priority: 9
+    weight: 1.1
+    adapter: "workday_cxs"
+    portal_url: "https://wk.wd3.myworkdayjobs.com/External"
+    careers_url: "https://wk.wd3.myworkdayjobs.com/External"
+    workday:
+      base_url: "https://wk.wd3.myworkdayjobs.com"
+      tenant: "wk"
+      site: "External"
+      search_queries:
+        - "India"
+        - "journal"
+        - "publishing"
+        - "editorial"
+
+  - name: "Clarivate"
+    aliases: ["Clarivate Analytics", "ScholarOne", "Web of Science"]
+    tier: 1
+    side: "Client Publisher"
+    priority: 10
+    weight: 1.0
+    adapter: "workday_cxs"
+    portal_url: "https://clarivate.wd3.myworkdayjobs.com/Clarivate_Careers"
+    careers_url: "https://clarivate.wd3.myworkdayjobs.com/Clarivate_Careers"
+    workday:
+      base_url: "https://clarivate.wd3.myworkdayjobs.com"
+      tenant: "clarivate"
+      site: "Clarivate_Careers"
+      search_queries:
+        - "India"
+        - "journal"
+        - "publishing"
+        - "editorial"
+
+  - name: "Thieme"
+    aliases: ["Thieme Group", "Thieme Medical Publishers", "Thieme India"]
+    tier: 1
+    side: "Client Publisher"
+    priority: 11
+    weight: 1.0
+    adapter: "thieme_html"
+    portal_url: "https://jobs.thieme.com/job-offers.html"
+    careers_url: "https://jobs.thieme.com/job-offers.html"
+    notes: "Public Thieme job-offers HTML listing (includes Noida/Chennai India roles)."
+
+  # Tier 2 — STM Publishing Vendors (Tamil Nadu & Puducherry)
   - name: "TNQ Technologies"
     aliases: ["TNQ", "TNQTech", "TNQ Books and Journals"]
     tier: 2
     side: "Vendor"
-    priority: 6
+    priority: 12
     weight: 1.0
     adapter: "tnq_html"
     portal_url: "https://tnqtech.com/careers/open-positions/"
+    careers_url: "https://tnqtech.com/careers/open-positions/"
     extra_urls:
       - "https://tnqtech.com/job-openings/"
 
@@ -240,30 +335,33 @@ companies:
     aliases: ["SPi Global", "SPi", "Straive India"]
     tier: 2
     side: "Vendor"
-    priority: 7
+    priority: 13
     weight: 1.0
     adapter: "straive_html"
     portal_url: "https://www.straive.com/careers/job-postings/"
+    careers_url: "https://www.straive.com/careers/job-postings/"
     notes: "Public listing table with job-description?id= detail pages."
 
   - name: "Newgen KnowledgeWorks"
     aliases: ["Newgen", "Newgen Imaging"]
     tier: 2
     side: "Vendor"
-    priority: 8
+    priority: 14
     weight: 1.0
     adapter: "generic_html"
     portal_url: "https://www.newgen.co/careers-home.php"
+    careers_url: "https://www.newgen.co/careers-home.php"
     notes: "SiteGround CAPTCHA challenge detected; never bypassed."
 
   - name: "Integra Software Services"
     aliases: ["Integra", "Integra NXT"]
     tier: 2
     side: "Vendor"
-    priority: 9
+    priority: 15
     weight: 1.0
     adapter: "generic_html"
     portal_url: "https://integranxt.com/career/"
+    careers_url: "https://integranxt.com/career/"
     ats_url: "https://careers-integra.peoplestrong.com/home"
     notes: "Links to PeopleStrong SPA which renders client-side / currently returns 404 on direct GET."
 
@@ -271,31 +369,111 @@ companies:
     aliases: ["Macmillan Publishers India", "Macmillan Education India"]
     tier: 2
     side: "Vendor"
-    priority: 10
+    priority: 16
     weight: 1.0
     adapter: "generic_html"
     portal_url: "https://macmillaneducation.in/careers/"
+    careers_url: "https://macmillaneducation.in/careers/"
     notes: "Part of Springer Nature Group for many India roles; standalone site may return HTTP 403."
 
   - name: "diacriTech"
     aliases: ["diacriTech Technologies", "Lumina Datamatics"]
     tier: 2
     side: "Vendor"
-    priority: 11
+    priority: 17
     weight: 1.0
     adapter: "generic_html"
     portal_url: "https://www.luminadatamatics.com/careers/join-us/"
+    careers_url: "https://www.luminadatamatics.com/careers/join-us/"
     notes: "diacritech.com redirects to parent Lumina Datamatics; TLS check strictly enforced."
 
   - name: "Chennai Publishing Services"
     aliases: ["CPS", "Chennai Publishing Services Pvt Ltd"]
     tier: 2
     side: "Vendor"
-    priority: 12
+    priority: 18
     weight: 1.0
     adapter: "generic_html"
     portal_url: "https://chennaipublishing.com/"
+    careers_url: "https://chennaipublishing.com/"
     notes: "No public job-listings feed currently exposed on website."
+
+  - name: "Amnet Systems"
+    aliases: ["Amnet", "Amnet Content"]
+    tier: 2
+    side: "Vendor"
+    priority: 19
+    weight: 1.0
+    adapter: "generic_html"
+    portal_url: "https://amnet.com/life-at-amnet"
+    careers_url: "https://amnet.com/life-at-amnet"
+    notes: "Public careers overview page; check #careers section manually if no static feed."
+
+  - name: "S4Carlisle"
+    aliases: ["S4Carlisle Publishing Services"]
+    tier: 2
+    side: "Vendor"
+    priority: 20
+    weight: 1.0
+    adapter: "generic_html"
+    portal_url: "https://www.s4carlisle.com/"
+    careers_url: "https://www.s4carlisle.com/contact"
+    notes: "No standalone public careers feed exposed; roles typically posted on job boards."
+
+  - name: "Exeter Premedia Services"
+    aliases: ["Exeter", "Exeter Premedia"]
+    tier: 2
+    side: "Vendor"
+    priority: 21
+    weight: 1.0
+    adapter: "zoho_recruit_html"
+    portal_url: "https://careers.exeterpremedia.com/jobs/Careers"
+    careers_url: "https://careers.exeterpremedia.com/jobs/Careers"
+    notes: "Public Zoho Recruit career portal (Chennai, parent of Kriyadocs)."
+
+  - name: "Transforma"
+    aliases: ["Transforma Pvt Ltd", "Transforma Publishing"]
+    tier: 2
+    side: "Vendor"
+    priority: 22
+    weight: 1.0
+    adapter: "generic_html"
+    portal_url: "https://www.transforma.in/company/career/"
+    careers_url: "https://www.transforma.in/company/career/"
+    notes: "Static headings only (no individual public job-detail URLs)."
+
+  - name: "KnowledgeWorks Global (KGL)"
+    aliases: ["KGL", "KnowledgeWorks Global Ltd", "CJK Group"]
+    tier: 2
+    side: "Vendor"
+    priority: 23
+    weight: 1.0
+    adapter: "generic_html"
+    portal_url: "https://www.kwglobal.com/careers-locations/india/"
+    careers_url: "https://www.kwglobal.com/careers-locations/india/"
+    notes: "HTTP 403 WAF protection from automated clients; logged cleanly without bypass."
+
+  - name: "Kriyadocs"
+    aliases: ["Kriyadocs Chennai"]
+    tier: 2
+    side: "Vendor"
+    priority: 24
+    weight: 1.0
+    adapter: "generic_html"
+    portal_url: "https://www.kriyadocs.com/careers"
+    careers_url: "https://www.kriyadocs.com/careers"
+    notes: "JS-rendered careers widget backed by Exeter Premedia Services Zoho Recruit portal."
+
+  - name: "SRS Technologies (Puducherry)"
+    aliases: ["SRS Tech", "SRS Technologies"]
+    tier: 2
+    side: "Vendor"
+    priority: 25
+    weight: 1.0
+    adapter: "generic_html"
+    portal_url: "https://srstech.co.in/"
+    careers_url: "https://srstech.co.in/"
+    notes: "No public job-listings feed exposed on website; check manually or via job boards."
 
 # Functional STM Role Matching Configuration
 role_archetypes:
@@ -357,6 +535,12 @@ role_archetypes:
     weight: 3
   - phrase: "senior editor"
     weight: 3
+  - phrase: "editorial operations"
+    weight: 16
+  - phrase: "manuscript management"
+    weight: 14
+  - phrase: "metadata management"
+    weight: 14
   - phrase: "journals"
     weight: 4
   - phrase: "editorial"
@@ -369,12 +553,15 @@ operational_role_boost_phrases:
   - "journal manager"
   - "publishing operations"
   - "journal operations"
+  - "editorial operations"
   - "production editor"
   - "production coordinator"
   - "editorial coordinator"
   - "content operations"
   - "journal administration"
   - "journal administrator"
+  - "manuscript management"
+  - "metadata management"
   - "journals project manager"
   - "journal project manager"
   - "manuscript coordinator"
@@ -384,6 +571,35 @@ operational_role_boost_phrases:
   - "copy editing"
   - "jats"
   - "xml"
+
+# Exclude generic data-curation / data-discovery / data-enrichment roles unless STM production is explicit
+data_curation_exclusion:
+  title_patterns:
+    - "\\bdata discovery\\b"
+    - "\\bdata enrichment\\b"
+    - "\\bdata curation\\b"
+    - "\\bsubject matter expert\\s*[–—\\-:]?\\s*data\\b"
+    - "\\bdata research analyst\\b"
+    - "\\bdata analyst\\b"
+    - "\\bdata steward\\b"
+    - "\\bdata quality analyst\\b"
+  production_exemptions:
+    - "journal production"
+    - "production workflow"
+    - "manuscript production"
+    - "elsevier pts"
+    - "proof central"
+    - "journal style sheet"
+    - "journal style sheets"
+    - "jats xml"
+    - "xml order"
+    - "typesetting"
+    - "copyediting"
+    - "copy editing"
+    - "pagination"
+    - "issue compilation"
+    - "galley"
+    - "proofing"
 
 # Exclude PhD/MD scientific editorial roles (e.g., Nature, Lancet, Cell Press, Cureus, research disciplines)
 scientific_editor_exclusion:

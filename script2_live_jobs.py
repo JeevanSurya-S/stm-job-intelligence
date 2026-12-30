@@ -53,7 +53,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--no-cache", action="store_true", help="Force fresh network requests.")
     parser.add_argument("--listing-ttl-hours", type=float, default=None, help="Cache lifetime for listing pages.")
     parser.add_argument("--max-jd-per-company", type=int, default=None)
-    parser.add_argument("--min-match-score", type=int, default=18, help="Drop ultra-low-relevance noise.")
+    parser.add_argument("--min-match-score", type=int, default=None, help="Drop low-relevance matches (defaults to config settings.min_match_score).")
     return parser.parse_args()
 
 
@@ -133,7 +133,7 @@ def load_previous_snapshot(json_path: Path) -> tuple[dict[str, list[dict[str, An
     grouped: dict[str, list[dict[str, Any]]] = {}
     last_ok_by_co: dict[str, str] = {}
 
-    for ps in data.get("portal_statuses") or []:
+    for ps in (data.get("portal_health") or data.get("portal_statuses") or []):
         co_name = str(ps.get("company") or "").strip()
         ts = ps.get("last_successful_fetch")
         if co_name and ts:
@@ -153,7 +153,7 @@ def load_previous_snapshot(json_path: Path) -> tuple[dict[str, list[dict[str, An
                 last_ok_by_co[base_co] = str(ts)
 
     # Also backfill clean ok companies from prior run if they had no jobs yet
-    for ps in data.get("portal_statuses") or []:
+    for ps in (data.get("portal_health") or data.get("portal_statuses") or []):
         co_name = str(ps.get("company") or "").strip()
         if co_name and co_name not in last_ok_by_co and ps.get("status") == "ok" and prior_updated:
             last_ok_by_co[co_name] = str(prior_updated)
@@ -203,7 +203,7 @@ def reconcile_company_snapshot(
         url = str(old.get("apply_url") or "").strip()
         if url and url in fresh_urls:
             continue
-        # Respect current hard negative/location filters so old scientific/marketing leaks aren't resurrected
+        # Respect current hard negative/location filters so old scientific/marketing/data-curation leaks aren't resurrected
         if is_excluded_role(old.get("title", ""), old.get("summary", ""), cfg):
             continue
         loc_ok, _ = classify_location(old.get("location", ""), old.get("summary", ""), cfg)
@@ -233,6 +233,11 @@ def main() -> int:
     settings = cfg.get("settings", {})
     max_jd = args.max_jd_per_company or int(settings.get("max_live_jd_fetches_per_company", 45))
     max_age = settings.get("max_posting_age_days", 120)
+    min_match_score = (
+        args.min_match_score if args.min_match_score is not None
+        else int(settings.get("min_match_score", 45))
+    )
+    min_functional_score = float(settings.get("min_functional_score", 25.0))
 
     docs_data_dir = ROOT / "docs" / "data"
     out_dir = ROOT / "outputs"
@@ -259,7 +264,12 @@ def main() -> int:
     portal_statuses: list[dict[str, Any]] = []
     companies = cfg.get("companies", [])
 
-    logger.info("Scraping active India STM openings across %d companies (mode=live, >=2s delay)", len(companies))
+    logger.info(
+        "Scraping active India STM openings across %d companies (mode=live, min_match=%d%%, min_func=%.1f)",
+        len(companies),
+        min_match_score,
+        min_functional_score,
+    )
     for company in companies:
         cname = company["name"]
         rows, status = scrape_company(
@@ -282,8 +292,8 @@ def main() -> int:
                 continue
 
             score_info = score_job_against_candidate(row, candidate_terms, candidate_text_norm, cfg)
-            # Require genuine functional STM signal (functional_score >= 10) unless role matches strong title archetype
-            if score_info["functional_score"] < 10.0 or score_info["match_score"] < args.min_match_score:
+            # Enforce strict post-acceptance STM relevance & match thresholds
+            if score_info["functional_score"] < min_functional_score or score_info["match_score"] < min_match_score:
                 continue
 
             age_days = row.get("age_days")
@@ -323,6 +333,8 @@ def main() -> int:
                 "source_adapter": row.get("source_adapter", ""),
             })
 
+        status["careers_url"] = company.get("careers_url") or status.get("careers_url") or status.get("portal_url", "")
+        status["tier"] = int(company.get("tier", status.get("tier", 2)))
         reconciled_rows, status = reconcile_company_snapshot(
             cname,
             scored_rows,
@@ -335,7 +347,7 @@ def main() -> int:
         portal_statuses.append(status)
         all_jobs.extend(reconciled_rows)
         logger.info(
-            "  -> %-26s | status=%-14s | raw=%3d | fresh=%2d | cached=%2d %s",
+            "  -> %-28s | status=%-14s | raw=%3d | fresh=%2d | cached=%2d %s",
             cname,
             status["status"],
             status.get("raw_listings", 0),
@@ -378,9 +390,30 @@ def main() -> int:
     docs_data_dir.mkdir(parents=True, exist_ok=True)
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    portal_health = [
+        {
+            "company": s["company"],
+            "side": s["side"],
+            "tier": int(s.get("tier", 2)),
+            "adapter": s["adapter"],
+            "status": s["status"],
+            "portal_url": s["portal_url"],
+            "careers_url": s.get("careers_url") or s["portal_url"],
+            "raw_listings": s.get("raw_listings", 0),
+            "live_matches": s.get("live_matches", 0),
+            "preserved_stale_count": s.get("preserved_stale_count", 0),
+            "fallback_used": bool(s.get("fallback_used", False)),
+            "last_successful_fetch": s.get("last_successful_fetch"),
+            "note": s.get("note", ""),
+        }
+        for s in portal_statuses
+    ]
+
     payload = {
         "last_updated": now_iso,
         "profile_source": profile_source,
+        "min_match_score": min_match_score,
+        "min_functional_score": min_functional_score,
         "total_active_jobs": len(pwa_jobs),
         "stale_jobs_count": stale_count,
         "publisher_count": counts_by_side.get("Client Publisher", 0),
@@ -391,22 +424,8 @@ def main() -> int:
             "cache_hits": client.cache_hits,
             "min_delay_seconds": client.min_delay_seconds,
         },
-        "portal_statuses": [
-            {
-                "company": s["company"],
-                "side": s["side"],
-                "adapter": s["adapter"],
-                "status": s["status"],
-                "portal_url": s["portal_url"],
-                "raw_listings": s.get("raw_listings", 0),
-                "live_matches": s.get("live_matches", 0),
-                "preserved_stale_count": s.get("preserved_stale_count", 0),
-                "fallback_used": bool(s.get("fallback_used", False)),
-                "last_successful_fetch": s.get("last_successful_fetch"),
-                "note": s.get("note", ""),
-            }
-            for s in portal_statuses
-        ],
+        "portal_health": portal_health,
+        "portal_statuses": portal_health,
         "jobs": pwa_jobs,
     }
     json_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")

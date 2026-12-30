@@ -676,9 +676,422 @@ def scrape_generic_html(
     return jobs, status_info
 
 
+def scrape_smartrecruiters(
+    company: dict[str, Any],
+    client: CachedRateLimitedClient,
+    cfg: dict[str, Any],
+    *,
+    mode: str = "live",
+    max_jd_fetches: int = 35,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Fetch public SmartRecruiters JSON API postings (e.g. Taylor & Francis / Informa)."""
+    sr = company.get("smartrecruiters", {})
+    org = sr["company_id"]
+    brand_filter = [b.lower() for b in (sr.get("brand_keywords") or [])]
+    country = sr.get("country", "in")
+    list_url = f"https://api.smartrecruiters.com/v1/companies/{org}/postings?limit=100"
+    if mode == "live" and country:
+        list_url += f"&country={country}"
+    careers_url = company.get("careers_url") or company.get("portal_url", f"https://careers.smartrecruiters.com/{org}")
+
+    status_info: dict[str, Any] = {
+        "company": company["name"],
+        "side": company["side"],
+        "adapter": "smartrecruiters",
+        "portal_url": company.get("portal_url", careers_url),
+        "careers_url": careers_url,
+        "status": "ok",
+        "raw_listings": 0,
+        "details_fetched": 0,
+        "note": "",
+    }
+    try:
+        data = client.get_json(list_url, extra_headers={"Referer": careers_url})
+    except BlockedPortalError as exc:
+        status_info["status"] = "http_429" if "429" in str(exc) else "blocked"
+        status_info["note"] = str(exc)
+        return [], status_info
+
+    postings = data.get("content") or []
+    status_info["raw_listings"] = len(postings)
+    max_age = cfg.get("settings", {}).get("max_posting_age_days", 120)
+    detail_ttl = float(cfg.get("settings", {}).get("detail_cache_ttl_hours", 168))
+    jobs: list[dict[str, Any]] = []
+    fetched = 0
+
+    for p in postings:
+        if fetched >= max_jd_fetches:
+            break
+        title = (p.get("name") or "").strip()
+        pid = p.get("id")
+        if not pid or is_excluded_role(title, "", cfg):
+            continue
+        loc_obj = p.get("location") or {}
+        loc_parts = [loc_obj.get("city") or "", loc_obj.get("region") or "", "India" if (loc_obj.get("country") or "").lower() == "in" else (loc_obj.get("country") or "")]
+        loc_text = ", ".join(x for x in loc_parts if x)
+        if loc_obj.get("remote"):
+            loc_text = f"{loc_text} (Remote)".strip()
+        posted_raw = p.get("releasedDate") or ""
+        posted_date, age_days = parse_posted_date(posted_raw)
+        if is_closed_or_expired(title, "", age_days, max_age):
+            continue
+        loc_ok, work_mode = classify_location(loc_text, "", cfg)
+        if mode == "live" and not loc_ok:
+            continue
+
+        det_url = f"https://api.smartrecruiters.com/v1/companies/{org}/postings/{pid}"
+        try:
+            det = client.get_json(det_url, extra_headers={"Referer": careers_url}, ttl_hours=detail_ttl)
+            fetched += 1
+        except BlockedPortalError as exc:
+            logger.warning("[%s] Detail fetch skipped (%s): %s", company["name"], pid, exc)
+            continue
+
+        sections = (det.get("jobAd") or {}).get("sections") or {}
+        desc_html = "\n".join(
+            (sections.get(k) or {}).get("text", "")
+            for k in ("companyDescription", "jobDescription", "qualifications", "additionalInformation")
+        )
+        desc_text = html_to_text(desc_html)
+        if brand_filter and not any(b in desc_text.lower() or b in title.lower() for b in brand_filter):
+            continue
+        if is_excluded_role(title, desc_text, cfg):
+            continue
+        if is_closed_or_expired(title, desc_text, age_days, max_age):
+            continue
+
+        apply_url = det.get("applyUrl") or f"https://jobs.smartrecruiters.com/{org}/{pid}"
+        dept = ((det.get("department") or {}).get("label") or (p.get("department") or {}).get("label") or "").strip()
+        jobs.append(
+            _base_job_record(
+                company,
+                title=title,
+                location=loc_text or "India",
+                work_mode=work_mode,
+                posted_raw=posted_raw,
+                posted_date=posted_date,
+                age_days=age_days,
+                apply_url=apply_url,
+                department=dept,
+                description=desc_text[:12000],
+            )
+        )
+
+    status_info["details_fetched"] = fetched
+    status_info["matched_after_filter"] = len(jobs)
+    return jobs, status_info
+
+
+def scrape_successfactors_html(
+    company: dict[str, Any],
+    client: CachedRateLimitedClient,
+    cfg: dict[str, Any],
+    *,
+    mode: str = "live",
+    max_jd_fetches: int = 25,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Scrape SAP SuccessFactors career search HTML (e.g. Oxford University Press)."""
+    portal_url = company["portal_url"]
+    careers_url = company.get("careers_url") or portal_url
+    status_info: dict[str, Any] = {
+        "company": company["name"],
+        "side": company["side"],
+        "adapter": "successfactors_html",
+        "portal_url": portal_url,
+        "careers_url": careers_url,
+        "status": "ok",
+        "raw_listings": 0,
+        "details_fetched": 0,
+        "note": "",
+    }
+    try:
+        html = client.get_text(portal_url)
+    except BlockedPortalError as exc:
+        status_info["status"] = "http_429" if "429" in str(exc) else "blocked"
+        status_info["note"] = str(exc)
+        return [], status_info
+
+    soup = BeautifulSoup(html, "lxml")
+    seen: dict[str, dict[str, str]] = {}
+    for a in soup.select("a.jobTitle-link"):
+        href = (a.get("href") or "").strip()
+        if not href:
+            continue
+        full_url = urljoin(portal_url, href)
+        if full_url in seen:
+            continue
+        title = a.get_text(" ", strip=True)
+        tr = a.find_parent("tr")
+        loc = tr.select_one(".jobLocation").get_text(" ", strip=True) if tr and tr.select_one(".jobLocation") else "India"
+        posted_raw = tr.select_one(".jobDate").get_text(" ", strip=True) if tr and tr.select_one(".jobDate") else ""
+        seen[full_url] = {"title": title, "location": loc, "posted_raw": posted_raw, "url": full_url}
+
+    status_info["raw_listings"] = len(seen)
+    max_age = cfg.get("settings", {}).get("max_posting_age_days", 120)
+    jobs: list[dict[str, Any]] = []
+    fetched = 0
+
+    for item in list(seen.values()):
+        if fetched >= max_jd_fetches:
+            break
+        if is_excluded_role(item["title"], "", cfg):
+            continue
+        loc_ok, work_mode = classify_location(item["location"], "", cfg)
+        if mode == "live" and not loc_ok:
+            continue
+        try:
+            jd_html = client.get_text(item["url"])
+            fetched += 1
+        except BlockedPortalError as exc:
+            logger.warning("[%s] Detail fetch skipped %s: %s", company["name"], item["url"], exc)
+            continue
+
+        jd_soup = BeautifulSoup(jd_html, "lxml")
+        desc_el = jd_soup.select_one(".jobdescription, span[itemprop='description'], main") or jd_soup.body
+        desc_text = html_to_text(str(desc_el)) if desc_el else ""
+        date_meta = jd_soup.select_one("meta[itemprop='datePosted']")
+        posted_raw = item["posted_raw"] or (date_meta.get("content", "") if date_meta else "")
+        posted_date, age_days = parse_posted_date(posted_raw)
+        if is_excluded_role(item["title"], desc_text, cfg):
+            continue
+        if is_closed_or_expired(item["title"], desc_text, age_days, max_age):
+            continue
+        loc_ok, work_mode = classify_location(item["location"], desc_text, cfg)
+        if mode == "live" and not loc_ok:
+            continue
+
+        jobs.append(
+            _base_job_record(
+                company,
+                title=item["title"],
+                location=item["location"],
+                work_mode=work_mode,
+                posted_raw=posted_raw,
+                posted_date=posted_date,
+                age_days=age_days,
+                apply_url=item["url"],
+                description=desc_text[:12000],
+            )
+        )
+
+    status_info["details_fetched"] = fetched
+    status_info["matched_after_filter"] = len(jobs)
+    return jobs, status_info
+
+
+def scrape_thieme_html(
+    company: dict[str, Any],
+    client: CachedRateLimitedClient,
+    cfg: dict[str, Any],
+    *,
+    mode: str = "live",
+    max_jd_fetches: int = 25,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Scrape Thieme Group public job-offers HTML portal."""
+    portal_url = company["portal_url"]
+    careers_url = company.get("careers_url") or portal_url
+    status_info: dict[str, Any] = {
+        "company": company["name"],
+        "side": company["side"],
+        "adapter": "thieme_html",
+        "portal_url": portal_url,
+        "careers_url": careers_url,
+        "status": "ok",
+        "raw_listings": 0,
+        "details_fetched": 0,
+        "note": "",
+    }
+    try:
+        html = client.get_text(portal_url)
+    except BlockedPortalError as exc:
+        status_info["status"] = "http_429" if "429" in str(exc) else "blocked"
+        status_info["note"] = str(exc)
+        return [], status_info
+
+    soup = BeautifulSoup(html, "lxml")
+    discovered: dict[str, dict[str, str]] = {}
+    for a in soup.find_all("a", href=True):
+        href = a["href"].strip()
+        if not re.search(r"-j\d+\.html$", href, re.I):
+            continue
+        full_url = urljoin(portal_url, href)
+        if full_url in discovered:
+            continue
+        title = a.get_text(" ", strip=True)
+        card = a.find_parent(["li", "tr", "div", "article"])
+        outer_card = card.find_parent(["li", "tr", "div", "article"]) if card else None
+        card_node = outer_card if outer_card is not None and len(outer_card.get_text(" ", strip=True)) < 500 else card
+        card_text = card_node.get_text(" | ", strip=True) if card_node else title
+        discovered[full_url] = {"title": title, "card_text": card_text, "url": full_url}
+
+    status_info["raw_listings"] = len(discovered)
+    max_age = cfg.get("settings", {}).get("max_posting_age_days", 120)
+    jobs: list[dict[str, Any]] = []
+    fetched = 0
+
+    for item in list(discovered.values()):
+        if fetched >= max_jd_fetches:
+            break
+        if is_excluded_role(item["title"], "", cfg):
+            continue
+        loc_ok, _ = classify_location(item["card_text"], "", cfg)
+        if mode == "live" and not loc_ok:
+            continue
+        try:
+            jd_html = client.get_text(item["url"])
+            fetched += 1
+        except BlockedPortalError as exc:
+            logger.warning("[%s] Detail fetch skipped %s: %s", company["name"], item["url"], exc)
+            continue
+
+        jd_soup = BeautifulSoup(jd_html, "lxml")
+        h1 = jd_soup.find("h1")
+        title = h1.get_text(" ", strip=True) if h1 else item["title"]
+        main = jd_soup.select_one("main, article, .job-description, #job-description") or jd_soup.body
+        desc_text = html_to_text(str(main)) if main else ""
+        # Extract location cleanly from header/body
+        loc_match = re.search(r"\b(Noida|Chennai|Bengaluru|Bangalore|Gurugram|Gurgaon|New Delhi|Delhi|Pune|Hyderabad|Mumbai)(?:\s*\(India\)|,\s*India)?\b", desc_text[:1000], re.I)
+        location = f"{loc_match.group(1)}, India" if loc_match else ("India" if "india" in desc_text[:1000].lower() else item["card_text"])
+        date_match = re.search(r"(?:Published|Veröffentlicht)\s*:\s*(\d{4}-\d{2}-\d{2})", desc_text, re.I)
+        posted_raw = date_match.group(1) if date_match else ""
+        posted_date, age_days = parse_posted_date(posted_raw)
+        if is_excluded_role(title, desc_text, cfg):
+            continue
+        if is_closed_or_expired(title, desc_text, age_days, max_age):
+            continue
+        loc_ok, work_mode = classify_location(location, desc_text, cfg)
+        if mode == "live" and not loc_ok:
+            continue
+
+        jobs.append(
+            _base_job_record(
+                company,
+                title=title,
+                location=location,
+                work_mode=work_mode,
+                posted_raw=posted_raw,
+                posted_date=posted_date,
+                age_days=age_days,
+                apply_url=item["url"],
+                description=desc_text[:12000],
+            )
+        )
+
+    status_info["details_fetched"] = fetched
+    status_info["matched_after_filter"] = len(jobs)
+    return jobs, status_info
+
+
+def scrape_zoho_recruit_html(
+    company: dict[str, Any],
+    client: CachedRateLimitedClient,
+    cfg: dict[str, Any],
+    *,
+    mode: str = "live",
+    max_jd_fetches: int = 20,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Scrape public Zoho Recruit career portals (e.g. Exeter Premedia Services)."""
+    portal_url = company["portal_url"]
+    careers_url = company.get("careers_url") or portal_url
+    status_info: dict[str, Any] = {
+        "company": company["name"],
+        "side": company["side"],
+        "adapter": "zoho_recruit_html",
+        "portal_url": portal_url,
+        "careers_url": careers_url,
+        "status": "ok",
+        "raw_listings": 0,
+        "details_fetched": 0,
+        "note": "",
+    }
+    try:
+        html = client.get_text(portal_url)
+    except BlockedPortalError as exc:
+        status_info["status"] = "http_429" if "429" in str(exc) else "blocked"
+        status_info["note"] = str(exc)
+        return [], status_info
+
+    soup = BeautifulSoup(html, "lxml")
+    discovered: dict[str, dict[str, str]] = {}
+    for a in soup.find_all("a", href=True):
+        href = a["href"].strip()
+        if "/jobs/Careers/" not in href:
+            continue
+        full_url = urljoin(portal_url, href)
+        if full_url in discovered:
+            continue
+        title = a.get_text(" ", strip=True)
+        card = a.find_parent(["li", "tr", "div", "article"])
+        card_text = card.get_text(" ", strip=True) if card else title
+        if "position filled" in card_text.lower():
+            continue
+        discovered[full_url] = {"title": title, "card_text": card_text, "url": full_url}
+
+    status_info["raw_listings"] = len(discovered)
+    max_age = cfg.get("settings", {}).get("max_posting_age_days", 120)
+    jobs: list[dict[str, Any]] = []
+    fetched = 0
+
+    for item in list(discovered.values()):
+        if fetched >= max_jd_fetches:
+            break
+        if is_excluded_role(item["title"], "", cfg):
+            continue
+        try:
+            jd_html = client.get_text(item["url"])
+            fetched += 1
+        except BlockedPortalError as exc:
+            logger.warning("[%s] Detail fetch skipped %s: %s", company["name"], item["url"], exc)
+            continue
+
+        jd_soup = BeautifulSoup(jd_html, "lxml")
+        desc_text = html_to_text(str(jd_soup.body or jd_soup))
+        # Zoho Recruit embeds Date Opened MM/DD/YYYY
+        posted_raw = ""
+        m_dt = re.search(r"Date Opened\s*[:\n]?\s*(\d{2}/\d{2}/\d{4})", desc_text, re.I)
+        if m_dt:
+            mm, dd, yyyy = m_dt.group(1).split("/")
+            posted_raw = f"{yyyy}-{mm}-{dd}"
+        posted_date, age_days = parse_posted_date(posted_raw)
+        if is_excluded_role(item["title"], desc_text, cfg):
+            continue
+        if is_closed_or_expired(item["title"], desc_text, age_days, max_age):
+            continue
+
+        location = "Chennai, India"
+        if "puducherry" in desc_text[:1500].lower() or "pondicherry" in desc_text[:1500].lower():
+            location = "Puducherry, India"
+        loc_ok, work_mode = classify_location(location, desc_text, cfg)
+        if mode == "live" and not loc_ok:
+            continue
+
+        jobs.append(
+            _base_job_record(
+                company,
+                title=item["title"],
+                location=location,
+                work_mode=work_mode,
+                posted_raw=posted_raw,
+                posted_date=posted_date,
+                age_days=age_days,
+                apply_url=item["url"],
+                department="Publishing Services",
+                description=desc_text[:12000],
+            )
+        )
+
+    status_info["details_fetched"] = fetched
+    status_info["matched_after_filter"] = len(jobs)
+    return jobs, status_info
+
+
 ADAPTER_MAP = {
     "workday_cxs": scrape_workday_cxs,
+    "smartrecruiters": scrape_smartrecruiters,
     "teamtailor_rss": scrape_teamtailor_rss,
+    "successfactors_html": scrape_successfactors_html,
+    "thieme_html": scrape_thieme_html,
+    "zoho_recruit_html": scrape_zoho_recruit_html,
     "straive_html": scrape_straive_html,
     "tnq_html": scrape_tnq_html,
     "generic_html": scrape_generic_html,
@@ -695,15 +1108,21 @@ def scrape_company(
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     adapter_name = company.get("adapter", "generic_html")
     fn = ADAPTER_MAP.get(adapter_name, scrape_generic_html)
+    careers_url = company.get("careers_url") or company.get("portal_url", "")
     try:
-        return fn(company, client, cfg, mode=mode, max_jd_fetches=max_jd_fetches)
+        rows, status = fn(company, client, cfg, mode=mode, max_jd_fetches=max_jd_fetches)
+        status.setdefault("careers_url", careers_url)
+        status.setdefault("tier", int(company.get("tier", 2)))
+        return rows, status
     except Exception as exc:  # Defensive isolation so one company never breaks the pipeline
         logger.exception("Unexpected error scraping %s", company.get("name"))
         return [], {
             "company": company.get("name", "unknown"),
             "side": company.get("side", "Vendor"),
+            "tier": int(company.get("tier", 2)),
             "adapter": adapter_name,
             "portal_url": company.get("portal_url", ""),
+            "careers_url": careers_url,
             "status": "error",
             "raw_listings": 0,
             "details_fetched": 0,

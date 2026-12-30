@@ -38,6 +38,20 @@ def _is_scientific_editor_role(title_norm: str, desc_norm: str, cfg: dict[str, A
     return None
 
 
+def _is_generic_data_role(title_norm: str, desc_norm: str, cfg: dict[str, Any]) -> str | None:
+    """Exclude generic data-curation/discovery/enrichment roles unless STM production workflow is explicit."""
+    dc_cfg = cfg.get("data_curation_exclusion") or {}
+    title_pats = dc_cfg.get("title_patterns") or []
+    exemptions = [e.lower() for e in (dc_cfg.get("production_exemptions") or [])]
+
+    matched_pat = next((pat for pat in title_pats if re.search(pat, title_norm, flags=re.I)), None)
+    if not matched_pat:
+        return None
+    if any(phrase_present(ex, desc_norm) or phrase_present(ex, title_norm) for ex in exemptions):
+        return None
+    return f"Excluded generic data-curation/discovery role (pattern: {matched_pat})"
+
+
 def is_excluded_role(title: str, description: str, cfg: dict[str, Any]) -> str | None:
     """Apply hard negative filters. Returns matched reason or None."""
     title_norm = normalize_text(title)
@@ -55,6 +69,11 @@ def is_excluded_role(title: str, description: str, cfg: dict[str, Any]) -> str |
     # Check common non-publishing abbreviations in titles
     if re.search(r"\b(?:b\.?tech|mern|react|angular|node\.?js|android|ios|dotnet|\.net|sql)\b", title_norm):
         return "Excluded non-STM software technology role"
+
+    # Exclude generic data-curation/discovery/enrichment roles unless STM production is explicit
+    data_reason = _is_generic_data_role(title_norm, desc_norm, cfg)
+    if data_reason:
+        return data_reason
 
     # Exclude PhD/MD scientific editorial positions (Editor-in-Chief, Associate/Senior/Deputy/Scientific Editor)
     sci_reason = _is_scientific_editor_role(title_norm, desc_norm, cfg)
