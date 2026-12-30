@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-30T02:03:28.301615+00:00",
+  "last_updated": "2026-12-30T14:03:50.408402+00:00",
   "profile_source": "config_fallback",
   "total_active_jobs": 24,
   "publisher_count": 0,
@@ -9,7 +9,7 @@
     "TNQ Technologies": 2
   },
   "http_stats": {
-    "live_requests": 102,
+    "live_requests": 106,
     "cache_hits": 0,
     "min_delay_seconds": 2.0
   },
@@ -92,7 +92,7 @@
       "portal_url": "https://www.newgen.co/careers-home.php",
       "raw_listings": 0,
       "live_matches": 0,
-      "note": "SiteGround anti-bot CAPTCHA gate at https://www.newgen.co/careers-home.php (SiteGround CAPTCHA challenge detected; never bypassed.)"
+      "note": "Network/TLS error fetching https://www.newgen.co/careers-home.php: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')) (SiteGround CAPTCHA challenge detected; never bypassed.)"
     },
     {
       "company": "Integra Software Services",
@@ -112,7 +112,7 @@
       "portal_url": "https://macmillaneducation.in/careers/",
       "raw_listings": 0,
       "live_matches": 0,
-      "note": "Unexpected HTTP 503 at https://macmillaneducation.in/careers/ (Part of Springer Nature Group for many India roles; standalone site may return HTTP 403.)"
+      "note": "HTTP 403 access denied / WAF protection at https://macmillaneducation.in/careers/ (Part of Springer Nature Group for many India roles; standalone site may return HTTP 403.)"
     },
     {
       "company": "diacriTech",
