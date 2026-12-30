@@ -457,7 +457,6 @@ def _fit_chars(text: str, max_chars: int) -> str:
 UNVERIFIED_PREACCEPTANCE_TERMS = [
     "commissioning",
     "editorial board",
-    "peer review",
     "peer review management",
     "peer review coordinator",
     "reviewer selection",
@@ -470,7 +469,6 @@ UNVERIFIED_PREACCEPTANCE_TERMS = [
     "editorial manager",
     "scholarone",
     "evise",
-    "cope",
     "ithenticate",
     "similarity check",
     "latex",
@@ -487,6 +485,11 @@ DEFENDABLE_OPERATIONAL_TERMS = [
     "operational excellence",
     "journal performance",
     "data analysis",
+    "cope",
+    "publication ethics",
+    "open science",
+    "research metrics",
+    "peer review",
 ]
 
 
@@ -620,14 +623,14 @@ def generate_copy_paste_pack(
         "Microsoft Excel",
     ]
 
-    # Build strict UNVERIFIED list (always keeping all 5 pre-acceptance/external-tool terms isolated here)
+    # Build strict UNVERIFIED list (keeping unverified external tools & pre-acceptance duties isolated)
     unverified_set = {t.lower() for t in UNVERIFIED_PREACCEPTANCE_TERMS}
     verify_candidates = [
-        "peer review",
         "scholarone",
         "editorial manager",
         "commissioning",
         "editorial board",
+        "latex",
     ]
     for t in els_missing_terms + top_missing_terms:
         tl = t.lower()
@@ -811,6 +814,13 @@ def generate_copy_paste_pack(
         "  Approval | Cross-Functional Coordination",
         "• Platforms & Tools: Elsevier Production Tracking System (PTS) | Elsevier EW Site |",
         "  Proof Central (PC) | Microsoft Excel, Word & PowerPoint | Adobe Acrobat",
+        "",
+        "--------------------------------------------------------------------------------",
+        "9. CERTIFICATIONS & TRAINING (FORMAL COURSEWORK — SEPARATE FROM HANDS-ON WORK)",
+        "--------------------------------------------------------------------------------",
+        "• Committee on Publication Ethics (COPE): Introduction to Publication Ethics (Dec 2026)",
+        "• Elsevier Researcher Academy: Fundamentals of Peer Review (8h), Fundamentals of Publishing (7.5h), Ethics (4.75h), Open Science (4h), Research Metrics (Dec 2026)",
+        "• Clarivate Web of Science Academy: An Introduction to Peer Review, An Introduction to Ethical Publishing Behavior, Good Citation Behavior (Dec 2026)",
         "",
         "================================================================================",
         "MISSING DEFENDABLE OPERATIONAL KEYWORDS DETECTED IN LIVE JDs",

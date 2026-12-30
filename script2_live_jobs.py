@@ -60,16 +60,23 @@ def parse_args() -> argparse.Namespace:
 def load_candidate_context(resume_path: Path, cfg: dict[str, Any]) -> tuple[list[str], str, str]:
     """Load candidate terms from resume.pdf when available, else sanitized YAML baseline."""
     fallback = cfg.get("fallback_candidate_profile", {})
+    cert_entries = [str(c) for c in (fallback.get("certifications") or [])]
+    cert_terms = [
+        t
+        for t in ("cope", "publication ethics", "open science", "research metrics", "peer review")
+        if any(t in c.lower() for c in cert_entries)
+    ]
     raw_terms = [
         *(str(s).lower() for s in fallback.get("skills", [])),
         *(str(s).lower() for s in fallback.get("verified_systems", [])),
+        *cert_terms,
     ]
     base_skills = list(dict.fromkeys(raw_terms))
     if resume_path.exists():
         try:
             parsed = extract_pdf_text(resume_path)
-            text_norm = normalize_text(parsed["text"])
-            logger.info("Using local resume PDF for candidate scoring: %s (%d words)", resume_path.name, parsed["word_count"])
+            text_norm = normalize_text(" ".join([parsed["text"], *cert_entries]))
+            logger.info("Using local resume PDF for candidate scoring: %s (%d words + %d certs)", resume_path.name, parsed["word_count"], len(cert_entries))
             return base_skills, text_norm, "resume.pdf"
         except Exception as exc:
             logger.warning("Failed parsing %s (%s); falling back to config profile", resume_path, exc)
@@ -79,6 +86,7 @@ def load_candidate_context(resume_path: Path, cfg: dict[str, Any]) -> tuple[list
         fallback.get("current_title", ""),
         " ".join(fallback.get("target_roles", [])),
         " ".join(base_skills),
+        " ".join(cert_entries),
     ]))
     return base_skills, synthetic_text, "config_fallback"
 

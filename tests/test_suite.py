@@ -246,7 +246,7 @@ def test_copy_paste_pack_isolates_unverified_terms() -> None:
     copy_low = copy_section.lower()
     dna_low = do_not_add_section.lower()
 
-    # All 9 defendable operational terms present in copy-paste section
+    # All defendable operational + certified training terms present in copy-paste section
     for ok_term in [
         "stakeholder management",
         "onboarding",
@@ -257,16 +257,22 @@ def test_copy_paste_pack_isolates_unverified_terms() -> None:
         "operational excellence",
         "journal performance",
         "data analysis",
-    ]:
-        assert ok_term in copy_low, f"Missing defendable term in copy-paste section: {ok_term}"
-
-    # Pre-acceptance/academic/external-tool terms strictly excluded from copy-paste blocks & listed in DO NOT ADD
-    for bad_term in [
+        "cope",
+        "publication ethics",
+        "open science",
+        "research metrics",
         "peer review",
+    ]:
+        assert ok_term in copy_low, f"Missing verified term in copy-paste section: {ok_term}"
+    assert "certifications & training" in copy_low
+
+    # Unverified external tools & pre-acceptance duties strictly excluded from copy-paste blocks & listed in DO NOT ADD
+    for bad_term in [
         "scholarone",
         "editorial manager",
         "commissioning",
         "editorial board",
+        "latex",
     ]:
         assert bad_term not in copy_low, f"Unverified term leaked into copy-paste section: {bad_term}"
         assert bad_term in dna_low, f"Unverified term missing from DO NOT ADD section: {bad_term}"
@@ -648,6 +654,12 @@ def test_fallback_candidate_profile_locked_facts_and_zero_pii() -> None:
     assert "60-minute" in fb["verified_metrics"]["closed_task_turnaround"]
     for sys_name in ["Elsevier PTS", "Proof Central", "JSS", "XML Order Generation"]:
         assert sys_name in fb["verified_systems"]
+    certs = fb.get("certifications") or []
+    assert len(certs) == 3
+    certs_joined = " ".join(certs).lower()
+    for expected in ["cope", "elsevier researcher academy", "clarivate web of science academy", "fundamentals of peer review", "open science", "research metrics"]:
+        assert expected in certs_joined
+    assert "http" not in certs_joined
 
     # Ensure zero PII (phone numbers, personal emails, WhatsApp links) in targets.yaml
     raw_yaml = (ROOT / "config" / "targets.yaml").read_text(encoding="utf-8")
@@ -737,6 +749,17 @@ def test_dual_track_resume_variants_generated_and_truthful(tmp_path: Path) -> No
     low_a = text_a.lower()
     low_b = text_b.lower()
 
+    # Compact 3-line CERTIFICATIONS & TRAINING block in both variants (above EDUCATION)
+    for label, txt in [("Variant A", text_a), ("Variant B", text_b)]:
+        assert "CERTIFICATIONS & TRAINING" in txt, f"Missing CERTIFICATIONS & TRAINING in {label}"
+        assert txt.index("CERTIFICATIONS & TRAINING") < txt.index("EDUCATION"), f"Cert block must appear above EDUCATION in {label}"
+        cert_section = txt.split("CERTIFICATIONS & TRAINING\n", 1)[1].split("\n\nEDUCATION", 1)[0]
+        cert_lines = [ln for ln in cert_section.splitlines() if ln.strip()]
+        assert len(cert_lines) == 3, f"Expected 3 grouped cert lines in {label}, got {len(cert_lines)}"
+        assert "Committee on Publication Ethics (COPE)" in cert_section
+        assert "Elsevier Researcher Academy" in cert_section
+        assert "Clarivate Web of Science Academy" in cert_section
+
     # Variant A (JM / Publishing PM / Production Editor) key verified signals
     for phrase in [
         "35+ elsevier stm journals",
@@ -780,18 +803,25 @@ def test_dual_track_resume_variants_generated_and_truthful(tmp_path: Path) -> No
         assert not re.search(r"\d{10,}", body), f"Long digit sequence found in {name}"
 
     # Both output paths must be .gitignore'd
-    for rel in ["outputs/resume_variant_a_jm_ops.txt", "outputs/resume_variant_b_peer_review.txt"]:
+    for rel in [
+        "outputs/resume_variant_a_jm_ops.txt",
+        "outputs/resume_variant_b_peer_review.txt",
+        "outputs/profile_optimization_copy_paste.txt",
+        "outputs/profile_audit_report.pdf",
+    ]:
         rc = subprocess.run(["git", "check-ignore", "-q", rel], cwd=str(ROOT)).returncode
         assert rc == 0, f"Expected {rel} to be .gitignore'd"
 
 
-def test_pwa_sw_v7_and_conversion_controls() -> None:
+def test_pwa_sw_v8_and_iphone17_controls() -> None:
     sw = (ROOT / "docs" / "sw.js").read_text(encoding="utf-8")
-    assert 'CACHE_NAME = "stm-jobs-pwa-v7"' in sw
+    assert 'CACHE_NAME = "stm-jobs-pwa-v8"' in sw
     assert 'addEventListener("push"' in sw
     assert 'addEventListener("notificationclick"' in sw
 
     html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    assert 'viewport-fit=cover' in html
+    assert 'black-translucent' in html
     for required_id in [
         "new-jobs-banner",
         "btn-show-new",

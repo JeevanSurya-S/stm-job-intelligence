@@ -59,6 +59,13 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+CERTIFICATIONS_LINES = [
+    "• Committee on Publication Ethics (COPE): Introduction to Publication Ethics (Dec 2026)",
+    "• Elsevier Researcher Academy: Fundamentals of Peer Review (8h), Fundamentals of Publishing (7.5h), Ethics (4.75h), Open Science (4h), Research Metrics (Dec 2026)",
+    "• Clarivate Web of Science Academy: An Introduction to Peer Review, An Introduction to Ethical Publishing Behavior, Good Citation Behavior (Dec 2026)",
+]
+
+
 def generate_resume_variant_a_jm_ops() -> str:
     """Copy-paste resume tailored for Journal Manager / Publishing PM / Production Editor roles."""
     lines = [
@@ -108,6 +115,9 @@ def generate_resume_variant_a_jm_ops() -> str:
         "RECOGNITION",
         "• 5-Year Long Service Award (Dec 2026) | Star Performer Award — #1 Associate (May 2023)",
         "",
+        "CERTIFICATIONS & TRAINING",
+        *CERTIFICATIONS_LINES,
+        "",
         "EDUCATION & LOGISTICS",
         "• MBA, Business Administration (Pursuing, 2026–2028) — Madurai Kamaraj University",
         "• BCA, Computer Science — Madurai Kamaraj University",
@@ -134,7 +144,9 @@ def generate_resume_variant_b_peer_review() -> str:
         "TNQ Technologies (TNQTech), delivering high-volume daily UK/US editor/author/JM correspondence,",
         "editorial query resolution, compliance/embargo/copyright screening, metadata validation,",
         "escalation resolution, and strict SLA/TAT governance across 35+ Elsevier STM journals",
-        "(50+ manuscripts/day; 1,000+/month).",
+        "(50+ manuscripts/day; 1,000+/month). Supplemented by formal Dec 2026 certified training in",
+        "COPE Publication Ethics, Elsevier Fundamentals of Peer Review, and Clarivate Peer Review &",
+        "Ethical Publishing Behavior (coursework credentials, separate from post-acceptance production duties).",
         "",
         "CORE COMPETENCIES",
         "• Editorial Office Correspondence: Daily UK/US editor/author/JM correspondence |",
@@ -145,6 +157,8 @@ def generate_resume_variant_b_peer_review() -> str:
         "  turnaround) | Escalation resolution | Queue Prioritization | EOD KPI Reporting | Audit Readiness",
         "• Platforms & Tools: Elsevier PTS | Elsevier EW Site | Proof Central (PC) |",
         "  Journal Style Sheets (JSS) | Microsoft Excel, Word & PowerPoint | Adobe Acrobat",
+        "• Certified Training Areas: Publication Ethics (COPE) | Open Science | Research Metrics |",
+        "  Peer Review (Certified Training)",
         "• Team Collaboration: Onboarding & Mentoring | SOP Compliance | Live Task Approval |",
         "  Cross-Functional Coordination | Business Continuity",
         "",
@@ -170,6 +184,9 @@ def generate_resume_variant_b_peer_review() -> str:
         "",
         "RECOGNITION",
         "• 5-Year Long Service Award (Dec 2026) | Star Performer Award — #1 Associate (May 2023)",
+        "",
+        "CERTIFICATIONS & TRAINING",
+        *CERTIFICATIONS_LINES,
         "",
         "EDUCATION & LOGISTICS",
         "• MBA, Business Administration (Pursuing, 2026–2028) — Madurai Kamaraj University",
