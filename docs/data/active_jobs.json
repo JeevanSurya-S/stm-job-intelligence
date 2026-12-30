@@ -1,16 +1,15 @@
 {
-  "last_updated": "2026-12-29T16:04:30.921725+00:00",
+  "last_updated": "2026-12-30T02:03:28.301615+00:00",
   "profile_source": "config_fallback",
-  "total_active_jobs": 22,
-  "publisher_count": 1,
-  "vendor_count": 21,
+  "total_active_jobs": 24,
+  "publisher_count": 0,
+  "vendor_count": 24,
   "counts_by_company": {
-    "Straive": 19,
-    "TNQ Technologies": 2,
-    "Wiley": 1
+    "Straive": 22,
+    "TNQ Technologies": 2
   },
   "http_stats": {
-    "live_requests": 103,
+    "live_requests": 102,
     "cache_hits": 0,
     "min_delay_seconds": 2.0
   },
@@ -42,8 +41,8 @@
       "status": "ok",
       "portal_url": "https://wiley.wd1.myworkdayjobs.com/en-US/wiley_careers",
       "raw_listings": 68,
-      "live_matches": 1,
-      "note": "HTTP 429 rate limited at https://wiley.wd1.myworkdayjobs.com/wday/cxs/wiley/wiley_careers/job/Pune-Maharashtra-IND/Digital-Advertising-Delivery-Specialist_R2601655"
+      "live_matches": 0,
+      "note": "HTTP 429 rate limited at https://wiley.wd1.myworkdayjobs.com/wday/cxs/wiley/wiley_careers/job/Pune-Maharashtra-IND/Demand-Generation-Manager--AI---DA_R2601730"
     },
     {
       "company": "SAGE Publishing",
@@ -81,8 +80,8 @@
       "adapter": "straive_html",
       "status": "ok",
       "portal_url": "https://www.straive.com/careers/job-postings/",
-      "raw_listings": 696,
-      "live_matches": 27,
+      "raw_listings": 670,
+      "live_matches": 30,
       "note": ""
     },
     {
@@ -288,30 +287,6 @@
       "source_adapter": "tnq_html"
     },
     {
-      "company": "Wiley",
-      "base_company": "Wiley",
-      "side": "Client Publisher",
-      "tier": 1,
-      "title": "Demand Generation Manager, AI & DA",
-      "location": "Pune, Maharashtra, IND",
-      "city_bucket": "Pune",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": "2026-12-17",
-      "posted_age": "12 days ago",
-      "age_days": 12,
-      "apply_url": "https://wiley.wd1.myworkdayjobs.com/wiley_careers/job/Pune-Maharashtra-IND/Demand-Generation-Manager--AI---DA_R2601730",
-      "department": "",
-      "match_score": 52,
-      "functional_score": 26.0,
-      "candidate_overlap_pct": 100.0,
-      "top_matched_keywords": [
-        "publishing"
-      ],
-      "missing_keywords": [],
-      "summary": "We believe in bold ideas, diverse perspectives, and the drive to transform knowledge into impact. Here, your curiosity fuels progress, your voice shapes innovation, and your ambition helps redefine what’s possible…",
-      "source_adapter": "workday_cxs"
-    },
-    {
       "company": "TNQ Technologies",
       "base_company": "TNQ Technologies",
       "side": "Vendor",
@@ -370,6 +345,31 @@
         "copy editor"
       ],
       "summary": "Job Description We are seeking a seasoned Copy Editor to lead the development, processing, and quality enhancement of graphic materials for published works. You will be the bridge between raw creative inputs and…",
+      "source_adapter": "straive_html"
+    },
+    {
+      "company": "Straive",
+      "base_company": "Straive",
+      "side": "Vendor",
+      "tier": 2,
+      "title": "Junior Executive",
+      "location": "Chennai, India",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a67f4fd94a57c5",
+      "department": "Pagination-Latex, Tex",
+      "match_score": 44,
+      "functional_score": 21.7,
+      "candidate_overlap_pct": 100.0,
+      "top_matched_keywords": [
+        "pagination",
+        "xml"
+      ],
+      "missing_keywords": [],
+      "summary": "Summary: Pagination is the process of dividing (content) into discrete pages, either electronic pages or printed pages. Today the latter are usually simply instances of the former that have been output to a printing…",
       "source_adapter": "straive_html"
     },
     {
@@ -700,6 +700,63 @@
       ],
       "missing_keywords": [],
       "summary": "",
+      "source_adapter": "straive_html"
+    },
+    {
+      "company": "Straive",
+      "base_company": "Straive",
+      "side": "Vendor",
+      "tier": 2,
+      "title": "REQ-1135-JEO",
+      "location": "Chennai",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a6412c6065e838",
+      "department": "Editorial Support",
+      "match_score": 34,
+      "functional_score": 17.0,
+      "candidate_overlap_pct": 75.0,
+      "top_matched_keywords": [
+        "editorial",
+        "journals",
+        "journal"
+      ],
+      "missing_keywords": [
+        "special issues"
+      ],
+      "summary": "Summary: Manage the assigned journalsright from the paper submission till the article reaches acceptance/rejection Communicating and developinga mutually beneficial relationship with the journal community. Provide…",
+      "source_adapter": "straive_html"
+    },
+    {
+      "company": "Straive",
+      "base_company": "Straive",
+      "side": "Vendor",
+      "tier": 2,
+      "title": "REQ-1142-JEO",
+      "location": "Chennai",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a6412e27547f17",
+      "department": "Editorial Support",
+      "match_score": 33,
+      "functional_score": 25.3,
+      "candidate_overlap_pct": 60.0,
+      "top_matched_keywords": [
+        "editorial",
+        "journals",
+        "journal"
+      ],
+      "missing_keywords": [
+        "special issues",
+        "turnaround"
+      ],
+      "summary": "Summary: Manage the assigned journals right from the paper submission till the article reaches acceptance/rejection Communicating and developing a mutually beneficial relationship with the journal community. Provide…",
       "source_adapter": "straive_html"
     },
     {
