@@ -52,6 +52,27 @@ def _is_generic_data_role(title_norm: str, desc_norm: str, cfg: dict[str, Any]) 
     return f"Excluded generic data-curation/discovery role (pattern: {matched_pat})"
 
 
+def _check_generic_project_manager(title_norm: str, desc_norm: str, cfg: dict[str, Any]) -> str | None:
+    """Only accept generic Project Manager titles if title/JD carries STM publishing signals."""
+    if not re.search(r"\bproject\s+manager\b", title_norm):
+        return None
+    pm_cfg = cfg.get("generic_pm_guardrail") or {}
+    title_qualifiers = [q.lower() for q in (pm_cfg.get("title_qualifiers") or [
+        "journal", "journals", "editorial", "publishing", "books", "book", "production", "manuscript", "stm", "scholarly",
+    ])]
+    if any(phrase_present(q, title_norm) for q in title_qualifiers):
+        return None
+    # When called during list-page pre-filtering (no description yet), let detail fetch inspect JD.
+    if not desc_norm:
+        return None
+    jd_signals = [s.lower() for s in (pm_cfg.get("jd_signals") or [
+        "journal", "manuscript", "editorial", "publishing", "typesetting", "proof", "author", "book", "epublishing", "stm", "scholarly",
+    ])]
+    if any(phrase_present(s, desc_norm) for s in jd_signals):
+        return None
+    return "Excluded generic Project Manager without STM publishing signals"
+
+
 def is_excluded_role(title: str, description: str, cfg: dict[str, Any]) -> str | None:
     """Apply hard negative filters. Returns matched reason or None."""
     title_norm = normalize_text(title)
@@ -70,6 +91,11 @@ def is_excluded_role(title: str, description: str, cfg: dict[str, Any]) -> str |
     if re.search(r"\b(?:b\.?tech|mern|react|angular|node\.?js|android|ios|dotnet|\.net|sql)\b", title_norm):
         return "Excluded non-STM software technology role"
 
+    # Guardrail: generic Project Manager requires STM publishing context in title or JD
+    pm_reason = _check_generic_project_manager(title_norm, desc_norm, cfg)
+    if pm_reason:
+        return pm_reason
+
     # Exclude generic data-curation/discovery/enrichment roles unless STM production is explicit
     data_reason = _is_generic_data_role(title_norm, desc_norm, cfg)
     if data_reason:
@@ -81,6 +107,36 @@ def is_excluded_role(title: str, description: str, cfg: dict[str, Any]) -> str |
         return sci_reason
 
     return None
+
+
+def classify_track(title: str, description: str, cfg: dict[str, Any]) -> tuple[str, str]:
+    """Classify a job into one of two equal priority tracks: jm_pm or peer_review."""
+    title_norm = normalize_text(title)
+    desc_norm = normalize_text(description)
+    tracks_cfg = cfg.get("tracks") or {}
+
+    jm_cfg = tracks_cfg.get("jm_pm") or {}
+    pr_cfg = tracks_cfg.get("peer_review") or {}
+
+    jm_title_phrases = [p.lower() for p in (jm_cfg.get("title_phrases") or [])]
+    pr_title_phrases = [p.lower() for p in (pr_cfg.get("title_phrases") or [])]
+    jm_desc_phrases = [p.lower() for p in (jm_cfg.get("signal_phrases") or [])]
+    pr_desc_phrases = [p.lower() for p in (pr_cfg.get("signal_phrases") or [])]
+
+    jm_title_hits = sum(1 for p in jm_title_phrases if phrase_present(p, title_norm))
+    pr_title_hits = sum(1 for p in pr_title_phrases if phrase_present(p, title_norm))
+
+    if pr_title_hits > jm_title_hits:
+        return "peer_review", str(pr_cfg.get("label") or "Peer Review & Editorial Office")
+    if jm_title_hits > pr_title_hits:
+        return "jm_pm", str(jm_cfg.get("label") or "JM & Publishing PM")
+
+    # Tie-breaker on JD signals
+    jm_desc_hits = sum(1 for p in jm_desc_phrases if phrase_present(p, desc_norm))
+    pr_desc_hits = sum(1 for p in pr_desc_phrases if phrase_present(p, desc_norm))
+    if pr_desc_hits > jm_desc_hits:
+        return "peer_review", str(pr_cfg.get("label") or "Peer Review & Editorial Office")
+    return "jm_pm", str(jm_cfg.get("label") or "JM & Publishing PM")
 
 
 def classify_location(location: str, description: str, cfg: dict[str, Any]) -> tuple[bool, str]:
@@ -160,6 +216,8 @@ def parse_posted_date(raw_date: str | None) -> tuple[str | None, int | None]:
         "%Y-%m-%dT%H:%M:%S.%fZ",
         "%a, %d %b %Y %H:%M:%S %z",
         "%a, %d %b %Y %H:%M:%S %Z",
+        "%a %b %d %H:%M:%S %Z %Y",
+        "%a %b %d %H:%M:%S %z %Y",
         "%d %b %Y",
         "%B %d, %Y",
         "%d-%m-%Y",
@@ -216,10 +274,9 @@ def phrase_present(phrase: str, text_norm: str) -> bool:
 
 
 def score_functional_stm_relevance(title: str, description: str, cfg: dict[str, Any]) -> tuple[float, list[str]]:
-    """Compute functional STM publishing relevance (0-100) ignoring strict title matching."""
+    """Compute functional STM publishing relevance (0-100) across both primary tracks."""
     title_norm = normalize_text(title)
     desc_norm = normalize_text(description)
-    combined = f"{title_norm} {desc_norm}"
 
     archetypes = cfg.get("role_archetypes", [])
     signals = cfg.get("functional_inclusion_signals", [])
@@ -255,7 +312,7 @@ def score_functional_stm_relevance(title: str, description: str, cfg: dict[str, 
             seen.add(m)
             unique_matched.append(m)
 
-    # Normalize gently: ~55 raw points represents strong multi-signal STM fit
+    # Normalize gently: ~60 raw points represents strong multi-signal STM fit
     score = min(100.0, round((raw / 60.0) * 100.0, 1))
     return score, unique_matched
 
@@ -266,13 +323,15 @@ def score_job_against_candidate(
     candidate_text_norm: str,
     cfg: dict[str, Any],
 ) -> dict[str, Any]:
-    """Score a live job 0-100 against BOTH functional STM taxonomy and candidate resume/profile."""
+    """Score a live job 0-100 across BOTH equal tracks (jm_pm & peer_review) with age decay."""
     title = job.get("title", "")
     desc = job.get("description", "")
+    age_days = job.get("age_days")
     jd_norm = normalize_text(f"{title} {desc}")
     company_weight = float(job.get("company_weight", 1.0))
 
     func_score, stm_signals = score_functional_stm_relevance(title, desc, cfg)
+    track, track_label = classify_track(title, desc, cfg)
 
     # Extract JD-relevant keywords from the STM taxonomy + curated extended terms
     taxonomy_terms = sorted(
@@ -280,11 +339,11 @@ def score_job_against_candidate(
             *(x["phrase"].lower() for x in cfg.get("role_archetypes", [])),
             *(x["phrase"].lower() for x in cfg.get("functional_inclusion_signals", [])),
             *(t.lower() for t in candidate_terms),
-            "editorial manager", "scholarone", "evise", "jats xml", "latex", "jira",
+            "editorial manager", "scholarone", "peertrack", "evise", "jats xml", "latex", "jira",
             "open access", "cope", "publication ethics", "research integrity",
             "vendor management", "stakeholder management", "peer review",
-            "manuscript", "typesetting", "copyediting", "proofreading",
-            "metadata", "doi", "orcid", "sla", "excel", "powerpoint",
+            "reviewer selection", "manuscript triage", "submission checks",
+            "manuscript", "metadata", "doi", "orcid", "sla", "tat", "excel", "powerpoint",
             "journal management", "publishing operations", "production workflow",
             "editorial office", "issue compilation", "apc", "special issues",
         }
@@ -306,84 +365,23 @@ def score_job_against_candidate(
         overlap_ratio = 0.0
 
     # Blend functional relevance (45%) + candidate overlap (30%) + company priority boost (up to 15 pts)
-    # + operational publishing role bonus (+18 pts) - residual scientific editor penalty (-35 pts)
-    # - pure pre-acceptance penalty (-22 pts)
+    # + primary-track role bonus (+18 pts for either jm_pm or peer_review)
+    # - residual scientific editor penalty (-35 pts) - posting age decay (-10 pts for 31-60 days)
     title_norm = normalize_text(title)
     desc_norm = normalize_text(desc)
     ops_phrases = [p.lower() for p in (cfg.get("operational_role_boost_phrases") or [])]
     ops_boost = 18.0 if any(phrase_present(p, title_norm) for p in ops_phrases) else (
-        8.0 if any(phrase_present(p, desc_norm) for p in ops_phrases[:10]) else 0.0
+        8.0 if any(phrase_present(p, desc_norm) for p in ops_phrases[:14]) else 0.0
     )
-
-    pre_acceptance_markers = (
-        "scholarone",
-        "editorial manager",
-        "commissioning",
-        "editorial board",
-        "peer review coordinator",
-        "peer review associate",
-        "peer review",
-    )
-    post_acceptance_markers = (
-        "elsevier pts",
-        "production tracking system",
-        "proof central",
-        "ew site",
-        "journal style sheets",
-        "journal style",
-        "jss",
-        "xml",
-        "jats",
-        "metadata",
-        "sla",
-        "tat",
-        "apc",
-        "open access",
-        "embargo",
-        "release-hold",
-        "copyright",
-        "copyediting",
-        "copy editing",
-        "typesetting",
-        "pagination",
-        "qa",
-        "qc",
-        "quality assurance",
-        "quality control",
-        "production editor",
-        "production coordinator",
-        "production workflow",
-        "journal production",
-        "publishing operations",
-        "journal operations",
-        "journal administration",
-        "journal administrator",
-        "content operations",
-        "journal manager",
-    )
-    has_pre_acceptance = any(phrase_present(p, jd_norm) for p in pre_acceptance_markers)
-    post_acceptance_hits = sum(1 for p in post_acceptance_markers if phrase_present(p, jd_norm))
-    title_is_pure_pre_acceptance = any(
-        phrase_present(p, title_norm)
-        for p in ("peer review coordinator", "peer review associate", "commissioning editor", "editorial board manager")
-    ) and not any(
-        phrase_present(p, title_norm)
-        for p in ("production", "publishing operations", "journal operations", "content operations", "journal administration", "journal manager")
-    )
-
-    pre_acceptance_penalty = 0.0
-    if title_is_pure_pre_acceptance:
-        ops_boost = 0.0
-        pre_acceptance_penalty = 22.0 if post_acceptance_hits < 3 else 8.0
-    elif has_pre_acceptance and post_acceptance_hits < 2:
-        ops_boost = 0.0
-        pre_acceptance_penalty = 22.0
 
     sci_cfg = cfg.get("scientific_editor_exclusion") or {}
     sci_penalty = 0.0
     if any(re.search(pat, title_norm, flags=re.I) for pat in (sci_cfg.get("title_patterns") or [])):
         if not any(phrase_present(p, title_norm) for p in ops_phrases):
             sci_penalty = float(sci_cfg.get("penalty_points", 35.0))
+
+    # Posting-age decay: penalize aging listings (31-60 days) by 10 pts so fresh roles rank first
+    age_decay = 10.0 if (age_days is not None and 31 <= int(age_days) <= 60) else 0.0
 
     priority_bonus = 15.0 if company_weight >= 1.4 else (10.0 if company_weight >= 1.2 else (7.0 if company_weight >= 1.1 else 4.0))
     total = (
@@ -392,18 +390,19 @@ def score_job_against_candidate(
         + priority_bonus
         + ops_boost
         - sci_penalty
-        - pre_acceptance_penalty
+        - age_decay
     )
     final_score = int(round(max(0.0, min(100.0, total))))
 
-    # Preserve readable capitalization for display keywords
     return {
         "match_score": final_score,
         "functional_score": func_score,
         "candidate_overlap_pct": round(overlap_ratio * 100.0, 1),
+        "track": track,
+        "track_label": track_label,
         "operational_boost": ops_boost,
         "scientific_penalty": sci_penalty,
-        "pre_acceptance_penalty": pre_acceptance_penalty,
+        "age_decay": age_decay,
         "top_matched_keywords": sorted(matched_display, key=lambda x: (-len(x), x))[:12],
         "missing_keywords": sorted(missing_display, key=lambda x: (-len(x), x))[:10],
         "stm_signals_count": len(stm_signals),

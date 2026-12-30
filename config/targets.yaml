@@ -11,7 +11,7 @@ settings:
   # How many matching/candidate full JDs per portal to fetch in script2 (live tracker)
   max_live_jd_fetches_per_company: 45
   # Maximum posting age (days) for active-only filtering; null/missing posted date kept if listed live
-  max_posting_age_days: 120
+  max_posting_age_days: 60
   # Strict minimum resume-fit thresholds for active_jobs.json inclusion
   min_match_score: 45
   min_functional_score: 25.0
@@ -23,6 +23,8 @@ target_locations:
     - "Bengaluru"
     - "Bangalore"
     - "Pune"
+    - "Noida"
+    - "Dehradun"
     - "Delhi/NCR"
     - "Delhi"
     - "New Delhi"
@@ -75,13 +77,19 @@ fallback_candidate_profile:
     - "Adobe Acrobat"
   target_roles:
     - "Journal Manager"
+    - "Editorial Project Manager"
+    - "Production Editor"
+    - "Project Editor"
     - "Publishing Operations"
     - "Journal Operations"
-    - "Production Editor"
-    - "Production Coordinator"
-    - "Editorial Coordinator"
-    - "Content Operations"
     - "Journal Administration"
+    - "Peer Review Coordinator"
+    - "Peer Review Associate"
+    - "Peer Review Advisor"
+    - "Editorial Coordinator"
+    - "Editorial Associate"
+    - "Editorial Office"
+    - "Manuscript Coordinator"
   skills:
     - "journal administration"
     - "journal management"
@@ -160,13 +168,13 @@ companies:
       tenant: "relx"
       site: "ElsevierJobs"
       search_queries:
-        - "India"
-        - "journal"
-        - "publishing"
-        - "editorial"
-        - "peer review"
-        - "manuscript"
-        - "production editor"
+        - "Journal Manager"
+        - "Editorial Project Manager"
+        - "Production Editor"
+        - "Publishing Operations"
+        - "Peer Review"
+        - "Editorial Coordinator"
+        - "Editorial Associate"
 
   - name: "Springer Nature"
     aliases: ["Springer", "Nature Portfolio", "BMC"]
@@ -182,13 +190,13 @@ companies:
       tenant: "springernature"
       site: "SpringerNatureCareers"
       search_queries:
-        - "India"
-        - "journal"
-        - "editorial"
-        - "peer review"
-        - "production"
-        - "publishing"
-        - "manuscript"
+        - "Journal Manager"
+        - "Editorial Project Manager"
+        - "Production Editor"
+        - "Publishing Operations"
+        - "Peer Review"
+        - "Editorial Coordinator"
+        - "Editorial Associate"
 
   - name: "Wiley"
     aliases: ["John Wiley", "Wiley India"]
@@ -204,11 +212,13 @@ companies:
       tenant: "wiley"
       site: "wiley_careers"
       search_queries:
-        - "journal"
-        - "editorial"
-        - "peer review"
-        - "publishing"
-        - "production"
+        - "Journal Manager"
+        - "Editorial Project Manager"
+        - "Production Editor"
+        - "Publishing Operations"
+        - "Peer Review"
+        - "Editorial Coordinator"
+        - "Editorial Associate"
 
   - name: "Taylor & Francis"
     aliases: ["Informa", "Taylor and Francis", "T&F", "Routledge", "CRC Press"]
@@ -283,10 +293,13 @@ companies:
       tenant: "wk"
       site: "External"
       search_queries:
-        - "India"
-        - "journal"
-        - "publishing"
-        - "editorial"
+        - "Journal Manager"
+        - "Editorial Project Manager"
+        - "Production Editor"
+        - "Publishing Operations"
+        - "Peer Review"
+        - "Editorial Coordinator"
+        - "Editorial Associate"
 
   - name: "Clarivate"
     aliases: ["Clarivate Analytics", "ScholarOne", "Web of Science"]
@@ -302,10 +315,13 @@ companies:
       tenant: "clarivate"
       site: "Clarivate_Careers"
       search_queries:
-        - "India"
-        - "journal"
-        - "publishing"
-        - "editorial"
+        - "Journal Manager"
+        - "Editorial Project Manager"
+        - "Production Editor"
+        - "Publishing Operations"
+        - "Peer Review"
+        - "Editorial Coordinator"
+        - "Editorial Associate"
 
   - name: "Thieme"
     aliases: ["Thieme Group", "Thieme Medical Publishers", "Thieme India"]
@@ -475,72 +491,279 @@ companies:
     careers_url: "https://srstech.co.in/"
     notes: "No public job-listings feed exposed on website; check manually or via job boards."
 
-# Functional STM Role Matching Configuration
+  - name: "MPS Limited"
+    aliases: ["MPS", "MPS Technologies", "MPS North America"]
+    tier: 2
+    side: "Vendor"
+    priority: 26
+    weight: 1.0
+    adapter: "generic_html"
+    portal_url: "https://www.mpslimited.com/careers/"
+    careers_url: "https://www.mpslimited.com/careers/"
+    notes: "No static public job-listings feed exposed; check manually or via job boards."
+
+  - name: "Aptara"
+    aliases: ["Aptara Corp", "Aptara India"]
+    tier: 2
+    side: "Vendor"
+    priority: 27
+    weight: 1.0
+    adapter: "aptara_html"
+    portal_url: "https://www.aptaracorp.com/careers/"
+    careers_url: "https://www.aptaracorp.com/careers/"
+    notes: "Public HTML careers page with static job cards (#applynow)."
+
+  - name: "Lumina Datamatics"
+    aliases: ["Lumina", "Datamatics Publishing"]
+    tier: 2
+    side: "Vendor"
+    priority: 28
+    weight: 1.0
+    adapter: "generic_html"
+    portal_url: "https://www.luminadatamatics.com/careers/join-us/"
+    careers_url: "https://www.luminadatamatics.com/careers/join-us/"
+    notes: "Separate from TNQTech careers; strict TLS verification enforced."
+
+# Two Equal Priority Target Tracks (Verified India Taxonomy)
+tracks:
+  jm_pm:
+    label: "JM & Publishing PM"
+    title_phrases:
+      - "journal manager"
+      - "editorial project manager"
+      - "project manager, journals"
+      - "project manager – books & journals"
+      - "project manager - books & journals"
+      - "project management executive"
+      - "pme"
+      - "production editor"
+      - "production editor manager"
+      - "journals production editor"
+      - "project editor"
+      - "project controller"
+      - "managing editor"
+      - "associate managing editor"
+      - "publishing operations"
+      - "journal operations"
+      - "analyst - journal operations"
+      - "journal administration"
+      - "journal administrator"
+      - "assistant production manager"
+      - "supplier operations manager"
+      - "publishing assistant"
+      - "manager – digital production"
+      - "manager - digital production"
+      - "digital production"
+      - "content operations"
+    signal_phrases:
+      - "elsevier pts"
+      - "production tracking system"
+      - "proof central"
+      - "journal style sheets"
+      - "jss"
+      - "xml"
+      - "jats"
+      - "metadata"
+      - "open access"
+      - "apc"
+      - "embargo"
+      - "copyright"
+      - "issue compilation"
+      - "supplier management"
+      - "vendor management"
+      - "journal production"
+      - "production workflow"
+      - "sla"
+      - "tat"
+  peer_review:
+    label: "Peer Review & Editorial Office"
+    title_phrases:
+      - "peer review coordinator"
+      - "peer review associate"
+      - "peer review advisor"
+      - "editorial coordinator"
+      - "editorial co-ordinator"
+      - "editorial coordinator - peer review"
+      - "editorial advisor"
+      - "editorial associate"
+      - "editorial executive"
+      - "editorial administrator"
+      - "editorial assistant"
+      - "editorial services assistant"
+      - "editorial office"
+      - "jeo"
+      - "journal editorial office"
+      - "editor - content review"
+      - "content review"
+      - "manuscript coordinator"
+      - "trust & integrity screening officer"
+      - "research integrity"
+      - "peer review management"
+      - "peer review"
+    signal_phrases:
+      - "peer review"
+      - "editorial manager"
+      - "scholarone"
+      - "peertrack"
+      - "evise"
+      - "reviewer selection"
+      - "manuscript triage"
+      - "submission checks"
+      - "cope"
+      - "editorial office"
+      - "author correspondence"
+      - "research integrity"
+      - "publication ethics"
+      - "turnaround time"
+      - "sla"
+      - "tat"
+
+# Guardrail on generic "Project Manager" titles
+generic_pm_guardrail:
+  title_qualifiers:
+    - "journal"
+    - "journals"
+    - "editorial"
+    - "publishing"
+    - "books"
+    - "book"
+    - "production"
+    - "manuscript"
+    - "stm"
+    - "scholarly"
+  jd_signals:
+    - "journal"
+    - "manuscript"
+    - "editorial"
+    - "publishing"
+    - "typesetting"
+    - "proof"
+    - "author"
+    - "book"
+    - "epublishing"
+    - "stm"
+    - "scholarly"
+
+# Functional STM Role Matching Configuration (BOTH tracks equal priority)
 role_archetypes:
+  # Track 1 — jm_pm
   - phrase: "journal manager"
     weight: 16
+  - phrase: "editorial project manager"
+    weight: 16
+  - phrase: "project manager, journals"
+    weight: 16
+  - phrase: "project manager – books & journals"
+    weight: 16
+  - phrase: "project manager - books & journals"
+    weight: 16
+  - phrase: "project management executive"
+    weight: 15
+  - phrase: "pme"
+    weight: 13
+  - phrase: "production editor"
+    weight: 16
+  - phrase: "production editor manager"
+    weight: 16
+  - phrase: "journals production editor"
+    weight: 16
+  - phrase: "project editor"
+    weight: 15
+  - phrase: "project controller"
+    weight: 14
+  - phrase: "managing editor"
+    weight: 14
+  - phrase: "associate managing editor"
+    weight: 15
   - phrase: "publishing operations"
     weight: 16
   - phrase: "journal operations"
     weight: 16
-  - phrase: "production editor"
-    weight: 16
-  - phrase: "production coordinator"
-    weight: 15
-  - phrase: "editorial coordinator"
-    weight: 15
-  - phrase: "content operations"
+  - phrase: "analyst - journal operations"
     weight: 16
   - phrase: "journal administration"
     weight: 16
   - phrase: "journal administrator"
     weight: 16
-  - phrase: "journals project manager"
+  - phrase: "assistant production manager"
     weight: 15
-  - phrase: "journal project manager"
+  - phrase: "supplier operations manager"
     weight: 15
-  - phrase: "editorial office manager"
-    weight: 15
-  - phrase: "editorial office"
+  - phrase: "publishing assistant"
     weight: 14
-  - phrase: "manuscript coordinator"
-    weight: 13
-  - phrase: "production manager"
-    weight: 12
-  - phrase: "managing editor"
-    weight: 9
-  - phrase: "publishing editor"
-    weight: 8
-  - phrase: "editorial assistant"
-    weight: 9
-  - phrase: "project manager"
-    weight: 5
-  - phrase: "copy editor"
-    weight: 9
-  - phrase: "copyeditor"
-    weight: 9
-  - phrase: "language editor"
-    weight: 8
-  - phrase: "proofreader"
-    weight: 8
-  - phrase: "content specialist"
-    weight: 6
-  - phrase: "peer review coordinator"
-    weight: 4
-  - phrase: "peer review associate"
-    weight: 4
-  - phrase: "editorial manager"
-    weight: 3
-  - phrase: "associate editor"
-    weight: 3
-  - phrase: "senior editor"
-    weight: 3
+  - phrase: "manager – digital production"
+    weight: 15
+  - phrase: "manager - digital production"
+    weight: 15
+  - phrase: "digital production"
+    weight: 14
+  - phrase: "content operations"
+    weight: 15
+  - phrase: "journals project manager"
+    weight: 16
+  - phrase: "journal project manager"
+    weight: 16
+  - phrase: "production coordinator"
+    weight: 15
   - phrase: "editorial operations"
     weight: 16
   - phrase: "manuscript management"
     weight: 14
   - phrase: "metadata management"
     weight: 14
+  # Track 2 — peer_review
+  - phrase: "peer review coordinator"
+    weight: 16
+  - phrase: "peer review associate"
+    weight: 16
+  - phrase: "peer review advisor"
+    weight: 16
+  - phrase: "peer review management"
+    weight: 16
+  - phrase: "editorial coordinator"
+    weight: 16
+  - phrase: "editorial co-ordinator"
+    weight: 16
+  - phrase: "editorial coordinator - peer review"
+    weight: 16
+  - phrase: "editorial advisor"
+    weight: 15
+  - phrase: "editorial associate"
+    weight: 15
+  - phrase: "editorial executive"
+    weight: 15
+  - phrase: "editorial administrator"
+    weight: 15
+  - phrase: "editorial assistant"
+    weight: 14
+  - phrase: "editorial services assistant"
+    weight: 15
+  - phrase: "editorial office manager"
+    weight: 16
+  - phrase: "editorial office"
+    weight: 16
+  - phrase: "jeo"
+    weight: 14
+  - phrase: "journal editorial office"
+    weight: 16
+  - phrase: "editor - content review"
+    weight: 16
+  - phrase: "content review"
+    weight: 14
+  - phrase: "manuscript coordinator"
+    weight: 16
+  - phrase: "trust & integrity screening officer"
+    weight: 16
+  - phrase: "research integrity"
+    weight: 15
+  - phrase: "project manager"
+    weight: 6
+  - phrase: "content specialist"
+    weight: 6
+  - phrase: "associate editor"
+    weight: 3
+  - phrase: "senior editor"
+    weight: 3
   - phrase: "journals"
     weight: 4
   - phrase: "editorial"
@@ -548,29 +771,50 @@ role_archetypes:
   - phrase: "publishing"
     weight: 4
 
-# Extra score boost (+18 pts max) for post-acceptance operational publishing roles
+# Extra score boost (+18 pts max) for BOTH primary target tracks (no penalty on peer review)
 operational_role_boost_phrases:
   - "journal manager"
+  - "editorial project manager"
+  - "project manager, journals"
+  - "project manager – books & journals"
+  - "project manager - books & journals"
+  - "project management executive"
+  - "production editor"
+  - "project editor"
+  - "project controller"
+  - "managing editor"
   - "publishing operations"
   - "journal operations"
-  - "editorial operations"
-  - "production editor"
-  - "production coordinator"
-  - "editorial coordinator"
-  - "content operations"
   - "journal administration"
   - "journal administrator"
+  - "editorial operations"
+  - "supplier operations manager"
+  - "assistant production manager"
+  - "publishing assistant"
+  - "digital production"
+  - "content operations"
+  - "peer review coordinator"
+  - "peer review associate"
+  - "peer review advisor"
+  - "peer review management"
+  - "editorial coordinator"
+  - "editorial co-ordinator"
+  - "editorial advisor"
+  - "editorial associate"
+  - "editorial executive"
+  - "editorial administrator"
+  - "editorial assistant"
+  - "editorial services assistant"
+  - "editorial office"
+  - "journal editorial office"
+  - "jeo"
+  - "editor - content review"
+  - "manuscript coordinator"
+  - "trust & integrity screening officer"
+  - "research integrity"
+  - "production coordinator"
   - "manuscript management"
   - "metadata management"
-  - "journals project manager"
-  - "journal project manager"
-  - "manuscript coordinator"
-  - "editorial office"
-  - "typesetting"
-  - "copyediting"
-  - "copy editing"
-  - "jats"
-  - "xml"
 
 # Exclude generic data-curation / data-discovery / data-enrichment roles unless STM production is explicit
 data_curation_exclusion:
@@ -612,18 +856,27 @@ scientific_editor_exclusion:
     - "\\bassistant editor\\b"
   operational_exemptions:
     - "journal manager"
+    - "editorial project manager"
     - "journals project manager"
     - "journal project manager"
     - "production editor"
+    - "project editor"
     - "production coordinator"
     - "editorial coordinator"
+    - "editorial co-ordinator"
     - "manuscript coordinator"
+    - "peer review coordinator"
+    - "peer review associate"
+    - "peer review advisor"
     - "publishing operations"
     - "journal operations"
+    - "editorial operations"
     - "content operations"
     - "journal administration"
     - "journal administrator"
     - "editorial office"
+    - "journal editorial office"
+    - "trust & integrity screening officer"
   # Matched against title (flagships & disciplines) or description (PhD/MD/postdoc credentials & flagship brands)
   title_markers:
     - "\\bnature\\b"
@@ -674,7 +927,7 @@ scientific_editor_exclusion:
   penalty_points: 35
 
 functional_inclusion_signals:
-  # Verified post-acceptance stack & production operations (HIGH BOOST)
+  # Track 1 — JM, PM & Post-Acceptance Production Signals
   - phrase: "elsevier pts"
     weight: 14
   - phrase: "proof central"
@@ -690,15 +943,19 @@ functional_inclusion_signals:
   - phrase: "ew site"
     weight: 10
   - phrase: "xml"
-    weight: 11
+    weight: 10
   - phrase: "jats"
-    weight: 12
+    weight: 11
   - phrase: "metadata"
     weight: 12
   - phrase: "sla"
     weight: 12
   - phrase: "tat"
     weight: 11
+  - phrase: "turnaround time"
+    weight: 11
+  - phrase: "turnaround"
+    weight: 7
   - phrase: "apc"
     weight: 11
   - phrase: "article processing charge"
@@ -711,22 +968,10 @@ functional_inclusion_signals:
     weight: 10
   - phrase: "copyright"
     weight: 10
-  - phrase: "copyediting"
-    weight: 11
-  - phrase: "copy editing"
-    weight: 11
-  - phrase: "typesetting"
-    weight: 11
-  - phrase: "pagination"
-    weight: 11
-  - phrase: "qa"
-    weight: 10
-  - phrase: "qc"
-    weight: 10
-  - phrase: "quality assurance"
-    weight: 10
-  - phrase: "quality control"
-    weight: 10
+  - phrase: "license"
+    weight: 7
+  - phrase: "licensing"
+    weight: 8
   - phrase: "journal production"
     weight: 12
   - phrase: "production workflow"
@@ -739,41 +984,68 @@ functional_inclusion_signals:
     weight: 10
   - phrase: "academic publishing"
     weight: 8
-  - phrase: "turnaround"
-    weight: 7
-  - phrase: "proofing"
-    weight: 9
-  - phrase: "galley"
-    weight: 8
-  - phrase: "proofreading"
+  - phrase: "epublishing"
     weight: 8
   - phrase: "issue compilation"
     weight: 9
   - phrase: "volume"
     weight: 4
-  - phrase: "license"
-    weight: 7
-  - phrase: "licensing"
-    weight: 8
   - phrase: "doi"
     weight: 8
   - phrase: "orcid"
     weight: 7
   - phrase: "vendor management"
-    weight: 8
-  - phrase: "supplier management"
-    weight: 8
-  - phrase: "editorial office"
     weight: 9
-  - phrase: "editorial workflow"
-    weight: 7
+  - phrase: "supplier management"
+    weight: 9
   - phrase: "special issue"
     weight: 7
-  - phrase: "manuscript tracking"
+  - phrase: "proofing"
+    weight: 8
+  - phrase: "galley"
+    weight: 8
+  - phrase: "qa"
     weight: 6
-  - phrase: "manuscript"
-    weight: 6
+  - phrase: "quality assurance"
+    weight: 7
+  - phrase: "quality control"
+    weight: 7
+  # Track 2 — Peer Review & Editorial Office Signals (EQUAL PRIORITY)
+  - phrase: "peer review"
+    weight: 14
+  - phrase: "editorial office"
+    weight: 14
+  - phrase: "editorial manager"
+    weight: 12
+  - phrase: "scholarone"
+    weight: 12
+  - phrase: "peertrack"
+    weight: 12
+  - phrase: "evise"
+    weight: 11
+  - phrase: "reviewer selection"
+    weight: 12
+  - phrase: "manuscript triage"
+    weight: 12
+  - phrase: "submission checks"
+    weight: 12
+  - phrase: "cope"
+    weight: 11
+  - phrase: "publication ethics"
+    weight: 11
+  - phrase: "research integrity"
+    weight: 12
   - phrase: "author correspondence"
+    weight: 10
+  - phrase: "reviewer"
+    weight: 7
+  - phrase: "editorial board"
+    weight: 7
+  - phrase: "editorial workflow"
+    weight: 10
+  - phrase: "manuscript tracking"
+    weight: 10
+  - phrase: "manuscript"
     weight: 7
   - phrase: "journal"
     weight: 5
@@ -783,30 +1055,41 @@ functional_inclusion_signals:
     weight: 4
   - phrase: "society"
     weight: 5
-  # Demoted / secondary pre-acceptance & unverified terms (do NOT boost pure pre-acceptance roles)
-  - phrase: "peer review"
-    weight: 2
-  - phrase: "editorial manager"
-    weight: 2
-  - phrase: "scholarone"
-    weight: 2
-  - phrase: "evise"
-    weight: 2
-  - phrase: "reviewer"
-    weight: 2
-  - phrase: "editorial board"
-    weight: 2
-  - phrase: "cope"
-    weight: 3
-  - phrase: "publication ethics"
-    weight: 4
-  - phrase: "research integrity"
-    weight: 4
   - phrase: "latex"
     weight: 3
 
-# Hard negative filters — applied to job TITLE (and strict exclusions on non-publishing functions)
+# Hard negative filters — vendor-floor craft roles, IT/AI PMs, and non-publishing functions
 negative_title_patterns:
+  # Vendor-floor craft roles (strict exclusion)
+  - "\\bcopy\\s*editors?\\b"
+  - "\\bcopy\\s*editing\\b"
+  - "\\bcopyeditors?\\b"
+  - "\\bcopyediting\\b"
+  - "\\bpre[\\s\\-]*editing\\b"
+  - "\\blanguage\\s*editors?\\b"
+  - "\\bproof\\s*reading\\b"
+  - "\\bproofreading\\b"
+  - "\\bproofreaders?\\b"
+  - "\\blatex\\s*pagination\\b"
+  - "\\bpagination\\b"
+  - "\\bpaginators?\\b"
+  - "\\btypesetters?\\b"
+  - "\\btypesetting\\b"
+  - "\\bcompositors?\\b"
+  - "\\bquality\\s*controllers?\\b"
+  - "\\bqc[\\s\\-]*dlf\\b"
+  - "\\breq[\\s_\\-]*\\d*[\\s_\\-]*\\-?qc\\b"
+  - "\\bqc\\b"
+  - "\\bjunior\\s*executives?\\b"
+  # IT / AI / Analytics / Software Project Managers
+  - "\\btechnical\\s*project\\s*manager\\b"
+  - "\\bproject\\s*manager\\b.*\\bdata\\s*analytics\\b"
+  - "\\bdata\\s*analytics\\b.*\\bproject\\s*manager\\b"
+  - "\\bit\\s*project\\s*manager\\b"
+  - "\\bai\\b.*\\bproject\\s*manager\\b"
+  - "\\bproject\\s*manager\\b.*\\bai\\b"
+  - "\\bsoftware\\s*project\\s*manager\\b"
+  # Entry-level / Software / Corporate non-publishing
   - "\\bintern\\b"
   - "\\binternship\\b"
   - "\\btrainee\\b"

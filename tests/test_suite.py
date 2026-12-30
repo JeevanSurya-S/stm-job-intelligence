@@ -405,84 +405,229 @@ def test_scripts_strictly_decoupled_and_marketing_excluded() -> None:
     assert is_excluded_role("Demand Generation Manager, AI & DA", "Research journals marketing", CFG)
 
 
-def test_post_acceptance_ops_outrank_pure_pre_acceptance_roles() -> None:
+def test_two_equal_priority_tracks_and_generic_pm_guardrail() -> None:
+    from stm_intel.matching import classify_track
+
     cand_text = (
         "senior associate journal administration publishing operations journal operations "
         "production editor production coordinator editorial coordinator content operations "
-        "elsevier pts production tracking system ew site proof central xml order generation "
-        "journal style sheets jss metadata sla tat apc open access embargo release-hold "
-        "copyright copyediting typesetting pagination qa qc"
+        "peer review editorial office scholarone editorial manager elsevier pts proof central "
+        "xml jss metadata sla tat apc open access embargo copyright"
     )
     cand_terms = [s.lower() for s in CFG["fallback_candidate_profile"]["skills"]]
 
-    pure_pre_peer_review = score_job_against_candidate(
-        {
-            "company": "Elsevier",
-            "company_weight": 1.5,
-            "title": "Peer Review Coordinator",
-            "description": "Manage peer review workflows in ScholarOne and Editorial Manager, "
-            "support commissioning editors and editorial board management.",
-        },
-        cand_terms,
-        cand_text,
-        CFG,
-    )
-    pure_pre_editorial_coord = score_job_against_candidate(
-        {
-            "company": "Elsevier",
-            "company_weight": 1.5,
-            "title": "Editorial Coordinator",
-            "description": "Coordinate ScholarOne, Editorial Manager, commissioning, and editorial board management.",
-        },
-        cand_terms,
-        cand_text,
-        CFG,
-    )
-    hybrid_peer_review = score_job_against_candidate(
-        {
-            "company": "Elsevier",
-            "company_weight": 1.5,
-            "title": "Peer Review Coordinator",
-            "description": "Coordinate peer review alongside Elsevier PTS, SLA, metadata, open access, and XML.",
-        },
-        cand_terms,
-        cand_text,
-        CFG,
-    )
-
-    assert pure_pre_peer_review["operational_boost"] == 0.0
-    assert pure_pre_peer_review["pre_acceptance_penalty"] >= 20.0
-    assert pure_pre_editorial_coord["operational_boost"] == 0.0
-    assert pure_pre_editorial_coord["pre_acceptance_penalty"] >= 20.0
-    assert hybrid_peer_review["operational_boost"] == 0.0
-
-    for ops_title in [
+    jm_roles = [
         "Journal Manager",
-        "Publishing Operations Manager",
-        "Journal Operations Specialist",
-        "Production Editor",
-        "Production Coordinator",
-        "Editorial Coordinator",
-        "Content Operations Specialist",
-        "Journal Administration Lead",
-    ]:
-        ops_res = score_job_against_candidate(
+        "Editorial Project Manager",
+        "Project Editor",
+        "Project Manager – Books & Journals",
+    ]
+    for title in jm_roles:
+        assert is_excluded_role(title, "Manage STM journals, schedules, proofs, and SLAs.", CFG) is None, title
+        track_key, track_label = classify_track(title, "Manage STM journals and production.", CFG)
+        assert track_key == "jm_pm", f"{title} misclassified as {track_key}"
+        assert "JM" in track_label
+        scored = score_job_against_candidate(
             {
                 "company": "Elsevier",
                 "company_weight": 1.5,
-                "title": ops_title,
-                "description": "Manage Elsevier PTS, Proof Central, JSS, XML, JATS, metadata, SLA, TAT, "
-                "APC, open access, embargo, copyright, copyediting, typesetting, pagination, and QA/QC.",
+                "title": title,
+                "age_days": 5,
+                "description": "Manage STM journal schedules, production, metadata, open access, and SLA.",
             },
             cand_terms,
             cand_text,
             CFG,
         )
-        assert ops_res["pre_acceptance_penalty"] == 0.0, f"Unexpected pre-acceptance penalty on {ops_title}"
-        assert ops_res["operational_boost"] == 18.0, f"Missing ops boost on {ops_title}"
-        assert ops_res["match_score"] > pure_pre_peer_review["match_score"], ops_title
-        assert ops_res["match_score"] > pure_pre_editorial_coord["match_score"], ops_title
-        assert ops_res["match_score"] > hybrid_peer_review["match_score"], ops_title
+        assert scored["track"] == "jm_pm"
+        assert scored["operational_boost"] == 18.0
+        assert scored["age_decay"] == 0.0
+        assert scored.get("pre_acceptance_penalty", 0.0) == 0.0
+
+    pr_roles = [
+        "Peer Review Coordinator",
+        "Peer Review Associate",
+        "Peer Review Advisor",
+        "Editor - Content Review",
+    ]
+    for title in pr_roles:
+        assert is_excluded_role(title, "Coordinate peer review workflows in Editorial Manager and ScholarOne.", CFG) is None, title
+        track_key, track_label = classify_track(title, "Manage peer review and editorial office duties.", CFG)
+        assert track_key == "peer_review", f"{title} misclassified as {track_key}"
+        assert "Peer Review" in track_label
+        scored = score_job_against_candidate(
+            {
+                "company": "Elsevier",
+                "company_weight": 1.5,
+                "title": title,
+                "age_days": 5,
+                "description": "Manage peer review in ScholarOne and Editorial Manager, reviewer selection, manuscript triage, SLA, TAT.",
+            },
+            cand_terms,
+            cand_text,
+            CFG,
+        )
+        assert scored["track"] == "peer_review"
+        assert scored["operational_boost"] == 18.0
+        assert scored["age_decay"] == 0.0
+        assert scored.get("pre_acceptance_penalty", 0.0) == 0.0
+
+    # Generic Project Manager guardrail: reject non-STM, accept STM publishing JD
+    assert is_excluded_role("Project Manager", "Lead Agile SaaS software delivery sprints and cloud migrations.", CFG)
+    assert is_excluded_role("Project Manager", "Manage STM journal manuscript production, typesetting, and proofs.", CFG) is None
+
+
+def test_vendor_floor_craft_and_it_ai_pm_exclusions() -> None:
+    excluded_titles = [
+        "Copy Editor",
+        "Hiring Copy Editors",
+        "Copy Editing",
+        "REQ-1029-Copy Editing",
+        "Language Editor",
+        "Language Editors",
+        "Proof reading",
+        "Proofreaders",
+        "Typesetters",
+        "REQ_1535 - Latex Pagination",
+        "Hiring Quality Controller",
+        "0547-QC-DLF",
+        "REQ-1018-QC",
+        "Junior Executive",
+        "Technical Project Manager - AI & ML",
+        "Project Manager, Data Analytics",
+        "IT Project Manager",
+    ]
+    for title in excluded_titles:
+        reason = is_excluded_role(title, "STM journals publishing workflow with SLA and XML.", CFG)
+        assert reason is not None, f"Expected exclusion for: {title}"
+
+
+def test_posting_age_cutoff_and_decay() -> None:
+    oup_date, oup_age = parse_posted_date("Fri Dec 04 00:00:00 UTC 2026")
+    assert oup_date == "2026-12-04" and isinstance(oup_age, int)
+
+    assert is_closed_or_expired("Journal Manager", "Open role", 61, 60) is True
+    assert is_closed_or_expired("Journal Manager", "Open role", 100, 60) is True
+    assert is_closed_or_expired("Journal Manager", "Open role", 71, 60) is True
+    assert is_closed_or_expired("Journal Manager", "Open role", 60, 60) is False
+
+    cand_terms = [s.lower() for s in CFG["fallback_candidate_profile"]["skills"]]
+    cand_text = "journal management elsevier pts proof central sla metadata open access"
+    base_job = {
+        "company": "Elsevier",
+        "company_weight": 1.5,
+        "title": "Journal Manager",
+        "description": "Manage STM journals, Elsevier PTS, metadata, open access, and SLA.",
+    }
+    fresh = score_job_against_candidate({**base_job, "age_days": 10}, cand_terms, cand_text, CFG)
+    aging = score_job_against_candidate({**base_job, "age_days": 45}, cand_terms, cand_text, CFG)
+    assert fresh["age_decay"] == 0.0
+    assert aging["age_decay"] == 10.0
+    assert fresh["match_score"] - aging["match_score"] == 10
+
+
+def test_workday_targeted_search_text_limit_and_additional_locations(monkeypatch) -> None:
+    from datetime import datetime, timezone
+    from stm_intel import scrapers
+
+    monkeypatch.setattr(scrapers.time, "sleep", lambda _s: None)
+    posted_payloads: list[dict] = []
+    today_iso = datetime.now(timezone.utc).date().isoformat()
+
+    class FakeClient:
+        def post_json(self, _url, payload, **_k):
+            posted_payloads.append(dict(payload))
+            return {
+                "jobPostings": [{
+                    "externalPath": "/job/Multi/JM-1",
+                    "title": "Journal Manager",
+                    "locationsText": "2 Locations",
+                    "postedOn": "Posted 2 Days Ago",
+                }],
+                "total": 1,
+            }
+
+        def get_json(self, _url, **_k):
+            return {
+                "jobPostingInfo": {
+                    "title": "Journal Manager",
+                    "location": "London, United Kingdom",
+                    "additionalLocations": ["Dehradun, India"],
+                    "startDate": today_iso,
+                    "jobDescription": "<p>Manage STM journals, peer review, and SLAs.</p>",
+                    "externalUrl": "https://example.wd3.myworkdayjobs.com/job/JM-1",
+                }
+            }
+
+    company = next(c for c in CFG["companies"] if c["name"] == "Elsevier")
+    jobs, status = scrapers.scrape_workday_cxs(company, FakeClient(), CFG)
+    expected_queries = {
+        "Journal Manager",
+        "Editorial Project Manager",
+        "Production Editor",
+        "Publishing Operations",
+        "Peer Review",
+        "Editorial Coordinator",
+        "Editorial Associate",
+    }
+    assert posted_payloads, "Expected Workday POST payloads"
+    assert all(p["limit"] == 20 for p in posted_payloads)
+    seen_queries = {p["searchText"] for p in posted_payloads}
+    assert expected_queries.issubset(seen_queries)
+    assert status["raw_listings"] == 1
+    assert status["details_fetched"] == 1
+    assert len(jobs) == 1
+    assert "Dehradun" in jobs[0]["location"]
+    assert jobs[0]["posted_date"] == today_iso
+    assert jobs[0]["age_days"] == 0
+
+
+def test_notify_scrape_diffing_and_graceful_noop(tmp_path: Path, monkeypatch, capsys) -> None:
+    import json
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("notify_mod", ROOT / "scripts" / "notify_scrape.py")
+    assert spec and spec.loader
+    notifier = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(notifier)
+
+    prev = {
+        "jobs": [
+            {"company": "TNQ Technologies", "title": "Journal Manager", "location": "Chennai", "apply_url": "https://example.com/1", "match_score": 70, "track": "jm_pm"},
+        ]
+    }
+    curr_with_new = {
+        "jobs": [
+            {"company": "TNQ Technologies", "title": "Journal Manager", "location": "Chennai", "apply_url": "https://example.com/1", "match_score": 70, "track": "jm_pm"},
+            {"company": "Elsevier", "title": "Peer Review Coordinator", "location": "Chennai", "apply_url": "https://example.com/2", "match_score": 88, "track": "peer_review"},
+        ]
+    }
+    diff_new = notifier.compute_diff_summary(curr_with_new, prev)
+    assert diff_new["total_active"] == 2
+    assert diff_new["jm_pm_count"] == 1
+    assert diff_new["peer_review_count"] == 1
+    assert diff_new["new_count"] == 1
+    assert diff_new["top_new"]["title"] == "Peer Review Coordinator"
+    assert diff_new["priority"] == "high"
+
+    diff_same = notifier.compute_diff_summary(prev, prev)
+    assert diff_same["new_count"] == 0
+    assert diff_same["priority"] == "default"
+
+    curr_path = tmp_path / "curr.json"
+    prev_path = tmp_path / "prev.json"
+    curr_path.write_text(json.dumps(curr_with_new), encoding="utf-8")
+    prev_path.write_text(json.dumps(prev), encoding="utf-8")
+    for var in ["NTFY_TOPIC", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT", "PWA_PUSH_SUBSCRIPTION"]:
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["notify_scrape.py", "--current", str(curr_path), "--previous", str(prev_path)],
+    )
+    rc = notifier.main()
+    assert rc == 0
+    assert "Notifications skipped: no secrets configured" in capsys.readouterr().out
 
 
 def test_fallback_candidate_profile_locked_facts_and_zero_pii() -> None:
@@ -494,7 +639,8 @@ def test_fallback_candidate_profile_locked_facts_and_zero_pii() -> None:
     assert fb["employer"] == "TNQTech"
     assert fb["experience_years"] == 5
     assert fb["notice_period"] == "2 months"
-    assert "Peer Review Coordinator" not in fb["target_roles"]
+    for role in ["Journal Manager", "Editorial Project Manager", "Production Editor", "Peer Review Coordinator", "Peer Review Associate", "Peer Review Advisor"]:
+        assert role in fb["target_roles"], f"Missing target role: {role}"
     assert any("BCA" in e for e in fb["education"])
     assert any("MBA" in e for e in fb["education"])
     assert "35+" in fb["verified_metrics"]["journals_managed"]
@@ -550,20 +696,25 @@ def test_generic_data_curation_roles_excluded_unless_stm_production() -> None:
 
 def test_all_targets_have_verified_careers_url_and_strict_thresholds() -> None:
     companies = CFG["companies"]
-    assert len(companies) == 25
+    assert len(companies) == 28
     names = [c["name"] for c in companies]
     assert len(names) == len(set(names)), "Duplicate company names in targets.yaml"
 
     tier1 = [c for c in companies if int(c["tier"]) == 1]
     tier2 = [c for c in companies if int(c["tier"]) == 2]
     assert len(tier1) == 11
-    assert len(tier2) == 14
+    assert len(tier2) == 17
+
+    for added in ["MPS Limited", "Aptara", "Lumina Datamatics"]:
+        assert added in names, f"Missing newly added vendor: {added}"
 
     for c in companies:
         url = str(c.get("careers_url") or "")
         assert url.startswith("https://"), f"Missing https careers_url for {c['name']}"
 
+    assert int(CFG["settings"]["max_posting_age_days"]) == 60
     assert int(CFG["settings"]["min_match_score"]) >= 45
     assert float(CFG["settings"]["min_functional_score"]) >= 25.0
+
 
 

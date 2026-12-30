@@ -78,7 +78,16 @@ def scrape_workday_cxs(
     detail_base = f"{base_url}/wday/cxs/{tenant}/{site}"
     referer = company.get("portal_url", f"{base_url}/{site}")
 
-    queries = wd.get("search_queries", ["journal", "editorial"])
+    default_queries = [
+        "Journal Manager",
+        "Editorial Project Manager",
+        "Production Editor",
+        "Publishing Operations",
+        "Peer Review",
+        "Editorial Coordinator",
+        "Editorial Associate",
+    ]
+    queries = wd.get("search_queries") or default_queries
     seen_paths: dict[str, dict[str, Any]] = {}
     status_info: dict[str, Any] = {
         "company": company["name"],
@@ -97,7 +106,7 @@ def scrape_workday_cxs(
             offset = 0
             page_size = 20
             pages_done = 0
-            while pages_done < (5 if q.lower() == "india" else 2):
+            while pages_done < 2:
                 payload = {
                     "appliedFacets": {},
                     "limit": page_size,
@@ -1085,6 +1094,75 @@ def scrape_zoho_recruit_html(
     return jobs, status_info
 
 
+def scrape_aptara_html(
+    company: dict[str, Any],
+    client: CachedRateLimitedClient,
+    cfg: dict[str, Any],
+    *,
+    mode: str = "live",
+    max_jd_fetches: int = 20,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Scrape Aptara public careers HTML (#applynow cards)."""
+    portal_url = company["portal_url"]
+    careers_url = company.get("careers_url") or portal_url
+    status_info: dict[str, Any] = {
+        "company": company["name"],
+        "side": company["side"],
+        "adapter": "aptara_html",
+        "portal_url": portal_url,
+        "careers_url": careers_url,
+        "status": "ok",
+        "raw_listings": 0,
+        "details_fetched": 0,
+        "note": "",
+    }
+    try:
+        html = client.get_text(portal_url)
+    except BlockedPortalError as exc:
+        status_info["status"] = "http_429" if "429" in str(exc) else "blocked"
+        status_info["note"] = str(exc)
+        return [], status_info
+
+    soup = BeautifulSoup(html, "lxml")
+    anchors = soup.find_all("a", href="#applynow")
+    status_info["raw_listings"] = len(anchors)
+    jobs: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    for a in anchors:
+        card = a.find_parent(["div", "li", "article", "tr"])
+        outer = card.find_parent(["div", "li", "article", "tr"]) if card else None
+        node = outer if outer is not None and len(outer.get_text(" ", strip=True)) < 350 else card
+        if not node:
+            continue
+        parts = [p.strip() for p in node.get_text(" | ", strip=True).split("|") if p.strip() and p.strip().lower() != "apply now"]
+        if not parts:
+            continue
+        title = parts[0]
+        location = parts[1] if len(parts) >= 2 else "India"
+        key = (normalize_text(title), normalize_text(location))
+        if key in seen:
+            continue
+        seen.add(key)
+        if is_excluded_role(title, title, cfg):
+            continue
+        loc_ok, work_mode = classify_location(location, "", cfg)
+        if mode == "live" and not loc_ok:
+            continue
+        jobs.append(
+            _base_job_record(
+                company,
+                title=title,
+                location=location,
+                work_mode=work_mode,
+                apply_url=careers_url,
+                description=f"{title} — {location} (Aptara public careers page)",
+            )
+        )
+    status_info["details_fetched"] = len(jobs)
+    status_info["matched_after_filter"] = len(jobs)
+    return jobs, status_info
+
+
 ADAPTER_MAP = {
     "workday_cxs": scrape_workday_cxs,
     "smartrecruiters": scrape_smartrecruiters,
@@ -1094,6 +1172,7 @@ ADAPTER_MAP = {
     "zoho_recruit_html": scrape_zoho_recruit_html,
     "straive_html": scrape_straive_html,
     "tnq_html": scrape_tnq_html,
+    "aptara_html": scrape_aptara_html,
     "generic_html": scrape_generic_html,
 }
 

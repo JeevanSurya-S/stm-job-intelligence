@@ -12,6 +12,7 @@
     saved: new Set(),
     filters: {
       q: "",
+      track: "all",
       side: "all",
       company: "all",
       location: "all",
@@ -23,10 +24,13 @@
   const els = {
     lastUpdated: document.getElementById("last-updated"),
     statTotal: document.getElementById("stat-total"),
+    statJmPm: document.getElementById("stat-jm-pm"),
+    statPeerReview: document.getElementById("stat-peer-review"),
     statPublishers: document.getElementById("stat-publishers"),
     statVendors: document.getElementById("stat-vendors"),
     statSaved: document.getElementById("stat-saved"),
     search: document.getElementById("search-input"),
+    track: document.getElementById("filter-track"),
     side: document.getElementById("filter-side"),
     company: document.getElementById("filter-company"),
     location: document.getElementById("filter-location"),
@@ -41,6 +45,15 @@
     emptyState: document.getElementById("empty-state"),
     errorState: document.getElementById("error-state"),
     errorMessage: document.getElementById("error-message"),
+    btnAlerts: document.getElementById("btn-alerts"),
+    dialogAlerts: document.getElementById("dialog-alerts"),
+    pushEnvStatus: document.getElementById("push-env-status"),
+    vapidPublicKey: document.getElementById("vapid-public-key"),
+    btnSubscribePush: document.getElementById("btn-subscribe-push"),
+    pushResultMsg: document.getElementById("push-result-msg"),
+    pushSubWrap: document.getElementById("push-sub-wrap"),
+    pushSubJson: document.getElementById("push-sub-json"),
+    btnCopySub: document.getElementById("btn-copy-sub"),
     btnPortals: document.getElementById("btn-portals"),
     dialogPortals: document.getElementById("dialog-portals"),
     portalsDialogTitle: document.getElementById("portals-dialog-title"),
@@ -171,6 +184,14 @@
       job.side === "Client Publisher" ? "Tier 1 · Publisher" : "Tier 2 · Vendor"
     );
     badges.append(sideBadge);
+    const trackKey = (job.track || "jm_pm") === "peer_review" ? "peer_review" : "jm_pm";
+    const trackBadge = makeEl(
+      "span",
+      trackKey === "peer_review" ? "badge badge-track-pr" : "badge badge-track-jm",
+      trackKey === "peer_review" ? "Peer Review" : "JM & PM"
+    );
+    trackBadge.title = job.track_label || (trackKey === "peer_review" ? "Peer Review & Editorial Office" : "JM & Publishing PM");
+    badges.append(trackBadge);
     if (job.work_mode && job.work_mode !== "Unspecified" && job.work_mode !== "Onsite/Unspecified") {
       badges.append(makeEl("span", "badge badge-mode", job.work_mode));
     }
@@ -326,6 +347,8 @@
     const f = state.filters;
     const id = jobId(job);
 
+    if (f.track !== "all" && (job.track || "jm_pm") !== f.track) return false;
+
     if (f.side === "saved") {
       if (!state.saved.has(id)) return false;
     } else if (f.side !== "all" && job.side !== f.side) {
@@ -345,6 +368,7 @@
       const haystack = [
         job.title,
         job.company,
+        job.track_label,
         job.location,
         job.city_bucket,
         job.work_mode,
@@ -555,6 +579,10 @@
 
       els.lastUpdated.textContent = formatTimestamp(data.last_updated);
       els.statTotal.textContent = String(data.total_active_jobs ?? state.jobs.length);
+      const jmCount = data.jm_pm_count ?? state.jobs.filter((j) => (j.track || "jm_pm") === "jm_pm").length;
+      const prCount = data.peer_review_count ?? state.jobs.filter((j) => j.track === "peer_review").length;
+      if (els.statJmPm) els.statJmPm.textContent = String(jmCount);
+      if (els.statPeerReview) els.statPeerReview.textContent = String(prCount);
       els.statPublishers.textContent = String(data.publisher_count ?? 0);
       els.statVendors.textContent = String(data.vendor_count ?? 0);
       els.statSaved.textContent = String(state.saved.size);
@@ -582,9 +610,109 @@
     }
   }
 
+  function urlBase64ToUint8Array(base64String) {
+    const cleaned = String(base64String || "").trim().replace(/\s+/g, "");
+    const padding = "=".repeat((4 - (cleaned.length % 4)) % 4);
+    const base64 = (cleaned + padding).replace(/-/g, "+").replace(/_/g, "/");
+    const rawData = window.atob(base64);
+    const outputArray = new Uint8Array(rawData.length);
+    for (let i = 0; i < rawData.length; i += 1) {
+      outputArray[i] = rawData.charCodeAt(i);
+    }
+    return outputArray;
+  }
+
+  function updatePushEnvStatus() {
+    if (!els.pushEnvStatus) return;
+    const isStandalone = window.navigator.standalone === true
+      || window.matchMedia("(display-mode: standalone)").matches;
+    const supported = window.isSecureContext
+      && "serviceWorker" in navigator
+      && "PushManager" in window
+      && "Notification" in window;
+    if (!supported) {
+      els.pushEnvStatus.textContent = "Web Push requires HTTPS and iOS 16.4+ Safari (or desktop browser). On iPhone, add this app to your Home Screen first, or use Option A (ntfy.sh).";
+      if (els.btnSubscribePush) els.btnSubscribePush.disabled = true;
+      return;
+    }
+    if (els.btnSubscribePush) els.btnSubscribePush.disabled = false;
+    const perm = Notification.permission;
+    const modeNote = isStandalone ? "Standalone PWA mode detected." : "Tip: On iOS 16.4+, open from Home Screen for push alerts.";
+    els.pushEnvStatus.textContent = `${modeNote} Notification permission: ${perm}.`;
+  }
+
+  async function handleSubscribePush() {
+    els.pushResultMsg.textContent = "";
+    els.pushSubWrap.hidden = true;
+    if (!("Notification" in window) || !("PushManager" in window) || !("serviceWorker" in navigator)) {
+      els.pushResultMsg.textContent = "Push notifications are not supported in this browser context.";
+      return;
+    }
+    const vapidKey = (els.vapidPublicKey.value || "").trim();
+    if (!vapidKey) {
+      els.pushResultMsg.textContent = "Paste your base64url VAPID public key first (see README Section 5).";
+      els.vapidPublicKey.focus();
+      return;
+    }
+    let appServerKey;
+    try {
+      appServerKey = urlBase64ToUint8Array(vapidKey);
+      if (appServerKey.length < 32) throw new Error("Key too short");
+    } catch {
+      els.pushResultMsg.textContent = "Invalid VAPID public key format (expected base64url string).";
+      return;
+    }
+
+    try {
+      const permission = await Notification.requestPermission();
+      updatePushEnvStatus();
+      if (permission !== "granted") {
+        els.pushResultMsg.textContent = `Permission ${permission}. Allow notifications in browser/iOS Settings to subscribe.`;
+        return;
+      }
+      const reg = await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        sub = await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: appServerKey,
+        });
+      }
+      els.pushSubJson.value = JSON.stringify(sub.toJSON());
+      els.pushSubWrap.hidden = false;
+      els.pushResultMsg.textContent = "Subscribed! Copy the JSON below and save it as GitHub Actions secret PWA_PUSH_SUBSCRIPTION.";
+    } catch (err) {
+      els.pushResultMsg.textContent = `Subscription failed: ${err instanceof Error ? err.message : String(err)}`;
+    }
+  }
+
+  async function handleCopySubscription() {
+    const text = els.pushSubJson.value || "";
+    if (!text) return;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        els.btnCopySub.textContent = "Copied!";
+      } else {
+        els.pushSubJson.focus();
+        els.pushSubJson.select();
+        document.execCommand("copy");
+        els.btnCopySub.textContent = "Copied!";
+      }
+      window.setTimeout(() => {
+        els.btnCopySub.textContent = "Copy Subscription JSON";
+      }, 2000);
+    } catch {
+      els.pushSubJson.focus();
+      els.pushSubJson.select();
+      els.pushResultMsg.textContent = "Selected JSON — tap Copy to copy manually.";
+    }
+  }
+
   function resetFilters() {
-    state.filters = { q: "", side: "all", company: "all", location: "all", minScore: 0, sort: "score" };
+    state.filters = { q: "", track: "all", side: "all", company: "all", location: "all", minScore: 0, sort: "score" };
     els.search.value = "";
+    if (els.track) els.track.value = "all";
     els.side.value = "all";
     els.company.value = "all";
     els.location.value = "all";
@@ -603,6 +731,13 @@
         applyFiltersAndSort(false);
       }, 120);
     });
+
+    if (els.track) {
+      els.track.addEventListener("change", () => {
+        state.filters.track = els.track.value;
+        applyFiltersAndSort(false);
+      });
+    }
 
     els.side.addEventListener("change", () => {
       state.filters.side = els.side.value;
@@ -633,6 +768,19 @@
     els.reset.addEventListener("click", resetFilters);
     els.emptyReset.addEventListener("click", resetFilters);
 
+    if (els.btnAlerts && els.dialogAlerts) {
+      els.btnAlerts.addEventListener("click", () => {
+        updatePushEnvStatus();
+        els.dialogAlerts.showModal();
+      });
+    }
+    if (els.btnSubscribePush) {
+      els.btnSubscribePush.addEventListener("click", handleSubscribePush);
+    }
+    if (els.btnCopySub) {
+      els.btnCopySub.addEventListener("click", handleCopySubscription);
+    }
+
     els.btnPortals.addEventListener("click", () => els.dialogPortals.showModal());
     els.btnRefresh.addEventListener("click", () => {
       els.repoSlug.value = inferRepoSlug();
@@ -647,7 +795,7 @@
     });
 
     // Backdrop click light-dismiss fallback for browsers without closedby
-    for (const dlg of [els.dialogPortals, els.dialogRefresh]) {
+    for (const dlg of [els.dialogAlerts, els.dialogPortals, els.dialogRefresh].filter(Boolean)) {
       dlg.addEventListener("click", (evt) => {
         if (evt.target === dlg) dlg.close();
       });

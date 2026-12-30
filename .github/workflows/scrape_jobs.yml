@@ -49,6 +49,12 @@ jobs:
           restore-keys: |
             jobs-cache-
 
+      - name: Save pre-run snapshot for notification diff
+        run: |
+          if [ -f docs/data/active_jobs.json ]; then
+            cp docs/data/active_jobs.json /tmp/prev_active_jobs.json
+          fi
+
       - name: Run active jobs scraper (Script 2 — uses fallback_candidate_profile from targets.yaml)
         run: |
           mkdir -p data/cache
@@ -70,4 +76,18 @@ jobs:
             git add docs/data/active_jobs.json outputs/active_jobs.csv
             git commit -m "chore(jobs): refresh active STM openings [skip ci]"
             git push
+          fi
+
+      - name: Send end-of-scrape notifications (ntfy.sh / Web Push)
+        if: success()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
+          PWA_PUSH_SUBSCRIPTION: ${{ secrets.PWA_PUSH_SUBSCRIPTION }}
+        run: |
+          if [ -f /tmp/prev_active_jobs.json ]; then
+            python scripts/notify_scrape.py --current docs/data/active_jobs.json --previous /tmp/prev_active_jobs.json
+          else
+            python scripts/notify_scrape.py --current docs/data/active_jobs.json
           fi

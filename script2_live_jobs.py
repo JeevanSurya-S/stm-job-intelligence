@@ -94,6 +94,7 @@ def clean_city_label(location: str) -> str:
         ("bangalore", "Bengaluru"),
         ("pune", "Pune"),
         ("noida", "Noida"),
+        ("dehradun", "Dehradun"),
         ("gurugram", "Gurugram"),
         ("gurgaon", "Gurugram"),
         ("hyderabad", "Hyderabad"),
@@ -208,6 +209,9 @@ def reconcile_company_snapshot(
             continue
         loc_ok, _ = classify_location(old.get("location", ""), old.get("summary", ""), cfg)
         if not loc_ok:
+            continue
+        max_age = cfg.get("settings", {}).get("max_posting_age_days", 60)
+        if is_closed_or_expired(old.get("title", ""), old.get("summary", ""), old.get("age_days"), max_age):
             continue
         preserved.append({
             **old,
@@ -326,6 +330,9 @@ def main() -> int:
                 "match_score": score_info["match_score"],
                 "functional_score": score_info["functional_score"],
                 "candidate_overlap_pct": score_info["candidate_overlap_pct"],
+                "track": score_info["track"],
+                "track_label": score_info["track_label"],
+                "age_decay": score_info["age_decay"],
                 "top_matched_keywords": score_info["top_matched_keywords"],
                 "missing_keywords": score_info["missing_keywords"],
                 "summary": build_summary_snippet(desc, 220),
@@ -385,6 +392,7 @@ def main() -> int:
 
     counts_by_company = Counter(j["company"] for j in pwa_jobs)
     counts_by_side = Counter(j["side"] for j in pwa_jobs)
+    counts_by_track = Counter(j.get("track", "jm_pm") for j in pwa_jobs)
     stale_count = sum(1 for j in pwa_jobs if j.get("stale"))
 
     docs_data_dir.mkdir(parents=True, exist_ok=True)
@@ -414,10 +422,17 @@ def main() -> int:
         "profile_source": profile_source,
         "min_match_score": min_match_score,
         "min_functional_score": min_functional_score,
+        "max_posting_age_days": max_age,
         "total_active_jobs": len(pwa_jobs),
         "stale_jobs_count": stale_count,
+        "jm_pm_count": counts_by_track.get("jm_pm", 0),
+        "peer_review_count": counts_by_track.get("peer_review", 0),
         "publisher_count": counts_by_side.get("Client Publisher", 0),
         "vendor_count": counts_by_side.get("Vendor", 0),
+        "counts_by_track": {
+            "jm_pm": counts_by_track.get("jm_pm", 0),
+            "peer_review": counts_by_track.get("peer_review", 0),
+        },
         "counts_by_company": dict(sorted(counts_by_company.items())),
         "http_stats": {
             "live_requests": client.live_requests,
@@ -432,9 +447,9 @@ def main() -> int:
 
     csv_path = out_dir / "active_jobs.csv"
     csv_fields = [
-        "company", "side", "tier", "title", "location", "city_bucket", "work_mode",
+        "company", "side", "tier", "track", "track_label", "title", "location", "city_bucket", "work_mode",
         "posted_date", "posted_age", "match_score", "functional_score",
-        "candidate_overlap_pct", "stale", "last_successful_fetch",
+        "candidate_overlap_pct", "age_decay", "stale", "last_successful_fetch",
         "top_matched_keywords", "missing_keywords", "apply_url",
     ]
     with csv_path.open("w", newline="", encoding="utf-8") as fh:
@@ -450,21 +465,23 @@ def main() -> int:
     print("SCRIPT 2 COMPLETE — LIVE ACTIVE JOBS SUMMARY")
     print("=" * 72)
     print(f"Total active matching jobs : {len(pwa_jobs)} "
-          f"(Client Publishers: {payload['publisher_count']} | Vendors: {payload['vendor_count']} | Cached/Stale: {stale_count})")
-    print(f"Scoring source             : {profile_source}")
+          f"(JM & PM: {payload['jm_pm_count']} | Peer Review: {payload['peer_review_count']} "
+          f"| Publishers: {payload['publisher_count']} | Vendors: {payload['vendor_count']} | Cached/Stale: {stale_count})")
+    print(f"Scoring source             : {profile_source} (max_age={max_age}d, min_match={min_match_score}%)")
     print("-" * 72)
     print("Per-Company Breakdown:")
     for s in portal_statuses:
         fb = " [FALLBACK]" if s.get("fallback_used") else ""
         print(
-            f"  • {s['company']:<26} | {s['status']:<14} | raw={s.get('raw_listings', 0):3d} "
+            f"  • {s['company']:<29} | {s['status']:<14} | raw={s.get('raw_listings', 0):3d} "
             f"| fresh={s.get('live_matches', 0):2d} | cached={s.get('preserved_stale_count', 0):2d}{fb}"
         )
     print("-" * 72)
     print("Top 10 Matches:")
     for i, j in enumerate(pwa_jobs[:10], 1):
         tag = " [CACHED]" if j.get("stale") else ""
-        print(f"  {i:2d}. [{j['match_score']:2d}%] {j['company']} — {j['title']} ({j['city_bucket']} | {j['posted_age']}){tag}")
+        trk = "JM/PM" if j.get("track") == "jm_pm" else "PR/EO"
+        print(f"  {i:2d}. [{j['match_score']:2d}% | {trk}] {j['company']} — {j['title']} ({j['city_bucket']} | {j['posted_age']}){tag}")
     print("-" * 72)
     print(f"Generated Outputs:\n  - {json_path}\n  - {csv_path}")
     print("=" * 72 + "\n")

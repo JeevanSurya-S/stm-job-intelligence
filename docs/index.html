@@ -35,6 +35,9 @@
       </div>
 
       <div class="header-actions">
+        <button type="button" id="btn-alerts" class="btn btn-ghost">
+          Enable Alerts
+        </button>
         <button type="button" id="btn-portals" class="btn btn-ghost">
           Portal Health
         </button>
@@ -54,11 +57,19 @@
         <strong id="stat-total">—</strong>
       </div>
       <div class="meta-pill">
-        <span class="meta-label">Publishers (Tier 1)</span>
+        <span class="meta-label">JM &amp; PM</span>
+        <strong id="stat-jm-pm">—</strong>
+      </div>
+      <div class="meta-pill">
+        <span class="meta-label">Peer Review</span>
+        <strong id="stat-peer-review">—</strong>
+      </div>
+      <div class="meta-pill">
+        <span class="meta-label">Publishers</span>
         <strong id="stat-publishers">—</strong>
       </div>
       <div class="meta-pill">
-        <span class="meta-label">Vendors (Tier 2)</span>
+        <span class="meta-label">Vendors</span>
         <strong id="stat-vendors">—</strong>
       </div>
       <div class="meta-pill">
@@ -77,9 +88,18 @@
             type="search"
             id="search-input"
             name="q"
-            placeholder="e.g. Elsevier, Production Editor, Open Access, Chennai"
+            placeholder="e.g. Journal Manager, Peer Review, ScholarOne, Chennai"
             autocomplete="off"
           >
+        </div>
+
+        <div class="filter-field">
+          <label for="filter-track">Target Track</label>
+          <select id="filter-track" name="track">
+            <option value="all">All Tracks</option>
+            <option value="jm_pm">JM &amp; Publishing PM</option>
+            <option value="peer_review">Peer Review &amp; Editorial Office</option>
+          </select>
         </div>
 
         <div class="filter-field">
@@ -146,7 +166,7 @@
 
       <div id="empty-state" class="empty-state" hidden>
         <h3>No matching roles right now</h3>
-        <p>Try lowering the minimum match score, switching Employer Side back to All, or triggering a fresh scrape via GitHub Actions.</p>
+        <p>Try lowering the minimum match score, switching Track or Employer Side back to All, or triggering a fresh scrape via GitHub Actions.</p>
         <button type="button" id="btn-empty-reset" class="btn btn-primary">Show All Openings</button>
       </div>
 
@@ -169,6 +189,35 @@
     </form>
     <p class="dialog-intro">Portals with WAF, CAPTCHA, rate-limit, or static/JS-only pages are logged cleanly without bypassing protections. Tap <strong>Manual Check</strong> to open any portal directly.</p>
     <div id="portals-list" class="portals-list" role="region" aria-label="Company scraper statuses"></div>
+  </dialog>
+
+  <!-- Enable Alerts Dialog -->
+  <dialog id="dialog-alerts" class="modal-dialog" aria-labelledby="alerts-dialog-title">
+    <form method="dialog" class="dialog-header">
+      <h2 id="alerts-dialog-title">Enable Scrape Alerts</h2>
+      <button type="submit" class="btn btn-ghost btn-close" aria-label="Close alerts dialog">Close</button>
+    </form>
+    <div class="dialog-body">
+      <p><strong>Option A — <code>ntfy.sh</code> (Fastest):</strong> Install the free <strong>ntfy</strong> app on iOS/Android, subscribe to a private topic, and save it as GitHub Actions secret <code>NTFY_TOPIC</code>.</p>
+      <hr class="dialog-divider">
+      <p><strong>Option B — Native iOS 16.4+ PWA Web Push:</strong> Open this app from your iPhone Home Screen (standalone mode), paste your VAPID public key, and tap the button below to request permission and generate your subscription JSON.</p>
+      <p id="push-env-status" class="subtitle"></p>
+      <div class="filter-field">
+        <label for="vapid-public-key">VAPID Public Key (base64url)</label>
+        <input type="text" id="vapid-public-key" placeholder="Paste your VAPID public key…" autocomplete="off">
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="btn-subscribe-push" class="btn btn-primary">Subscribe to Push Alerts</button>
+      </div>
+      <p id="push-result-msg" class="subtitle" role="status" aria-live="polite"></p>
+      <div id="push-sub-wrap" class="filter-field" hidden>
+        <label for="push-sub-json">Subscription JSON — save as GitHub secret <code>PWA_PUSH_SUBSCRIPTION</code></label>
+        <textarea id="push-sub-json" class="sub-textarea" rows="5" readonly></textarea>
+        <div class="dialog-actions">
+          <button type="button" id="btn-copy-sub" class="btn btn-subtle">Copy Subscription JSON</button>
+        </div>
+      </div>
+    </div>
   </dialog>
 
   <!-- GitHub Actions Fresh Scrape Dialog -->

@@ -117,4 +117,24 @@ git push -u origin main
 
 1. Open your live GitHub Pages URL in **Safari** on iOS.
 2. Tap **Share** → **Add to Home Screen** → **Add**.
-3. Open **STM Jobs** from your Home Screen — works standalone, supports dark/light mode, bookmarks jobs locally, shows portal health, and links straight to GitHub Actions to run a fresh scrape anytime.
+3. Open **STM Jobs** from your Home Screen — works standalone, supports dark/light mode, filters by track (**JM & Publishing PM** vs **Peer Review & Editorial Office**), shows one-tap **Manual Check** links for blocked/no-feed portals, and bookmarks jobs locally.
+
+### 5. Optional End-of-Scrape Notifications (ntfy.sh / Native iOS PWA Web Push)
+
+At the end of every GitHub Actions run, `scripts/notify_scrape.py` diffs the new feed against the previous snapshot and sends alerts if secrets are configured (otherwise logs `Notifications skipped: no secrets configured` and exits `0`).
+
+**Option A — `ntfy.sh` (fastest, works on iOS & Android):**
+1. Install the **ntfy** app and subscribe to a hard-to-guess private topic (e.g., `stm-radar-myname-8f3k`).
+2. Add GitHub repo secret (**Settings → Secrets and variables → Actions**):
+   - `NTFY_TOPIC` = your topic name (never commit it to git).
+
+**Option B — Native iOS 16.4+ PWA Web Push (via `pywebpush`):**
+1. Generate a VAPID keypair locally:
+   ```bash
+   python3 -c "from py_vapid import Vapid; v=Vapid(); v.generate_keys(); print('PUB:', v.public_key); print('PRIV:', v.private_key)"
+   ```
+   *(Or use `vapid --gen` / `npx web-push generate-vapid-keys` for base64url strings.)*
+2. Add GitHub repo secrets:
+   - `VAPID_PRIVATE_KEY` = your generated VAPID private key
+   - `VAPID_SUBJECT` = `mailto:your-alert-contact@example.com`
+3. Open **STM Jobs** from your iPhone Home Screen → tap **Enable Alerts** → paste your VAPID public key → tap **Subscribe to Push Alerts** → tap **Copy Subscription JSON** and save it as GitHub secret `PWA_PUSH_SUBSCRIPTION`.

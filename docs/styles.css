@@ -480,6 +480,36 @@ code {
   color: var(--amber);
 }
 
+.badge-track-jm {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
+}
+
+.badge-track-pr {
+  background: color-mix(in srgb, var(--blue-soft) 85%, transparent);
+  color: var(--blue);
+  border: 1px solid color-mix(in srgb, var(--blue) 30%, transparent);
+}
+
+.dialog-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 0.25rem 0;
+}
+
+.sub-textarea {
+  inline-size: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  resize: vertical;
+}
+
 .job-card h3 {
   font-size: 1.04rem;
   font-weight: 700;
