@@ -717,4 +717,90 @@ def test_all_targets_have_verified_careers_url_and_strict_thresholds() -> None:
     assert float(CFG["settings"]["min_functional_score"]) >= 25.0
 
 
+def test_dual_track_resume_variants_generated_and_truthful(tmp_path: Path) -> None:
+    import importlib.util
+    import re
+    import subprocess
 
+    spec = importlib.util.spec_from_file_location("script1_mod", ROOT / "script1_profile_audit.py")
+    assert spec and spec.loader
+    s1 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(s1)
+
+    var_a_path, var_b_path = s1.write_resume_variants(tmp_path)
+    assert var_a_path.name == "resume_variant_a_jm_ops.txt"
+    assert var_b_path.name == "resume_variant_b_peer_review.txt"
+    assert var_a_path.exists() and var_b_path.exists()
+
+    text_a = var_a_path.read_text(encoding="utf-8")
+    text_b = var_b_path.read_text(encoding="utf-8")
+    low_a = text_a.lower()
+    low_b = text_b.lower()
+
+    # Variant A (JM / Publishing PM / Production Editor) key verified signals
+    for phrase in [
+        "35+ elsevier stm journals",
+        "50+ manuscripts/day",
+        "1,000+/month",
+        "1–2 day slas",
+        "60-min post-completion tat",
+        "elsevier pts",
+        "proof central",
+        "jss",
+        "xml order generation",
+        "apc",
+        "oaf",
+        "embargo",
+        "license control",
+        "stakeholder management",
+        "onboarding",
+        "backup",
+    ]:
+        assert phrase in low_a, f"Missing expected Variant A phrase: {phrase}"
+
+    # Variant B (Peer Review Coordinator / Editorial Office / JEO) truthful strengths
+    for phrase in [
+        "uk/us editor/author/jm correspondence",
+        "editorial query resolution",
+        "compliance/embargo/copyright screening",
+        "metadata validation",
+        "escalation resolution",
+        "sla/tat governance",
+    ]:
+        assert phrase in low_b, f"Missing expected Variant B phrase: {phrase}"
+
+    # Variant B MUST NEVER claim or inject unverified external platforms or pre-acceptance duties
+    for forbidden in ["scholarone", "editorial manager", "commissioning", "editorial board"]:
+        assert forbidden not in low_b, f"Unverified term leaked into Variant B: {forbidden}"
+
+    # Zero real PII (no emails or 10+ digit phone numbers) in either generated variant
+    for name, body in [("Variant A", text_a), ("Variant B", text_b)]:
+        assert not re.search(r"[\w.+-]+@[\w-]+\.[\w.-]+", body), f"Email found in {name}"
+        assert not re.search(r"\b(?:wa\.me|whatsapp\.com)\b", body, flags=re.I), f"WhatsApp found in {name}"
+        assert not re.search(r"\d{10,}", body), f"Long digit sequence found in {name}"
+
+    # Both output paths must be .gitignore'd
+    for rel in ["outputs/resume_variant_a_jm_ops.txt", "outputs/resume_variant_b_peer_review.txt"]:
+        rc = subprocess.run(["git", "check-ignore", "-q", rel], cwd=str(ROOT)).returncode
+        assert rc == 0, f"Expected {rel} to be .gitignore'd"
+
+
+def test_pwa_sw_v7_and_conversion_controls() -> None:
+    sw = (ROOT / "docs" / "sw.js").read_text(encoding="utf-8")
+    assert 'CACHE_NAME = "stm-jobs-pwa-v7"' in sw
+    assert 'addEventListener("push"' in sw
+    assert 'addEventListener("notificationclick"' in sw
+
+    html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    for required_id in [
+        "new-jobs-banner",
+        "btn-show-new",
+        "btn-mark-seen",
+        "filter-status",
+        "pipeline-summary-text",
+        "dialog-backup",
+        "btn-export-tracker",
+        "btn-import-tracker",
+        "toast-region",
+    ]:
+        assert f'id="{required_id}"' in html, f"Missing element id={required_id} in docs/index.html"

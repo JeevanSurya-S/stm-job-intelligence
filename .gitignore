@@ -9,6 +9,8 @@ data/*.tmp
 # Personal audit outputs (may reference candidate profile specifics)
 outputs/profile_audit_report.pdf
 outputs/profile_optimization_copy_paste.txt
+outputs/resume_variant_a_jm_ops.txt
+outputs/resume_variant_b_peer_review.txt
 # Keep structured public-safe feeds tracked
 !docs/data/active_jobs.json
 !outputs/active_jobs.csv

@@ -35,6 +35,9 @@
       </div>
 
       <div class="header-actions">
+        <button type="button" id="btn-backup" class="btn btn-ghost">
+          Tracker Backup
+        </button>
         <button type="button" id="btn-alerts" class="btn btn-ghost">
           Enable Alerts
         </button>
@@ -72,14 +75,22 @@
         <span class="meta-label">Vendors</span>
         <strong id="stat-vendors">—</strong>
       </div>
-      <div class="meta-pill">
-        <span class="meta-label">Saved</span>
-        <strong id="stat-saved">0</strong>
-      </div>
+    </div>
+
+    <div id="pipeline-summary" class="pipeline-summary" aria-label="Application pipeline summary">
+      <span id="pipeline-summary-text">Applied: 0 · Referred: 0 · Interviews: 0</span>
     </div>
   </header>
 
   <main class="page-main">
+    <section id="new-jobs-banner" class="new-banner" aria-live="polite" hidden>
+      <p id="new-banner-text" class="new-banner-text"></p>
+      <div class="new-banner-actions">
+        <button type="button" id="btn-show-new" class="btn btn-primary btn-sm" aria-pressed="false">Show New Only</button>
+        <button type="button" id="btn-mark-seen" class="btn btn-ghost btn-sm">Mark All Seen</button>
+      </div>
+    </section>
+
     <search aria-label="Filter and sort job openings">
       <form id="filter-form" class="filter-bar">
         <div class="filter-field field-search">
@@ -103,12 +114,25 @@
         </div>
 
         <div class="filter-field">
+          <label for="filter-status">Pipeline Status</label>
+          <select id="filter-status" name="status">
+            <option value="all">All Statuses</option>
+            <option value="New">New</option>
+            <option value="Saved">Saved</option>
+            <option value="Applied">Applied</option>
+            <option value="Referred">Referred</option>
+            <option value="Interview">Interview</option>
+            <option value="Rejected">Rejected</option>
+            <option value="followup">Follow-up due (7d+)</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
           <label for="filter-side">Employer Side</label>
           <select id="filter-side" name="side">
             <option value="all">All (Publishers &amp; Vendors)</option>
             <option value="Client Publisher">Client Publishers (Tier 1)</option>
             <option value="Vendor">STM Vendors (Tier 2)</option>
-            <option value="saved">Saved Bookmarks</option>
           </select>
         </div>
 
@@ -166,7 +190,7 @@
 
       <div id="empty-state" class="empty-state" hidden>
         <h3>No matching roles right now</h3>
-        <p>Try lowering the minimum match score, switching Track or Employer Side back to All, or triggering a fresh scrape via GitHub Actions.</p>
+        <p>Try lowering the minimum match score, switching Track, Pipeline Status, or Employer Side back to All, or triggering a fresh scrape via GitHub Actions.</p>
         <button type="button" id="btn-empty-reset" class="btn btn-primary">Show All Openings</button>
       </div>
 
@@ -178,11 +202,29 @@
   </main>
 
   <footer class="site-footer">
-    <p>Zero logins · Zero cookies · Public career portals &amp; Workday/RSS feeds only. Add to iOS Home Screen via Safari Share → Add to Home Screen.</p>
+    <p>Zero logins · Zero cookies · Public career portals &amp; Workday/RSS feeds only. Tracker state stays in localStorage — use Tracker Backup to export/import JSON on iOS Safari.</p>
   </footer>
 
+  <!-- Tracker Backup Dialog -->
+  <dialog id="dialog-backup" class="modal-dialog" closedby="any" aria-labelledby="backup-dialog-title">
+    <form method="dialog" class="dialog-header">
+      <h2 id="backup-dialog-title">Tracker Backup &amp; Settings</h2>
+      <button type="submit" class="btn btn-ghost btn-close" aria-label="Close tracker backup dialog">Close</button>
+    </form>
+    <div class="dialog-body">
+      <p>All application statuses, follow-up dates, and seen-role markers are stored locally in <code>localStorage</code> with zero backend dependency. Export a JSON backup periodically so iOS Safari cache clears never wipe your history.</p>
+      <p id="backup-stats" class="subtitle"></p>
+      <div class="dialog-actions">
+        <button type="button" id="btn-export-tracker" class="btn btn-primary">Export Tracker JSON</button>
+        <button type="button" id="btn-import-tracker" class="btn btn-subtle">Import Tracker JSON</button>
+        <input type="file" id="import-tracker-file" accept="application/json,.json" hidden>
+      </div>
+      <p id="backup-status-msg" class="subtitle" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
   <!-- Portal Health Dialog -->
-  <dialog id="dialog-portals" class="modal-dialog" aria-labelledby="portals-dialog-title">
+  <dialog id="dialog-portals" class="modal-dialog" closedby="any" aria-labelledby="portals-dialog-title">
     <form method="dialog" class="dialog-header">
       <h2 id="portals-dialog-title">Career Portal Health</h2>
       <button type="submit" class="btn btn-ghost btn-close" aria-label="Close portal health dialog">Close</button>
@@ -192,7 +234,7 @@
   </dialog>
 
   <!-- Enable Alerts Dialog -->
-  <dialog id="dialog-alerts" class="modal-dialog" aria-labelledby="alerts-dialog-title">
+  <dialog id="dialog-alerts" class="modal-dialog" closedby="any" aria-labelledby="alerts-dialog-title">
     <form method="dialog" class="dialog-header">
       <h2 id="alerts-dialog-title">Enable Scrape Alerts</h2>
       <button type="submit" class="btn btn-ghost btn-close" aria-label="Close alerts dialog">Close</button>
@@ -221,7 +263,7 @@
   </dialog>
 
   <!-- GitHub Actions Fresh Scrape Dialog -->
-  <dialog id="dialog-refresh" class="modal-dialog" aria-labelledby="refresh-dialog-title">
+  <dialog id="dialog-refresh" class="modal-dialog" closedby="any" aria-labelledby="refresh-dialog-title">
     <form method="dialog" class="dialog-header">
       <h2 id="refresh-dialog-title">Trigger Fresh Scrape (GitHub Actions)</h2>
       <button type="submit" class="btn btn-ghost btn-close" aria-label="Close refresh dialog">Close</button>
@@ -238,6 +280,11 @@
       </div>
     </div>
   </dialog>
+
+  <!-- Toast notifications region (accessible popover="manual" + live-region fallback) -->
+  <div id="toast-region" class="toast-region" role="region" aria-label="Notifications"></div>
+  <p class="visually-hidden">Notification announcements</p>
+  <div id="toast-live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
   <script src="./app.js" defer></script>
 </body>

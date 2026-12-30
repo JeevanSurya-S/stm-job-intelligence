@@ -59,6 +59,137 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def generate_resume_variant_a_jm_ops() -> str:
+    """Copy-paste resume tailored for Journal Manager / Publishing PM / Production Editor roles."""
+    lines = [
+        "[FULL NAME]",
+        "[CITY, INDIA] | [PHONE] | [EMAIL] | [LINKEDIN_URL]",
+        "Portfolio: https://jeevansurya-s.github.io",
+        "",
+        "TARGET ROLES: Journal Manager | Publishing Project Manager | Production Editor | Publishing Operations",
+        "",
+        "PROFESSIONAL SUMMARY",
+        "Publishing Operations & Journal Administration specialist with 5+ years of STM publishing",
+        "experience at TNQ Technologies (TNQTech), managing end-to-end production administration",
+        "across 35+ Elsevier STM journals (50+ manuscripts/day; 1,000+/month) inside strict 1–2 day SLAs.",
+        "Deep hands-on command of Elsevier PTS, Proof Central (PC), EW Site, Journal Style Sheets (JSS),",
+        "XML order generation, APC/OAF workflows, and embargo/license control—paired with daily UK/US",
+        "stakeholder management, onboarding leadership, and Team Lead / Manager backup continuity.",
+        "",
+        "CORE COMPETENCIES",
+        "• Portfolio & SLA Governance: 35+ Elsevier STM journals | 50+ manuscripts/day | 1,000+/month |",
+        "  1–2 day SLAs | 60-min post-completion TAT | EOD KPI & Journal Performance Reporting",
+        "• Platforms & Production: Elsevier PTS | Elsevier EW Site | Proof Central (PC) |",
+        "  Journal Style Sheets (JSS) | XML Order Generation | QA/QC | Copyediting & Pagination Coordination",
+        "• Compliance & Open Access: Embargo & Release-Hold Control | Copyright & License Control |",
+        "  Open Access (OAF) | APC Waivers & Invoice Support | Privacy Removals",
+        "• Leadership & Continuity: Stakeholder Management (UK/US JMs, Editors, Authors) |",
+        "  Onboarding & Mentoring | Team Lead / Manager Backup | Login Audit Governance | Business Continuity",
+        "• Tools: Microsoft Excel | Microsoft Word | Microsoft PowerPoint | Adobe Acrobat",
+        "",
+        "PROFESSIONAL EXPERIENCE",
+        "Senior Associate - Journal Administration | TNQ Technologies (TNQTech) | Sep 2021 – Present",
+        "• Portfolio Throughput & SLAs: Administer 35+ Elsevier STM journals handling 50+ manuscripts/day",
+        "  (1,000+/month) within 1–2 day SLAs across an 8-member account (25–30 person delivery unit).",
+        "• Platform & XML Production Control: Audit 35–40 metadata and structural fields per manuscript",
+        "  in Elsevier PTS and EW Site, verify Journal Style Sheets (JSS) compliance, and trigger",
+        "  downstream XML order generation for QC, copyediting, graphics, and pagination teams.",
+        "• Proofing & 60-Minute Turnaround: Manage author/editor proof corrections via Proof Central (PC)",
+        "  and email requests, closing internal post-completion requests within a 60-min post-completion TAT.",
+        "• Embargo, License & APC/OAF Governance: Enforce embargo, release-hold, copyright, and license",
+        "  control checks prior to release; resolve APC waivers, member discounts, invoices, and Open Access",
+        "  (OAF) queries with accuracy and policy adherence.",
+        "• Stakeholder Management & Leadership: Lead daily stakeholder management with UK/US Elsevier",
+        "  Journal Managers, academic editors, and authors; lead onboarding, mentoring, and live task",
+        "  approval for new associates while serving as backup to the Team Lead and Manager.",
+        "• Shift Cut-Offs & Continuity: Sustained 2.5+ years of UK/US night-shift alignment meeting",
+        "  4:30 AM IST cut-offs; supported business continuity via alternate-hub deployment (Coimbatore).",
+        "",
+        "RECOGNITION",
+        "• 5-Year Long Service Award (Dec 2026) | Star Performer Award — #1 Associate (May 2023)",
+        "",
+        "EDUCATION & LOGISTICS",
+        "• MBA, Business Administration (Pursuing, 2026–2028) — Madurai Kamaraj University",
+        "• BCA, Computer Science — Madurai Kamaraj University",
+        "• Notice Period: 2 Months | Open to Remote, Hybrid, and Onsite roles across India",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def generate_resume_variant_b_peer_review() -> str:
+    """Strictly truthful copy-paste resume tailored for Peer Review Coordinator / Editorial Office / JEO roles.
+
+    NEVER claims unverified external platforms or pre-acceptance duties.
+    """
+    lines = [
+        "[FULL NAME]",
+        "[CITY, INDIA] | [PHONE] | [EMAIL] | [LINKEDIN_URL]",
+        "Portfolio: https://jeevansurya-s.github.io",
+        "",
+        "TARGET ROLES: Peer Review Coordinator | Editorial Office Coordinator | Journal Editorial Office (JEO)",
+        "",
+        "PROFESSIONAL SUMMARY",
+        "Detail-driven STM Editorial & Journal Operations specialist with 5+ years of experience at",
+        "TNQ Technologies (TNQTech), delivering high-volume daily UK/US editor/author/JM correspondence,",
+        "editorial query resolution, compliance/embargo/copyright screening, metadata validation,",
+        "escalation resolution, and strict SLA/TAT governance across 35+ Elsevier STM journals",
+        "(50+ manuscripts/day; 1,000+/month).",
+        "",
+        "CORE COMPETENCIES",
+        "• Editorial Office Correspondence: Daily UK/US editor/author/JM correspondence |",
+        "  Editorial query resolution | Author & Editor Support | Missing-asset & Correction Follow-up",
+        "• Screening & Compliance: Compliance/embargo/copyright screening | Release-hold & License Checks |",
+        "  Metadata validation (35–40 fields/manuscript) | Privacy Removals | APC & Open Access (OAF) Support",
+        "• SLA/TAT & Escalation Governance: Strict SLA/TAT governance (1–2 day SLAs; 60-min post-completion",
+        "  turnaround) | Escalation resolution | Queue Prioritization | EOD KPI Reporting | Audit Readiness",
+        "• Platforms & Tools: Elsevier PTS | Elsevier EW Site | Proof Central (PC) |",
+        "  Journal Style Sheets (JSS) | Microsoft Excel, Word & PowerPoint | Adobe Acrobat",
+        "• Team Collaboration: Onboarding & Mentoring | SOP Compliance | Live Task Approval |",
+        "  Cross-Functional Coordination | Business Continuity",
+        "",
+        "PROFESSIONAL EXPERIENCE",
+        "Senior Associate - Journal Administration | TNQ Technologies (TNQTech) | Sep 2021 – Present",
+        "• Daily UK/US Correspondence & Query Resolution: Manage daily UK/US editor/author/JM correspondence",
+        "  for 35+ Elsevier STM journals, delivering clear, policy-aligned editorial query resolution on",
+        "  manuscript status, proof corrections, missing files, affiliations, and Open Access (OAF)/APC items.",
+        "• Compliance, Embargo & Copyright Screening: Perform structured compliance/embargo/copyright",
+        "  screening and release-hold checks at intake to prevent premature publication and uphold",
+        "  publisher licensing requirements before manuscripts progress downstream.",
+        "• High-Accuracy Metadata Validation: Execute metadata validation across 35–40 structural and",
+        "  bibliographic fields per manuscript (50+ manuscripts/day; 1,000+/month) against Journal Style",
+        "  Sheets (JSS) in Elsevier PTS and EW Site, catching discrepancies prior to proof release.",
+        "• Escalation Resolution & SLA/TAT Governance: Own urgent escalation resolution with cross-functional",
+        "  teams and maintain strict SLA/TAT governance—meeting 1–2 day turnaround targets, 60-minute",
+        "  post-completion internal request closure, and 4:30 AM IST cut-offs across 2.5+ years of UK/US shifts.",
+        "• Proof Central & Editorial Tracking: Coordinate author and editor proof corrections via Proof Central",
+        "  (PC) and email correspondence, ensuring complete documentation and audit trail accuracy.",
+        "• Quality Coaching & Continuity: Support onboarding, mentoring, and live task review on an 8-member",
+        "  account (25–30 person delivery unit); acted as Team Lead/Manager backup and maintained continuity",
+        "  during alternate-hub deployment to Coimbatore.",
+        "",
+        "RECOGNITION",
+        "• 5-Year Long Service Award (Dec 2026) | Star Performer Award — #1 Associate (May 2023)",
+        "",
+        "EDUCATION & LOGISTICS",
+        "• MBA, Business Administration (Pursuing, 2026–2028) — Madurai Kamaraj University",
+        "• BCA, Computer Science — Madurai Kamaraj University",
+        "• Notice Period: 2 Months | Open to Remote, Hybrid, and Onsite roles across India",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def write_resume_variants(out_dir: Path) -> tuple[Path, Path]:
+    """Write both local .gitignore'd dual-track resume variants to outputs/."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    var_a_path = out_dir / "resume_variant_a_jm_ops.txt"
+    var_b_path = out_dir / "resume_variant_b_peer_review.txt"
+    var_a_path.write_text(generate_resume_variant_a_jm_ops(), encoding="utf-8")
+    var_b_path.write_text(generate_resume_variant_b_peer_review(), encoding="utf-8")
+    return var_a_path, var_b_path
+
+
 def main() -> int:
     args = parse_args()
     cfg = load_config(args.config)
@@ -167,6 +298,9 @@ def main() -> int:
             len(structure.get("structural_issues", [])),
         )
 
+    # Always write dual-track resume variants locally (.gitignore'd)
+    var_a_path, var_b_path = write_resume_variants(out_dir)
+
     if not audits:
         # The copy-paste pack is still useful without PDFs, but no gap audit can be claimed.
         logger.warning("No PDFs found in %s; writing the copy-paste pack only (no coverage scores or gap list).", profiles_dir)
@@ -178,6 +312,7 @@ def main() -> int:
             encoding="utf-8",
         )
         print(f"PDF audit NOT run. Copy-paste pack: {txt_path}")
+        print(f"Resume variants: {var_a_path}, {var_b_path}")
         return 2
 
     # Optional note if portfolio_page.pdf exists
@@ -228,6 +363,8 @@ def main() -> int:
     print(f"  - {scraped_path}")
     print(f"  - {dict_path}")
     print(f"  - {txt_path}")
+    print(f"  - {var_a_path}")
+    print(f"  - {var_b_path}")
     print(f"  - {pdf_report_path}")
     print("=" * 72 + "\n")
     return 0
