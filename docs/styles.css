@@ -475,6 +475,11 @@ code {
   color: var(--muted);
 }
 
+.badge-cached {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
 .job-card h3 {
   font-size: 1.04rem;
   font-weight: 700;

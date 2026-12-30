@@ -287,3 +287,111 @@ def test_workday_keeps_going_after_one_rate_limited_detail(monkeypatch) -> None:
     jobs, status = scrapers.scrape_workday_cxs(company, FakeClient(), CFG)
     assert len(jobs) == 2
     assert status["status"] == "partial"
+
+
+def test_snapshot_preservation_on_http_429_and_clean_ok_replacement(tmp_path: Path) -> None:
+    import json
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("script2_mod", ROOT / "script2_live_jobs.py")
+    assert spec and spec.loader
+    s2 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(s2)
+
+    prior_ts = "2026-12-29T15:54:00+00:00"
+    now_ts = "2026-12-30T15:30:00+00:00"
+    prior_file = tmp_path / "active_jobs.json"
+    prior_file.write_text(json.dumps({
+        "last_updated": prior_ts,
+        "portal_statuses": [
+            {"company": "Elsevier", "status": "ok", "last_successful_fetch": prior_ts},
+        ],
+        "jobs": [
+            {
+                "company": "Elsevier",
+                "base_company": "Elsevier",
+                "side": "Client Publisher",
+                "title": "Senior Data Discovery and Enrichment Expert I",
+                "location": "Chennai, India",
+                "summary": "STM metadata and data discovery.",
+                "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Chennai/R121092",
+                "stale": False,
+                "last_successful_fetch": prior_ts,
+            },
+            {
+                "company": "Elsevier",
+                "base_company": "Elsevier",
+                "side": "Client Publisher",
+                "title": "Demand Generation Manager, AI & DA",
+                "location": "Pune, India",
+                "summary": "Marketing pipeline campaigns.",
+                "apply_url": "https://example.com/marketing",
+            },
+        ],
+    }), encoding="utf-8")
+
+    grouped, last_ok, prior_updated, total = s2.load_previous_snapshot(prior_file)
+    assert total == 2
+    assert last_ok["Elsevier"] == prior_ts
+
+    # On HTTP 429, valid prior job is preserved with stale=True; excluded marketing job is pruned
+    preserved, st = s2.reconcile_company_snapshot(
+        "Elsevier",
+        [],
+        {"company": "Elsevier", "status": "http_429", "note": "HTTP 429 rate limited"},
+        grouped["Elsevier"],
+        last_ok.get("Elsevier") or prior_updated,
+        now_ts,
+        CFG,
+    )
+    assert len(preserved) == 1
+    assert preserved[0]["title"] == "Senior Data Discovery and Enrichment Expert I"
+    assert preserved[0]["stale"] is True
+    assert preserved[0]["last_successful_fetch"] == prior_ts
+    assert st["fallback_used"] is True
+    assert st["preserved_stale_count"] == 1
+    assert st["live_matches"] == 0
+
+    # On clean HTTP 200 ok, prior jobs are replaced cleanly with stale=False
+    fresh = [{
+        "company": "Elsevier",
+        "base_company": "Elsevier",
+        "side": "Client Publisher",
+        "title": "Journal Manager",
+        "location": "Chennai, India",
+        "summary": "Manage journals.",
+        "apply_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs/job/Chennai/JM1",
+    }]
+    replaced, st_ok = s2.reconcile_company_snapshot(
+        "Elsevier",
+        fresh,
+        {"company": "Elsevier", "status": "ok", "note": ""},
+        grouped["Elsevier"],
+        last_ok.get("Elsevier") or prior_updated,
+        now_ts,
+        CFG,
+    )
+    assert len(replaced) == 1
+    assert replaced[0]["title"] == "Journal Manager"
+    assert replaced[0]["stale"] is False
+    assert replaced[0]["last_successful_fetch"] == now_ts
+    assert st_ok["fallback_used"] is False
+    assert st_ok["preserved_stale_count"] == 0
+
+
+def test_scripts_strictly_decoupled_and_marketing_excluded() -> None:
+    import ast
+
+    def imported_names(path: Path) -> set[str]:
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        names: set[str] = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                names.update(alias.name for alias in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                names.add(node.module)
+        return names
+
+    assert "script2_live_jobs" not in imported_names(ROOT / "script1_profile_audit.py")
+    assert "script1_profile_audit" not in imported_names(ROOT / "script2_live_jobs.py")
+    assert is_excluded_role("Demand Generation Manager, AI & DA", "Research journals marketing", CFG)

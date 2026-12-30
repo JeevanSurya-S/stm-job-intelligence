@@ -112,6 +112,117 @@ def build_summary_snippet(desc: str, max_len: int = 240) -> str:
     return clean[: max_len - 1].rsplit(" ", 1)[0] + "…"
 
 
+FALLBACK_STATUSES = {"blocked", "http_429", "error", "timeout", "partial"}
+
+
+def load_previous_snapshot(json_path: Path) -> tuple[dict[str, list[dict[str, Any]]], dict[str, str], str | None, int]:
+    """Load existing active_jobs.json grouped by base_company for graceful degradation."""
+    if not json_path.exists():
+        return {}, {}, None, 0
+    try:
+        data = json.loads(json_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        logger.warning("Could not parse prior snapshot %s: %s", json_path, exc)
+        return {}, {}, None, 0
+
+    prior_updated = data.get("last_updated")
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    last_ok_by_co: dict[str, str] = {}
+
+    for ps in data.get("portal_statuses") or []:
+        co_name = str(ps.get("company") or "").strip()
+        ts = ps.get("last_successful_fetch")
+        if co_name and ts:
+            last_ok_by_co[co_name] = str(ts)
+
+    prior_jobs = data.get("jobs") or []
+    for j in prior_jobs:
+        base_co = str(j.get("base_company") or j.get("company") or "").strip()
+        if base_co.startswith("Springer Nature"):
+            base_co = "Springer Nature"
+        if not base_co:
+            continue
+        grouped.setdefault(base_co, []).append(j)
+        if base_co not in last_ok_by_co:
+            ts = j.get("last_successful_fetch") or prior_updated
+            if ts:
+                last_ok_by_co[base_co] = str(ts)
+
+    # Also backfill clean ok companies from prior run if they had no jobs yet
+    for ps in data.get("portal_statuses") or []:
+        co_name = str(ps.get("company") or "").strip()
+        if co_name and co_name not in last_ok_by_co and ps.get("status") == "ok" and prior_updated:
+            last_ok_by_co[co_name] = str(prior_updated)
+
+    return grouped, last_ok_by_co, prior_updated, len(prior_jobs)
+
+
+def reconcile_company_snapshot(
+    company_name: str,
+    fresh_rows: list[dict[str, Any]],
+    status: dict[str, Any],
+    prior_jobs: list[dict[str, Any]],
+    prior_last_ok: str | None,
+    now_iso: str,
+    cfg: dict[str, Any],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Replace company jobs on clean HTTP 200 fetch; preserve prior jobs as stale on 429/block/partial/error."""
+    raw_status = str(status.get("status") or "unknown").lower()
+    note_low = str(status.get("note") or "").lower()
+    is_rate_limited_or_partial = (
+        raw_status in FALLBACK_STATUSES
+        or "429" in note_low
+        or "partial fetch" in note_low
+    )
+
+    if not is_rate_limited_or_partial and raw_status == "ok":
+        stamped = [{**row, "stale": False, "last_successful_fetch": now_iso} for row in fresh_rows]
+        status["fallback_used"] = False
+        status["preserved_stale_count"] = 0
+        status["last_successful_fetch"] = now_iso
+        status["live_matches"] = len(stamped)
+        return stamped, status
+
+    if raw_status == "no_public_feed":
+        status["fallback_used"] = False
+        status["preserved_stale_count"] = 0
+        status["last_successful_fetch"] = prior_last_ok
+        status["live_matches"] = 0
+        return [], status
+
+    # Graceful fallback for blocked / http_429 / error / timeout / partial
+    fresh_stamped = [{**row, "stale": False, "last_successful_fetch": now_iso} for row in fresh_rows]
+    fresh_urls = {str(r.get("apply_url") or "").strip() for r in fresh_stamped if r.get("apply_url")}
+
+    preserved: list[dict[str, Any]] = []
+    for old in prior_jobs:
+        url = str(old.get("apply_url") or "").strip()
+        if url and url in fresh_urls:
+            continue
+        # Respect current hard negative/location filters so old scientific/marketing leaks aren't resurrected
+        if is_excluded_role(old.get("title", ""), old.get("summary", ""), cfg):
+            continue
+        loc_ok, _ = classify_location(old.get("location", ""), old.get("summary", ""), cfg)
+        if not loc_ok:
+            continue
+        preserved.append({
+            **old,
+            "stale": True,
+            "last_successful_fetch": old.get("last_successful_fetch") or prior_last_ok,
+        })
+
+    combined = fresh_stamped + preserved
+    status["fallback_used"] = len(preserved) > 0
+    status["preserved_stale_count"] = len(preserved)
+    status["last_successful_fetch"] = now_iso if fresh_stamped else prior_last_ok
+    status["live_matches"] = len(fresh_stamped)
+    if preserved:
+        suffix = f"Preserved {len(preserved)} cached listing(s) from {prior_last_ok or 'prior snapshot'}"
+        status["note"] = f"{status.get('note', '').strip()} | {suffix}".strip(" |")
+        logger.warning("[%s] %s (%s)", company_name, suffix, raw_status)
+    return combined, status
+
+
 def main() -> int:
     args = parse_args()
     cfg = load_config(args.config)
@@ -119,7 +230,15 @@ def main() -> int:
     max_jd = args.max_jd_per_company or int(settings.get("max_live_jd_fetches_per_company", 45))
     max_age = settings.get("max_posting_age_days", 120)
 
+    docs_data_dir = ROOT / "docs" / "data"
+    out_dir = ROOT / "outputs"
+    json_path = docs_data_dir / "active_jobs.json"
+    prior_by_co, prior_last_ok, prior_updated, prior_total_jobs = load_previous_snapshot(json_path)
+    if prior_total_jobs:
+        logger.info("Loaded prior snapshot: %d jobs across %d companies", prior_total_jobs, len(prior_by_co))
+
     candidate_terms, candidate_text_norm, profile_source = load_candidate_context(Path(args.resume), cfg)
+    now_iso = datetime.now(timezone.utc).isoformat()
 
     client = CachedRateLimitedClient(
         cache_dir=ROOT / "data" / "cache",
@@ -200,16 +319,25 @@ def main() -> int:
                 "source_adapter": row.get("source_adapter", ""),
             })
 
-        status["live_matches"] = len(scored_rows)
+        reconciled_rows, status = reconcile_company_snapshot(
+            cname,
+            scored_rows,
+            status,
+            prior_by_co.get(cname, []),
+            prior_last_ok.get(cname) or prior_updated,
+            now_iso,
+            cfg,
+        )
         portal_statuses.append(status)
-        all_jobs.extend(scored_rows)
+        all_jobs.extend(reconciled_rows)
         logger.info(
-            "  -> %-26s | status=%-14s | raw=%3d | live_matches=%2d %s",
+            "  -> %-26s | status=%-14s | raw=%3d | fresh=%2d | cached=%2d %s",
             cname,
             status["status"],
             status.get("raw_listings", 0),
-            len(scored_rows),
-            f"| {status['note'][:80]}" if status.get("note") else "",
+            status.get("live_matches", 0),
+            status.get("preserved_stale_count", 0),
+            f"| {status['note'][:90]}" if status.get("note") else "",
         )
 
     # Deduplicate by (company, normalized_title, location) and sort by Match Score desc, then newest
@@ -229,20 +357,28 @@ def main() -> int:
         item = {k: v for k, v in j.items() if k != "description"}
         pwa_jobs.append(item)
 
-    now_iso = datetime.now(timezone.utc).isoformat()
+    # Global Empty-Feed Guard: never overwrite a populated feed with 0 total jobs
+    if len(pwa_jobs) == 0 and prior_total_jobs > 0:
+        logger.error(
+            "ABORT: Global empty-feed guard triggered (0 live+cached jobs vs %d in prior %s). "
+            "Refusing to overwrite active_jobs.json.",
+            prior_total_jobs,
+            json_path,
+        )
+        return 1
+
     counts_by_company = Counter(j["company"] for j in pwa_jobs)
     counts_by_side = Counter(j["side"] for j in pwa_jobs)
+    stale_count = sum(1 for j in pwa_jobs if j.get("stale"))
 
-    docs_data_dir = ROOT / "docs" / "data"
-    out_dir = ROOT / "outputs"
     docs_data_dir.mkdir(parents=True, exist_ok=True)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    json_path = docs_data_dir / "active_jobs.json"
     payload = {
         "last_updated": now_iso,
         "profile_source": profile_source,
         "total_active_jobs": len(pwa_jobs),
+        "stale_jobs_count": stale_count,
         "publisher_count": counts_by_side.get("Client Publisher", 0),
         "vendor_count": counts_by_side.get("Vendor", 0),
         "counts_by_company": dict(sorted(counts_by_company.items())),
@@ -260,6 +396,9 @@ def main() -> int:
                 "portal_url": s["portal_url"],
                 "raw_listings": s.get("raw_listings", 0),
                 "live_matches": s.get("live_matches", 0),
+                "preserved_stale_count": s.get("preserved_stale_count", 0),
+                "fallback_used": bool(s.get("fallback_used", False)),
+                "last_successful_fetch": s.get("last_successful_fetch"),
                 "note": s.get("note", ""),
             }
             for s in portal_statuses
@@ -272,7 +411,8 @@ def main() -> int:
     csv_fields = [
         "company", "side", "tier", "title", "location", "city_bucket", "work_mode",
         "posted_date", "posted_age", "match_score", "functional_score",
-        "candidate_overlap_pct", "top_matched_keywords", "missing_keywords", "apply_url",
+        "candidate_overlap_pct", "stale", "last_successful_fetch",
+        "top_matched_keywords", "missing_keywords", "apply_url",
     ]
     with csv_path.open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=csv_fields)
@@ -287,16 +427,21 @@ def main() -> int:
     print("SCRIPT 2 COMPLETE — LIVE ACTIVE JOBS SUMMARY")
     print("=" * 72)
     print(f"Total active matching jobs : {len(pwa_jobs)} "
-          f"(Client Publishers: {payload['publisher_count']} | Vendors: {payload['vendor_count']})")
+          f"(Client Publishers: {payload['publisher_count']} | Vendors: {payload['vendor_count']} | Cached/Stale: {stale_count})")
     print(f"Scoring source             : {profile_source}")
     print("-" * 72)
     print("Per-Company Breakdown:")
     for s in portal_statuses:
-        print(f"  • {s['company']:<26} | {s['status']:<14} | raw={s.get('raw_listings', 0):3d} | matched={s.get('live_matches', 0):2d}")
+        fb = " [FALLBACK]" if s.get("fallback_used") else ""
+        print(
+            f"  • {s['company']:<26} | {s['status']:<14} | raw={s.get('raw_listings', 0):3d} "
+            f"| fresh={s.get('live_matches', 0):2d} | cached={s.get('preserved_stale_count', 0):2d}{fb}"
+        )
     print("-" * 72)
     print("Top 10 Matches:")
     for i, j in enumerate(pwa_jobs[:10], 1):
-        print(f"  {i:2d}. [{j['match_score']:2d}%] {j['company']} — {j['title']} ({j['city_bucket']} | {j['posted_age']})")
+        tag = " [CACHED]" if j.get("stale") else ""
+        print(f"  {i:2d}. [{j['match_score']:2d}%] {j['company']} — {j['title']} ({j['city_bucket']} | {j['posted_age']}){tag}")
     print("-" * 72)
     print(f"Generated Outputs:\n  - {json_path}\n  - {csv_path}")
     print("=" * 72 + "\n")

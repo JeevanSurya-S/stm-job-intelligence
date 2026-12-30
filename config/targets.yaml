@@ -341,6 +341,12 @@ operational_role_boost_phrases:
   - "journal administrator"
   - "journal administration"
   - "production coordinator"
+  - "content operations"
+  - "typesetting"
+  - "copyediting"
+  - "copy editing"
+  - "jats"
+  - "xml"
 
 # Exclude PhD/MD scientific editorial roles (e.g., Nature, Lancet, Cell Press, Cureus, research disciplines)
 scientific_editor_exclusion:
@@ -599,3 +605,9 @@ negative_title_patterns:
   - "\\bai engineer\\w*\\b"
   - "\\bproduct analyst\\b"
   - "\\bdata scientist\\b"
+  - "\\bdemand generation\\b"
+  - "\\bbrand manager\\b"
+  - "\\bgrowth manager\\b"
+  - "\\bcampaign manager\\b"
+  - "\\bcontent marketing\\b"
+  - "\\bdigital marketing\\b"

@@ -49,7 +49,7 @@ jobs:
           restore-keys: |
             jobs-cache-
 
-      - name: Run active jobs scraper (Script 2)
+      - name: Run active jobs scraper (Script 2 — uses fallback_candidate_profile from targets.yaml)
         run: |
           mkdir -p data/cache
           find data/cache -type f -mtime +7 -delete
@@ -64,10 +64,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/active_jobs.json outputs/active_jobs.csv
-          if git diff --cached --quiet; then
-            echo "No changes in active_jobs.json or active_jobs.csv — skipping commit."
+          if git diff --quiet docs/data/active_jobs.json && git diff --quiet outputs/active_jobs.csv; then
+            echo "No changes in docs/data/active_jobs.json or outputs/active_jobs.csv — skipping commit."
           else
+            git add docs/data/active_jobs.json outputs/active_jobs.csv
             git commit -m "chore(jobs): refresh active STM openings [skip ci]"
             git push
           fi

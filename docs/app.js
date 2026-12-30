@@ -143,10 +143,18 @@
     return `${job.company}|${job.title}|${job.location}|${job.apply_url}`;
   }
 
+  function formatShortDate(iso) {
+    if (!iso) return "";
+    const dt = new Date(iso);
+    if (Number.isNaN(dt.getTime())) return "";
+    return new Intl.DateTimeFormat(undefined, { day: "2-digit", month: "short" }).format(dt);
+  }
+
   function buildJobCard(job) {
     const id = jobId(job);
     const article = makeEl("article", "job-card");
     article.dataset.jobId = id;
+    if (job.stale) article.dataset.stale = "true";
 
     // Header
     const header = makeEl("header", "card-header");
@@ -161,6 +169,18 @@
     badges.append(sideBadge);
     if (job.work_mode && job.work_mode !== "Unspecified" && job.work_mode !== "Onsite/Unspecified") {
       badges.append(makeEl("span", "badge badge-mode", job.work_mode));
+    }
+    if (job.stale) {
+      const shortDate = formatShortDate(job.last_successful_fetch);
+      const cachedBadge = makeEl(
+        "span",
+        "badge badge-cached",
+        shortDate ? `Cached · ${shortDate}` : "Cached"
+      );
+      cachedBadge.title = job.last_successful_fetch
+        ? `Preserved from last successful fetch (${job.last_successful_fetch})`
+        : "Preserved from prior snapshot while portal was rate-limited";
+      badges.append(cachedBadge);
     }
     titleGroup.append(badges);
 
@@ -415,13 +435,32 @@
       const row = makeEl("div", "portal-row");
       const left = makeEl("div");
       left.append(makeEl("p", "portal-name", ps.company));
-      left.append(makeEl("p", "subtitle", `${ps.side} · ${ps.adapter} · raw: ${ps.raw_listings ?? 0} · matched: ${ps.live_matches ?? 0}`));
+      const parts = [
+        ps.side,
+        ps.adapter,
+        `raw: ${ps.raw_listings ?? 0}`,
+        `matched: ${ps.live_matches ?? 0}`,
+      ];
+      if (ps.preserved_stale_count) {
+        parts.push(`cached: ${ps.preserved_stale_count}`);
+      }
+      if (ps.last_successful_fetch) {
+        parts.push(`last ok: ${formatShortDate(ps.last_successful_fetch)}`);
+      }
+      left.append(makeEl("p", "subtitle", parts.join(" · ")));
 
       const st = String(ps.status || "unknown");
+      const badgeLabel = ps.fallback_used
+        ? `${st.replace(/_/g, " ").toUpperCase()} · CACHED`
+        : st.replace(/_/g, " ").toUpperCase();
       const statusBadge = makeEl(
         "span",
-        st === "ok" ? "portal-status portal-ok" : st === "blocked" ? "portal-status portal-blocked" : "portal-status portal-neutral",
-        st.replace(/_/g, " ").toUpperCase()
+        st === "ok"
+          ? "portal-status portal-ok"
+          : (st === "blocked" || st === "http_429" || st === "partial" || ps.fallback_used)
+            ? "portal-status portal-blocked"
+            : "portal-status portal-neutral",
+        badgeLabel
       );
       row.append(left, statusBadge);
       if (ps.note) {

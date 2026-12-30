@@ -123,12 +123,15 @@ def scrape_workday_cxs(
                     break
     except BlockedPortalError as exc:
         if not seen_paths:
-            status_info["status"] = "blocked"
+            status_info["status"] = "http_429" if "429" in str(exc) else "blocked"
             status_info["note"] = str(exc)
             return [], status_info
         status_info["note"] = f"Partial fetch before stop: {exc}"
         if "429" in str(exc):
             list_rate_limited = True
+            status_info["status"] = "http_429"
+        else:
+            status_info["status"] = "partial"
 
     status_info["raw_listings"] = len(seen_paths)
     if list_rate_limited:
