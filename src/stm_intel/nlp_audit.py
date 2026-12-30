@@ -500,7 +500,7 @@ def generate_copy_paste_pack(
     els_missing_terms = [m["term"] for m in resume_audit["elsevier_top_missing"][:15]]
 
     li_headline = _fit_chars(
-        "Journal Manager & Publishing Operations | 5+ Yrs STM & Scholarly Publishing | 35+ Elsevier Journals · 1,000+ MS/Mo | Elsevier PTS, Proof Central, Open Access, Metadata QA & SLA | Stakeholder Management",
+        "Journal Administration & Publishing Operations | 5+ Yrs STM & Scholarly Publishing | 35+ Elsevier Journals · 1,000+ MS/Mo | Elsevier PTS, Proof Central, Open Access, Metadata QA & SLA | Stakeholder Management",
         220,
     )
     li_headline_alt = _fit_chars(
@@ -713,11 +713,6 @@ def generate_copy_paste_pack(
         "Long Service Award (5 Years, Dec 2026) | Star Performer Award (#1 Associate, May 2023)",
         "MBA, Business Administration (Pursuing, 2026–2028) & BCA, Computer Science —",
         "Madurai Kamaraj University",
-        "",
-        "OPEN TO",
-        "Journal Manager, Publishing Operations, Editorial Coordinator, and Production Editor",
-        "roles (Remote, Hybrid, or Onsite — Chennai / India) where deep production-side",
-        "mastery strengthens publisher-side ownership.",
         "",
         "Portfolio: https://jeevansurya-s.github.io",
         "",

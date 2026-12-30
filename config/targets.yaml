@@ -1,6 +1,10 @@
 settings:
   min_delay_seconds: 2.0
   cache_ttl_hours: 12
+  # Job descriptions rarely change; reuse them so fewer requests hit rate limits
+  detail_cache_ttl_hours: 168
+  # Pause after a detail page stays rate-limited, before trying the next one
+  rate_limit_cooldown_seconds: 120
   request_timeout_seconds: 20
   # How many full JD pages per portal to fetch in script1 (corpus building)
   max_jd_fetches_per_company: 35

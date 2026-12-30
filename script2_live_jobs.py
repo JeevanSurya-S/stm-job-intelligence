@@ -51,6 +51,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--config", default=str(ROOT / "config" / "targets.yaml"))
     parser.add_argument("--resume", default=str(ROOT / "inputs" / "my_profiles" / "resume.pdf"))
     parser.add_argument("--no-cache", action="store_true", help="Force fresh network requests.")
+    parser.add_argument("--listing-ttl-hours", type=float, default=None, help="Cache lifetime for listing pages.")
     parser.add_argument("--max-jd-per-company", type=int, default=None)
     parser.add_argument("--min-match-score", type=int, default=18, help="Drop ultra-low-relevance noise.")
     return parser.parse_args()
@@ -123,7 +124,10 @@ def main() -> int:
     client = CachedRateLimitedClient(
         cache_dir=ROOT / "data" / "cache",
         min_delay_seconds=max(2.0, float(settings.get("min_delay_seconds", 2.0))),
-        cache_ttl_hours=float(settings.get("cache_ttl_hours", 12)),
+        cache_ttl_hours=(
+            args.listing_ttl_hours if args.listing_ttl_hours is not None
+            else float(settings.get("cache_ttl_hours", 12))
+        ),
         timeout=int(settings.get("request_timeout_seconds", 20)),
         use_cache=not args.no_cache,
     )

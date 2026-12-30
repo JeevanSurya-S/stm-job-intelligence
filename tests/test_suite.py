@@ -262,3 +262,28 @@ def test_copy_paste_pack_isolates_unverified_terms() -> None:
     for bad_term in ["commissioning", "editorial board", "peer review"]:
         assert bad_term not in copy_low, f"Unverified term leaked into copy-paste section: {bad_term}"
         assert bad_term in dna_low, f"Unverified term missing from DO NOT ADD section: {bad_term}"
+
+
+def test_workday_keeps_going_after_one_rate_limited_detail(monkeypatch) -> None:
+    from stm_intel import scrapers
+    from stm_intel.http_client import BlockedPortalError
+
+    monkeypatch.setattr(scrapers.time, "sleep", lambda _s: None)
+    postings = [
+        {"externalPath": f"/job/{i}", "title": "Journal Manager", "locationsText": "Chennai, India"}
+        for i in range(3)
+    ]
+
+    class FakeClient:
+        def post_json(self, *_a, **_k):
+            return {"jobPostings": postings, "total": len(postings)}
+
+        def get_json(self, url, **_k):
+            if url.endswith("/job/0"):
+                raise BlockedPortalError(f"HTTP 429 rate limited at {url}")
+            return {"jobPostingInfo": {"title": "Journal Manager", "location": "Chennai, India"}}
+
+    company = next(c for c in CFG["companies"] if c["name"] == "Wiley")
+    jobs, status = scrapers.scrape_workday_cxs(company, FakeClient(), CFG)
+    assert len(jobs) == 2
+    assert status["status"] == "partial"

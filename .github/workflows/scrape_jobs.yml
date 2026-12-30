@@ -9,7 +9,7 @@ on:
       bypass_cache:
         description: "Force fresh network requests (--no-cache)"
         required: false
-        default: "true"
+        default: "false"
         type: choice
         options:
           - "true"
@@ -18,10 +18,15 @@ on:
 permissions:
   contents: write
 
+# One scrape at a time, so runs never double the request rate
+concurrency:
+  group: scrape-jobs
+  cancel-in-progress: false
+
 jobs:
   scrape-and-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
 
     steps:
       - name: Check out repository
@@ -36,12 +41,23 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Restore cached job descriptions
+        uses: actions/cache@v6
+        with:
+          path: data/cache
+          key: jobs-cache-${{ github.run_id }}
+          restore-keys: |
+            jobs-cache-
+
       - name: Run active jobs scraper (Script 2)
         run: |
-          if [ "${{ github.event.inputs.bypass_cache }}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then
+          mkdir -p data/cache
+          find data/cache -type f -mtime +7 -delete
+          if [ "${{ github.event.inputs.bypass_cache }}" = "true" ]; then
             python script2_live_jobs.py --no-cache
           else
-            python script2_live_jobs.py
+            # Listings are refetched; job descriptions are reused for up to 7 days
+            python script2_live_jobs.py --listing-ttl-hours 1
           fi
 
       - name: Commit updated job feed back to repository

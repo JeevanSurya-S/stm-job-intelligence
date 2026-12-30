@@ -84,13 +84,14 @@ class CachedRateLimitedClient:
         host = urlparse(url).netloc.replace(":", "_") or "unknown"
         return self.cache_dir / f"{host}_{digest[:20]}.json"
 
-    def _read_cache(self, path: Path) -> dict[str, Any] | None:
+    def _read_cache(self, path: Path, ttl_seconds: float | None = None) -> dict[str, Any] | None:
+        ttl = self.cache_ttl_seconds if ttl_seconds is None else ttl_seconds
         if not self.use_cache or not path.exists():
             return None
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
             age = time.time() - float(data.get("fetched_at", 0))
-            if self.cache_ttl_seconds <= 0 or age <= self.cache_ttl_seconds:
+            if ttl <= 0 or age <= ttl:
                 self.cache_hits += 1
                 return data
         except (OSError, ValueError, TypeError):
@@ -120,17 +121,17 @@ class CachedRateLimitedClient:
     def _rate_bucket(self, url: str) -> tuple[str, float]:
         host = urlparse(url).netloc.lower()
         if host == "wiley.wd1.myworkdayjobs.com":
-            return "myworkdayjobs.com", max(self.min_delay_seconds, 8.0)
+            return "myworkdayjobs.com", max(self.min_delay_seconds, 25.0)
         if host.endswith("myworkdayjobs.com"):
-            return "myworkdayjobs.com", max(self.min_delay_seconds, 5.0)
+            return "myworkdayjobs.com", max(self.min_delay_seconds, 8.0)
         return host, self.min_delay_seconds
 
     def _retry_schedule(self, url: str) -> list[float]:
         host = urlparse(url).netloc.lower()
         if host == "wiley.wd1.myworkdayjobs.com":
-            return [15.0, 25.0, 35.0]
+            return [30.0, 60.0, 90.0]
         if host.endswith("myworkdayjobs.com"):
-            return [12.0, 20.0]
+            return [30.0, 60.0]
         return [12.0]
 
     def _respect_rate_limit(self, url: str) -> None:
@@ -152,10 +153,11 @@ class CachedRateLimitedClient:
         extra_headers: dict[str, str] | None = None,
         allow_status: tuple[int, ...] = (200,),
         cache: bool = True,
+        ttl_hours: float | None = None,
     ) -> tuple[int, str, str]:
         cache_path = self._cache_key(method, url, json_body)
         if cache:
-            cached = self._read_cache(cache_path)
+            cached = self._read_cache(cache_path, None if ttl_hours is None else ttl_hours * 3600.0)
             if cached is not None:
                 status = int(cached["status_code"])
                 text = str(cached["text"])
@@ -190,7 +192,7 @@ class CachedRateLimitedClient:
                 default_wait = backoffs[attempt]
                 retry_hdr = resp.headers.get("Retry-After", "")
                 try:
-                    wait_s = min(45.0, max(default_wait, float(retry_hdr)))
+                    wait_s = min(180.0, max(default_wait, float(retry_hdr)))
                 except ValueError:
                     wait_s = default_wait
                 logger.info(
@@ -258,9 +260,10 @@ class CachedRateLimitedClient:
         *,
         extra_headers: dict[str, str] | None = None,
         cache: bool = True,
+        ttl_hours: float | None = None,
     ) -> dict[str, Any]:
         headers = {"Accept": "application/json", **(extra_headers or {})}
-        _, text, _ = self.request("GET", url, extra_headers=headers, cache=cache)
+        _, text, _ = self.request("GET", url, extra_headers=headers, cache=cache, ttl_hours=ttl_hours)
         try:
             return json.loads(text)
         except ValueError as exc:

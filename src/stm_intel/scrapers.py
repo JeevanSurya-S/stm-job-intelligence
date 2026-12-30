@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import logging
 import re
+import time
 import xml.etree.ElementTree as ET
 from typing import Any
 from urllib.parse import urljoin
@@ -171,17 +172,32 @@ def scrape_workday_cxs(
 
     jobs: list[dict[str, Any]] = []
     fetched = 0
+    consecutive_429 = 0
+    skipped_429 = 0
+    settings = cfg.get("settings", {})
+    detail_ttl = float(settings.get("detail_cache_ttl_hours", 168))
+    cooldown = float(settings.get("rate_limit_cooldown_seconds", 120))
     for _, p in candidates:
         if fetched >= max_jd_fetches:
             break
         ext_path = p["externalPath"]
         det_url = f"{detail_base}{ext_path}"
         try:
-            det = client.get_json(det_url, extra_headers={"Referer": referer})
+            det = client.get_json(det_url, extra_headers={"Referer": referer}, ttl_hours=detail_ttl)
         except BlockedPortalError as exc:
             logger.warning("[%s] Detail fetch skipped (%s): %s", company["name"], ext_path, exc)
-            status_info["note"] = (status_info["note"] + "; " if status_info["note"] else "") + str(exc)
-            break
+            if "429" not in str(exc):
+                # A WAF/CAPTCHA/TLS block is a refusal: stop asking this portal.
+                status_info["note"] = str(exc)
+                status_info["status"] = "partial"
+                break
+            skipped_429 += 1
+            consecutive_429 += 1
+            if consecutive_429 >= 2:
+                break
+            time.sleep(cooldown)
+            continue
+        consecutive_429 = 0
 
         fetched += 1
         info = det.get("jobPostingInfo") or {}
@@ -226,6 +242,11 @@ def scrape_workday_cxs(
         )
         jobs.append(job)
 
+    if skipped_429:
+        status_info["status"] = "partial"
+        status_info["note"] = (
+            f"HTTP 429 rate limit: read {fetched} of {len(candidates)} candidate job descriptions this run"
+        )
     status_info["details_fetched"] = fetched
     status_info["matched_after_filter"] = len(jobs)
     return jobs, status_info

@@ -168,8 +168,17 @@ def main() -> int:
         )
 
     if not audits:
-        logger.error("No PDFs found in %s (expected linkedin_profile.pdf, naukri_profile.pdf, resume.pdf).", profiles_dir)
-        return 1
+        # The copy-paste pack is still useful without PDFs, but no gap audit can be claimed.
+        logger.warning("No PDFs found in %s; writing the copy-paste pack only (no coverage scores or gap list).", profiles_dir)
+        empty = {"doc_key": "resume", "missing_high_priority": [], "elsevier_top_missing": []}
+        txt_path = out_dir / "profile_optimization_copy_paste.txt"
+        txt_path.write_text(
+            "NOTE: No profile PDFs were available for this run, so the gap list below is empty.\n\n"
+            + generate_copy_paste_pack(keyword_dict, [empty]),
+            encoding="utf-8",
+        )
+        print(f"PDF audit NOT run. Copy-paste pack: {txt_path}")
+        return 2
 
     # Optional note if portfolio_page.pdf exists
     portfolio_pdf = profiles_dir / "portfolio_page.pdf"
