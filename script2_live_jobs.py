@@ -60,7 +60,11 @@ def parse_args() -> argparse.Namespace:
 def load_candidate_context(resume_path: Path, cfg: dict[str, Any]) -> tuple[list[str], str, str]:
     """Load candidate terms from resume.pdf when available, else sanitized YAML baseline."""
     fallback = cfg.get("fallback_candidate_profile", {})
-    base_skills = [str(s).lower() for s in fallback.get("skills", [])]
+    raw_terms = [
+        *(str(s).lower() for s in fallback.get("skills", [])),
+        *(str(s).lower() for s in fallback.get("verified_systems", [])),
+    ]
+    base_skills = list(dict.fromkeys(raw_terms))
     if resume_path.exists():
         try:
             parsed = extract_pdf_text(resume_path)

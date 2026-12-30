@@ -288,12 +288,77 @@ def score_job_against_candidate(
 
     # Blend functional relevance (45%) + candidate overlap (30%) + company priority boost (up to 15 pts)
     # + operational publishing role bonus (+18 pts) - residual scientific editor penalty (-35 pts)
+    # - pure pre-acceptance penalty (-22 pts)
     title_norm = normalize_text(title)
     desc_norm = normalize_text(desc)
     ops_phrases = [p.lower() for p in (cfg.get("operational_role_boost_phrases") or [])]
     ops_boost = 18.0 if any(phrase_present(p, title_norm) for p in ops_phrases) else (
-        8.0 if any(phrase_present(p, desc_norm) for p in ops_phrases[:8]) else 0.0
+        8.0 if any(phrase_present(p, desc_norm) for p in ops_phrases[:10]) else 0.0
     )
+
+    pre_acceptance_markers = (
+        "scholarone",
+        "editorial manager",
+        "commissioning",
+        "editorial board",
+        "peer review coordinator",
+        "peer review associate",
+        "peer review",
+    )
+    post_acceptance_markers = (
+        "elsevier pts",
+        "production tracking system",
+        "proof central",
+        "ew site",
+        "journal style sheets",
+        "journal style",
+        "jss",
+        "xml",
+        "jats",
+        "metadata",
+        "sla",
+        "tat",
+        "apc",
+        "open access",
+        "embargo",
+        "release-hold",
+        "copyright",
+        "copyediting",
+        "copy editing",
+        "typesetting",
+        "pagination",
+        "qa",
+        "qc",
+        "quality assurance",
+        "quality control",
+        "production editor",
+        "production coordinator",
+        "production workflow",
+        "journal production",
+        "publishing operations",
+        "journal operations",
+        "journal administration",
+        "journal administrator",
+        "content operations",
+        "journal manager",
+    )
+    has_pre_acceptance = any(phrase_present(p, jd_norm) for p in pre_acceptance_markers)
+    post_acceptance_hits = sum(1 for p in post_acceptance_markers if phrase_present(p, jd_norm))
+    title_is_pure_pre_acceptance = any(
+        phrase_present(p, title_norm)
+        for p in ("peer review coordinator", "peer review associate", "commissioning editor", "editorial board manager")
+    ) and not any(
+        phrase_present(p, title_norm)
+        for p in ("production", "publishing operations", "journal operations", "content operations", "journal administration", "journal manager")
+    )
+
+    pre_acceptance_penalty = 0.0
+    if title_is_pure_pre_acceptance:
+        ops_boost = 0.0
+        pre_acceptance_penalty = 22.0 if post_acceptance_hits < 3 else 8.0
+    elif has_pre_acceptance and post_acceptance_hits < 2:
+        ops_boost = 0.0
+        pre_acceptance_penalty = 22.0
 
     sci_cfg = cfg.get("scientific_editor_exclusion") or {}
     sci_penalty = 0.0
@@ -302,7 +367,14 @@ def score_job_against_candidate(
             sci_penalty = float(sci_cfg.get("penalty_points", 35.0))
 
     priority_bonus = 15.0 if company_weight >= 1.4 else (10.0 if company_weight >= 1.2 else (7.0 if company_weight >= 1.1 else 4.0))
-    total = (func_score * 0.45) + (overlap_ratio * 100.0 * 0.30) + priority_bonus + ops_boost - sci_penalty
+    total = (
+        (func_score * 0.45)
+        + (overlap_ratio * 100.0 * 0.30)
+        + priority_bonus
+        + ops_boost
+        - sci_penalty
+        - pre_acceptance_penalty
+    )
     final_score = int(round(max(0.0, min(100.0, total))))
 
     # Preserve readable capitalization for display keywords
@@ -312,6 +384,7 @@ def score_job_against_candidate(
         "candidate_overlap_pct": round(overlap_ratio * 100.0, 1),
         "operational_boost": ops_boost,
         "scientific_penalty": sci_penalty,
+        "pre_acceptance_penalty": pre_acceptance_penalty,
         "top_matched_keywords": sorted(matched_display, key=lambda x: (-len(x), x))[:12],
         "missing_keywords": sorted(missing_display, key=lambda x: (-len(x), x))[:10],
         "stm_signals_count": len(stm_signals),

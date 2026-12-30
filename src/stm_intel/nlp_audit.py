@@ -620,9 +620,15 @@ def generate_copy_paste_pack(
         "Microsoft Excel",
     ]
 
-    # Build strict UNVERIFIED list (always keeping commissioning, editorial board, peer review isolated here)
+    # Build strict UNVERIFIED list (always keeping all 5 pre-acceptance/external-tool terms isolated here)
     unverified_set = {t.lower() for t in UNVERIFIED_PREACCEPTANCE_TERMS}
-    verify_candidates = ["commissioning", "editorial board", "peer review"]
+    verify_candidates = [
+        "peer review",
+        "scholarone",
+        "editorial manager",
+        "commissioning",
+        "editorial board",
+    ]
     for t in els_missing_terms + top_missing_terms:
         tl = t.lower()
         if tl in unverified_set and tl not in verify_candidates:

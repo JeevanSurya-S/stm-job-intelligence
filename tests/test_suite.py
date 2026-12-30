@@ -31,6 +31,8 @@ def test_negative_filters_exclude_non_stm_roles() -> None:
     assert is_excluded_role("Trainee - Operations - Fresher", "STM journal workflow", CFG)
     assert is_excluded_role("Accounts Payable Executive", "Invoice processing", CFG)
     assert is_excluded_role("Medical Writer", "Clinical study reports", CFG)
+    assert is_excluded_role("Quality Test Engineer III", "QA quality assurance testing", CFG)
+    assert is_excluded_role("Product manager II", "Identity and access software products", CFG)
     # Allowed exception: medical writer explicitly in journal operations
     assert is_excluded_role("Medical Writer - Journal Operations", "Runs peer review and journal operations", CFG) is None
     # Legitimate STM roles pass
@@ -258,8 +260,14 @@ def test_copy_paste_pack_isolates_unverified_terms() -> None:
     ]:
         assert ok_term in copy_low, f"Missing defendable term in copy-paste section: {ok_term}"
 
-    # Pre-acceptance/academic terms strictly excluded from copy-paste blocks & listed in DO NOT ADD
-    for bad_term in ["commissioning", "editorial board", "peer review"]:
+    # Pre-acceptance/academic/external-tool terms strictly excluded from copy-paste blocks & listed in DO NOT ADD
+    for bad_term in [
+        "peer review",
+        "scholarone",
+        "editorial manager",
+        "commissioning",
+        "editorial board",
+    ]:
         assert bad_term not in copy_low, f"Unverified term leaked into copy-paste section: {bad_term}"
         assert bad_term in dna_low, f"Unverified term missing from DO NOT ADD section: {bad_term}"
 
@@ -395,3 +403,118 @@ def test_scripts_strictly_decoupled_and_marketing_excluded() -> None:
     assert "script2_live_jobs" not in imported_names(ROOT / "script1_profile_audit.py")
     assert "script1_profile_audit" not in imported_names(ROOT / "script2_live_jobs.py")
     assert is_excluded_role("Demand Generation Manager, AI & DA", "Research journals marketing", CFG)
+
+
+def test_post_acceptance_ops_outrank_pure_pre_acceptance_roles() -> None:
+    cand_text = (
+        "senior associate journal administration publishing operations journal operations "
+        "production editor production coordinator editorial coordinator content operations "
+        "elsevier pts production tracking system ew site proof central xml order generation "
+        "journal style sheets jss metadata sla tat apc open access embargo release-hold "
+        "copyright copyediting typesetting pagination qa qc"
+    )
+    cand_terms = [s.lower() for s in CFG["fallback_candidate_profile"]["skills"]]
+
+    pure_pre_peer_review = score_job_against_candidate(
+        {
+            "company": "Elsevier",
+            "company_weight": 1.5,
+            "title": "Peer Review Coordinator",
+            "description": "Manage peer review workflows in ScholarOne and Editorial Manager, "
+            "support commissioning editors and editorial board management.",
+        },
+        cand_terms,
+        cand_text,
+        CFG,
+    )
+    pure_pre_editorial_coord = score_job_against_candidate(
+        {
+            "company": "Elsevier",
+            "company_weight": 1.5,
+            "title": "Editorial Coordinator",
+            "description": "Coordinate ScholarOne, Editorial Manager, commissioning, and editorial board management.",
+        },
+        cand_terms,
+        cand_text,
+        CFG,
+    )
+    hybrid_peer_review = score_job_against_candidate(
+        {
+            "company": "Elsevier",
+            "company_weight": 1.5,
+            "title": "Peer Review Coordinator",
+            "description": "Coordinate peer review alongside Elsevier PTS, SLA, metadata, open access, and XML.",
+        },
+        cand_terms,
+        cand_text,
+        CFG,
+    )
+
+    assert pure_pre_peer_review["operational_boost"] == 0.0
+    assert pure_pre_peer_review["pre_acceptance_penalty"] >= 20.0
+    assert pure_pre_editorial_coord["operational_boost"] == 0.0
+    assert pure_pre_editorial_coord["pre_acceptance_penalty"] >= 20.0
+    assert hybrid_peer_review["operational_boost"] == 0.0
+
+    for ops_title in [
+        "Journal Manager",
+        "Publishing Operations Manager",
+        "Journal Operations Specialist",
+        "Production Editor",
+        "Production Coordinator",
+        "Editorial Coordinator",
+        "Content Operations Specialist",
+        "Journal Administration Lead",
+    ]:
+        ops_res = score_job_against_candidate(
+            {
+                "company": "Elsevier",
+                "company_weight": 1.5,
+                "title": ops_title,
+                "description": "Manage Elsevier PTS, Proof Central, JSS, XML, JATS, metadata, SLA, TAT, "
+                "APC, open access, embargo, copyright, copyediting, typesetting, pagination, and QA/QC.",
+            },
+            cand_terms,
+            cand_text,
+            CFG,
+        )
+        assert ops_res["pre_acceptance_penalty"] == 0.0, f"Unexpected pre-acceptance penalty on {ops_title}"
+        assert ops_res["operational_boost"] == 18.0, f"Missing ops boost on {ops_title}"
+        assert ops_res["match_score"] > pure_pre_peer_review["match_score"], ops_title
+        assert ops_res["match_score"] > pure_pre_editorial_coord["match_score"], ops_title
+        assert ops_res["match_score"] > hybrid_peer_review["match_score"], ops_title
+
+
+def test_fallback_candidate_profile_locked_facts_and_zero_pii() -> None:
+    import json
+    import re
+
+    fb = CFG["fallback_candidate_profile"]
+    assert fb["current_title"] == "Senior Associate - Journal Administration"
+    assert fb["employer"] == "TNQTech"
+    assert fb["experience_years"] == 5
+    assert fb["notice_period"] == "2 months"
+    assert "Peer Review Coordinator" not in fb["target_roles"]
+    assert any("BCA" in e for e in fb["education"])
+    assert any("MBA" in e for e in fb["education"])
+    assert "35+" in fb["verified_metrics"]["journals_managed"]
+    assert "1,000+" in fb["verified_metrics"]["monthly_throughput"]
+    assert "60-minute" in fb["verified_metrics"]["closed_task_turnaround"]
+    for sys_name in ["Elsevier PTS", "Proof Central", "JSS", "XML Order Generation"]:
+        assert sys_name in fb["verified_systems"]
+
+    # Ensure zero PII (phone numbers, personal emails, WhatsApp links) in targets.yaml
+    raw_yaml = (ROOT / "config" / "targets.yaml").read_text(encoding="utf-8")
+    assert not re.search(r"\bwa\.me\b", raw_yaml, flags=re.I)
+    assert not re.search(r"[\w.+-]+@(?:gmail|icloud|yahoo|outlook|hotmail)\.\w+", raw_yaml, flags=re.I)
+    phone_hits = [
+        m.group(0)
+        for m in re.finditer(r"(?:\+\d{1,3}[\s\-]?)?(?:\(\d{2,5}\)[\s\-]?)?\d{3,5}(?:[\s\-]?\d{3,5}){1,2}", raw_yaml)
+        if 10 <= sum(c.isdigit() for c in m.group(0)) <= 13
+    ]
+    assert not phone_hits, f"Unexpected phone-like digits in targets.yaml: {phone_hits}"
+    # Also ensure fallback JSON serialization doesn't leak email or phone
+    fb_str = json.dumps(fb)
+    assert "@" not in fb_str
+    assert not re.search(r"\d{10,}", fb_str)
+

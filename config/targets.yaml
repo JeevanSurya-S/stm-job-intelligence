@@ -17,21 +17,17 @@ target_locations:
   country: "India"
   cities:
     - "Chennai"
-    - "Puducherry"
-    - "Pondicherry"
-    - "Madurai"
     - "Bengaluru"
     - "Bangalore"
     - "Pune"
-    - "Noida"
+    - "Delhi/NCR"
+    - "Delhi"
+    - "New Delhi"
     - "Gurugram"
     - "Gurgaon"
-    - "Hyderabad"
-    - "Mumbai"
-    - "New Delhi"
-    - "Delhi"
-    - "Delhi/NCR"
-    - "Coimbatore"
+    - "Puducherry"
+    - "Pondicherry"
+    - "Madurai"
   work_modes:
     - "Remote"
     - "Hybrid"
@@ -40,65 +36,105 @@ target_locations:
   # Also keep global/UK/US remote STM publisher roles if explicitly remote? False keeps strictly India target.
   include_global_corpus_for_script1: true
 
-# Sanitized baseline candidate profile (NO phone, email, or personal identifiers).
+# Sanitized baseline candidate profile (NO phone, email, WhatsApp, or personal identifiers).
 # Used ONLY as fallback in CI/GitHub Actions when inputs/my_profiles/resume.pdf is absent.
 fallback_candidate_profile:
   experience_years: 5
-  current_title: "Senior Associate – Journal Administration"
+  current_title: "Senior Associate - Journal Administration"
+  employer: "TNQTech"
+  tenure: "Sep 2021–Present"
+  notice_period: "2 months"
   current_side: "Vendor"
+  education:
+    - "BCA (Computer Science)"
+    - "MBA (Business Administration, pursuing 2026–2028)"
+  verified_metrics:
+    journals_managed: "35+ Elsevier STM journals"
+    daily_throughput: "50+ manuscripts/day"
+    monthly_throughput: "1,000+ monthly"
+    sla_window: "1–2 day SLAs"
+    metadata_fields_audited: "35–40 metadata/structural fields per manuscript"
+    closed_task_turnaround: "60-minute turnaround on post-completion internal requests"
+    team_scope: "8-member account (25–30 person delivery unit)"
+    shift_operations: "2.5+ years UK/US night shifts (4:30 AM IST cut-offs)"
+  verified_systems:
+    - "Elsevier PTS"
+    - "Production Tracking System"
+    - "Elsevier EW Site"
+    - "EW Site"
+    - "Proof Central"
+    - "XML Order Generation"
+    - "Journal Style Sheets"
+    - "JSS"
+    - "Microsoft Excel"
+    - "Microsoft Word"
+    - "Microsoft PowerPoint"
+    - "Adobe Acrobat"
   target_roles:
     - "Journal Manager"
-    - "Publishing Operations Manager"
-    - "Journal Operations Specialist"
-    - "Journals Project Manager"
-    - "Editorial Coordinator"
+    - "Publishing Operations"
+    - "Journal Operations"
     - "Production Editor"
+    - "Production Coordinator"
+    - "Editorial Coordinator"
+    - "Content Operations"
+    - "Journal Administration"
   skills:
     - "journal administration"
     - "journal management"
     - "publishing operations"
+    - "journal operations"
+    - "editorial operations"
+    - "content operations"
     - "stm publishing"
     - "scholarly publishing"
-    - "elsevier pts"
-    - "production tracking system"
-    - "ew site"
-    - "proof central"
-    - "journal style sheets"
-    - "jss"
-    - "xml order generation"
-    - "xml workflows"
-    - "metadata validation"
-    - "metadata management"
-    - "metadata audit"
-    - "manuscript intake"
+    - "portfolio management"
     - "manuscript management"
+    - "metadata management"
+    - "metadata validation"
+    - "sla"
+    - "sla management"
+    - "tat"
+    - "turnaround time"
+    - "service level agreement"
+    - "qa"
+    - "qc"
     - "quality assurance"
     - "quality control"
-    - "sla management"
-    - "service level agreement"
     - "embargo"
     - "release-hold"
     - "license compliance"
     - "copyright compliance"
+    - "apc"
     - "apc waivers"
     - "open access"
     - "oaf"
-    - "author support"
-    - "editor query resolution"
-    - "journal manager coordination"
+    - "invoice support"
     - "stakeholder management"
+    - "author support"
+    - "editor support"
     - "escalation management"
-    - "color graphics verification"
-    - "pagination"
-    - "copyediting"
-    - "language editing"
-    - "issue mapping"
-    - "proof corrections"
-    - "post-publication"
+    - "production coordinator"
+    - "production coordination"
+    - "production editor"
     - "team leadership"
     - "mentoring"
-    - "eod status reporting"
+    - "onboarding"
+    - "login audit governance"
+    - "eod reporting"
     - "business continuity"
+    - "elsevier pts"
+    - "production tracking system"
+    - "elsevier ew site"
+    - "ew site"
+    - "proof central"
+    - "xml order generation"
+    - "xml"
+    - "journal style sheets"
+    - "jss"
+    - "copyediting"
+    - "typesetting"
+    - "pagination"
     - "microsoft excel"
     - "microsoft word"
     - "powerpoint"
@@ -265,56 +301,58 @@ companies:
 role_archetypes:
   - phrase: "journal manager"
     weight: 16
-  - phrase: "peer review coordinator"
-    weight: 16
-  - phrase: "journals project manager"
-    weight: 16
-  - phrase: "journal project manager"
-    weight: 16
-  - phrase: "editorial office manager"
-    weight: 16
-  - phrase: "editorial office"
-    weight: 16
-  - phrase: "editorial coordinator"
-    weight: 15
-  - phrase: "peer review associate"
-    weight: 14
-  - phrase: "manuscript coordinator"
-    weight: 15
-  - phrase: "production editor"
-    weight: 16
   - phrase: "publishing operations"
     weight: 16
   - phrase: "journal operations"
-    weight: 15
-  - phrase: "journal administrator"
-    weight: 15
-  - phrase: "journal administration"
-    weight: 15
+    weight: 16
+  - phrase: "production editor"
+    weight: 16
   - phrase: "production coordinator"
+    weight: 15
+  - phrase: "editorial coordinator"
+    weight: 15
+  - phrase: "content operations"
+    weight: 16
+  - phrase: "journal administration"
+    weight: 16
+  - phrase: "journal administrator"
+    weight: 16
+  - phrase: "journals project manager"
+    weight: 15
+  - phrase: "journal project manager"
+    weight: 15
+  - phrase: "editorial office manager"
+    weight: 15
+  - phrase: "editorial office"
+    weight: 14
+  - phrase: "manuscript coordinator"
     weight: 13
   - phrase: "production manager"
-    weight: 11
+    weight: 12
   - phrase: "managing editor"
-    weight: 10
+    weight: 9
   - phrase: "publishing editor"
-    weight: 9
-  - phrase: "editorial manager"
-    weight: 9
+    weight: 8
   - phrase: "editorial assistant"
     weight: 9
   - phrase: "project manager"
     weight: 5
   - phrase: "copy editor"
-    weight: 8
+    weight: 9
   - phrase: "copyeditor"
-    weight: 8
+    weight: 9
   - phrase: "language editor"
     weight: 8
   - phrase: "proofreader"
-    weight: 7
+    weight: 8
   - phrase: "content specialist"
-    weight: 5
+    weight: 6
+  - phrase: "peer review coordinator"
+    weight: 4
+  - phrase: "peer review associate"
+    weight: 4
+  - phrase: "editorial manager"
+    weight: 3
   - phrase: "associate editor"
     weight: 3
   - phrase: "senior editor"
@@ -326,22 +364,21 @@ role_archetypes:
   - phrase: "publishing"
     weight: 4
 
-# Extra score boost (+18 pts max) for operational publishing roles vs. generic editorial titles
+# Extra score boost (+18 pts max) for post-acceptance operational publishing roles
 operational_role_boost_phrases:
   - "journal manager"
-  - "journals project manager"
-  - "journal project manager"
-  - "production editor"
-  - "peer review coordinator"
-  - "editorial coordinator"
-  - "manuscript coordinator"
   - "publishing operations"
   - "journal operations"
-  - "editorial office"
-  - "journal administrator"
-  - "journal administration"
+  - "production editor"
   - "production coordinator"
+  - "editorial coordinator"
   - "content operations"
+  - "journal administration"
+  - "journal administrator"
+  - "journals project manager"
+  - "journal project manager"
+  - "manuscript coordinator"
+  - "editorial office"
   - "typesetting"
   - "copyediting"
   - "copy editing"
@@ -362,13 +399,15 @@ scientific_editor_exclusion:
     - "journals project manager"
     - "journal project manager"
     - "production editor"
-    - "peer review coordinator"
+    - "production coordinator"
     - "editorial coordinator"
     - "manuscript coordinator"
     - "publishing operations"
     - "journal operations"
+    - "content operations"
+    - "journal administration"
+    - "journal administrator"
     - "editorial office"
-    - "production coordinator"
   # Matched against title (flagships & disciplines) or description (PhD/MD/postdoc credentials & flagship brands)
   title_markers:
     - "\\bnature\\b"
@@ -419,110 +458,107 @@ scientific_editor_exclusion:
   penalty_points: 35
 
 functional_inclusion_signals:
-  - phrase: "peer review"
-    weight: 10
-  - phrase: "manuscript tracking"
-    weight: 10
-  - phrase: "manuscript"
-    weight: 6
-  - phrase: "editorial manager"
-    weight: 10
-  - phrase: "scholarone"
-    weight: 10
-  - phrase: "evise"
-    weight: 9
-  - phrase: "production tracking system"
-    weight: 9
+  # Verified post-acceptance stack & production operations (HIGH BOOST)
   - phrase: "elsevier pts"
-    weight: 10
+    weight: 14
   - phrase: "proof central"
-    weight: 9
-  - phrase: "journal production"
+    weight: 13
+  - phrase: "production tracking system"
+    weight: 12
+  - phrase: "journal style sheets"
+    weight: 12
+  - phrase: "jss"
+    weight: 12
+  - phrase: "journal style"
+    weight: 11
+  - phrase: "ew site"
     weight: 10
+  - phrase: "xml"
+    weight: 11
+  - phrase: "jats"
+    weight: 12
+  - phrase: "metadata"
+    weight: 12
+  - phrase: "sla"
+    weight: 12
+  - phrase: "tat"
+    weight: 11
+  - phrase: "apc"
+    weight: 11
+  - phrase: "article processing charge"
+    weight: 11
+  - phrase: "open access"
+    weight: 12
+  - phrase: "embargo"
+    weight: 11
+  - phrase: "release-hold"
+    weight: 10
+  - phrase: "copyright"
+    weight: 10
+  - phrase: "copyediting"
+    weight: 11
+  - phrase: "copy editing"
+    weight: 11
+  - phrase: "typesetting"
+    weight: 11
+  - phrase: "pagination"
+    weight: 11
+  - phrase: "qa"
+    weight: 10
+  - phrase: "qc"
+    weight: 10
+  - phrase: "quality assurance"
+    weight: 10
+  - phrase: "quality control"
+    weight: 10
+  - phrase: "journal production"
+    weight: 12
+  - phrase: "production workflow"
+    weight: 12
+  - phrase: "publishing workflow"
+    weight: 11
   - phrase: "stm publishing"
     weight: 10
   - phrase: "scholarly publishing"
-    weight: 9
+    weight: 10
   - phrase: "academic publishing"
     weight: 8
-  - phrase: "xml"
-    weight: 6
-  - phrase: "jats"
-    weight: 9
-  - phrase: "typesetting"
-    weight: 8
-  - phrase: "copyediting"
-    weight: 8
-  - phrase: "copy editing"
-    weight: 8
-  - phrase: "author correspondence"
-    weight: 8
-  - phrase: "reviewer"
-    weight: 7
-  - phrase: "editorial office"
-    weight: 9
-  - phrase: "editorial board"
-    weight: 7
-  - phrase: "special issue"
-    weight: 7
-  - phrase: "sla"
-    weight: 7
-  - phrase: "tat"
-    weight: 6
   - phrase: "turnaround"
-    weight: 5
-  - phrase: "issue compilation"
+    weight: 7
+  - phrase: "proofing"
+    weight: 9
+  - phrase: "galley"
     weight: 8
+  - phrase: "proofreading"
+    weight: 8
+  - phrase: "issue compilation"
+    weight: 9
   - phrase: "volume"
     weight: 4
+  - phrase: "license"
+    weight: 7
+  - phrase: "licensing"
+    weight: 8
+  - phrase: "doi"
+    weight: 8
+  - phrase: "orcid"
+    weight: 7
   - phrase: "vendor management"
     weight: 8
   - phrase: "supplier management"
     weight: 8
-  - phrase: "open access"
+  - phrase: "editorial office"
     weight: 9
-  - phrase: "apc"
-    weight: 7
-  - phrase: "article processing charge"
-    weight: 8
-  - phrase: "cope"
-    weight: 9
-  - phrase: "publication ethics"
-    weight: 9
-  - phrase: "research integrity"
-    weight: 9
-  - phrase: "proofing"
-    weight: 8
-  - phrase: "galley"
-    weight: 8
-  - phrase: "proofreading"
-    weight: 7
-  - phrase: "metadata"
-    weight: 7
-  - phrase: "doi"
-    weight: 7
-  - phrase: "orcid"
-    weight: 7
-  - phrase: "embargo"
-    weight: 7
-  - phrase: "copyright"
-    weight: 6
-  - phrase: "license"
-    weight: 5
-  - phrase: "licensing"
-    weight: 6
-  - phrase: "journal style"
-    weight: 7
-  - phrase: "pagination"
-    weight: 7
-  - phrase: "latex"
-    weight: 7
   - phrase: "editorial workflow"
-    weight: 9
-  - phrase: "publishing workflow"
-    weight: 9
-  - phrase: "production workflow"
-    weight: 9
+    weight: 7
+  - phrase: "special issue"
+    weight: 7
+  - phrase: "manuscript tracking"
+    weight: 6
+  - phrase: "manuscript"
+    weight: 6
+  - phrase: "author correspondence"
+    weight: 7
   - phrase: "journal"
     weight: 5
   - phrase: "scientific"
@@ -531,6 +567,27 @@ functional_inclusion_signals:
     weight: 4
   - phrase: "society"
     weight: 5
+  # Demoted / secondary pre-acceptance & unverified terms (do NOT boost pure pre-acceptance roles)
+  - phrase: "peer review"
+    weight: 2
+  - phrase: "editorial manager"
+    weight: 2
+  - phrase: "scholarone"
+    weight: 2
+  - phrase: "evise"
+    weight: 2
+  - phrase: "reviewer"
+    weight: 2
+  - phrase: "editorial board"
+    weight: 2
+  - phrase: "cope"
+    weight: 3
+  - phrase: "publication ethics"
+    weight: 4
+  - phrase: "research integrity"
+    weight: 4
+  - phrase: "latex"
+    weight: 3
 
 # Hard negative filters — applied to job TITLE (and strict exclusions on non-publishing functions)
 negative_title_patterns:
@@ -611,3 +668,10 @@ negative_title_patterns:
   - "\\bcampaign manager\\b"
   - "\\bcontent marketing\\b"
   - "\\bdigital marketing\\b"
+  - "\\bquality test engineer\\b"
+  - "\\btest engineer\\b"
+  - "\\bqa engineer\\b"
+  - "\\bquality engineer\\b"
+  - "\\bsdet\\b"
+  - "\\bproduct manager\\b"
+  - "\\bproduct mgr\\b"
