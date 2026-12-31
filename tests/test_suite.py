@@ -216,68 +216,6 @@ def test_scientific_editor_roles_excluded_and_operational_roles_boosted() -> Non
     assert ops_score > gen_editor_score
 
 
-def test_copy_paste_pack_isolates_unverified_terms() -> None:
-    from stm_intel.nlp_audit import generate_copy_paste_pack
-
-    fake_dict = {
-        "corpus_summary": {"total_jds": 10, "elsevier_jds": 4},
-        "ranked_master_terms": [
-            {"term": "peer review", "raw_jd_count": 6, "elsevier_jd_count": 3},
-            {"term": "commissioning", "raw_jd_count": 4, "elsevier_jd_count": 2},
-            {"term": "editorial board", "raw_jd_count": 3, "elsevier_jd_count": 1},
-        ],
-    }
-    fake_audit = {
-        "doc_key": "resume",
-        "missing_high_priority": [
-            {"term": "peer review", "bucket": "Core", "raw_jd_count": 6, "elsevier_jd_count": 3},
-            {"term": "commissioning", "bucket": "Core", "raw_jd_count": 4, "elsevier_jd_count": 2},
-            {"term": "editorial board", "bucket": "Core", "raw_jd_count": 3, "elsevier_jd_count": 1},
-            {"term": "stakeholder management", "bucket": "Core", "raw_jd_count": 5, "elsevier_jd_count": 2},
-        ],
-        "elsevier_top_missing": [
-            {"term": "peer review", "elsevier_jd_count": 3, "elsevier_percent": 75.0},
-            {"term": "commissioning", "elsevier_jd_count": 2, "elsevier_percent": 50.0},
-        ],
-    }
-    text = generate_copy_paste_pack(fake_dict, [fake_audit])
-    assert "DO NOT ADD UNLESS VERIFIED" in text
-    copy_section, do_not_add_section = text.split("DO NOT ADD UNLESS VERIFIED", 1)
-    copy_low = copy_section.lower()
-    dna_low = do_not_add_section.lower()
-
-    # All defendable operational + certified training terms present in copy-paste section
-    for ok_term in [
-        "stakeholder management",
-        "onboarding",
-        "process improvement",
-        "continuous improvement",
-        "scholarly publishing",
-        "production editor",
-        "operational excellence",
-        "journal performance",
-        "data analysis",
-        "cope",
-        "publication ethics",
-        "open science",
-        "research metrics",
-        "peer review",
-    ]:
-        assert ok_term in copy_low, f"Missing verified term in copy-paste section: {ok_term}"
-    assert "certifications & training" in copy_low
-
-    # Unverified external tools & pre-acceptance duties strictly excluded from copy-paste blocks & listed in DO NOT ADD
-    for bad_term in [
-        "scholarone",
-        "editorial manager",
-        "commissioning",
-        "editorial board",
-        "latex",
-    ]:
-        assert bad_term not in copy_low, f"Unverified term leaked into copy-paste section: {bad_term}"
-        assert bad_term in dna_low, f"Unverified term missing from DO NOT ADD section: {bad_term}"
-
-
 def test_workday_keeps_going_after_one_rate_limited_detail(monkeypatch) -> None:
     from stm_intel import scrapers
     from stm_intel.http_client import BlockedPortalError
@@ -415,7 +353,7 @@ def test_two_equal_priority_tracks_and_generic_pm_guardrail() -> None:
     from stm_intel.matching import classify_track
 
     cand_text = (
-        "senior associate journal administration publishing operations journal operations "
+        "journal administration publishing operations journal operations "
         "production editor production coordinator editorial coordinator content operations "
         "peer review editorial office scholarone editorial manager elsevier pts proof central "
         "xml jss metadata sla tat apc open access embargo copyright"
@@ -636,47 +574,6 @@ def test_notify_scrape_diffing_and_graceful_noop(tmp_path: Path, monkeypatch, ca
     assert "Notifications skipped: no secrets configured" in capsys.readouterr().out
 
 
-def test_fallback_candidate_profile_locked_facts_and_zero_pii() -> None:
-    import json
-    import re
-
-    fb = CFG["fallback_candidate_profile"]
-    assert fb["current_title"] == "Senior Associate - Journal Administration"
-    assert fb["employer"] == "TNQTech"
-    assert fb["experience_years"] == 5
-    assert fb["notice_period"] == "2 months"
-    for role in ["Journal Manager", "Editorial Project Manager", "Production Editor", "Peer Review Coordinator", "Peer Review Associate", "Peer Review Advisor"]:
-        assert role in fb["target_roles"], f"Missing target role: {role}"
-    assert any("BCA" in e for e in fb["education"])
-    assert any("MBA" in e for e in fb["education"])
-    assert "35+" in fb["verified_metrics"]["journals_managed"]
-    assert "1,000+" in fb["verified_metrics"]["monthly_throughput"]
-    assert "60-minute" in fb["verified_metrics"]["closed_task_turnaround"]
-    for sys_name in ["Elsevier PTS", "Proof Central", "JSS", "XML Order Generation"]:
-        assert sys_name in fb["verified_systems"]
-    certs = fb.get("certifications") or []
-    assert len(certs) == 3
-    certs_joined = " ".join(certs).lower()
-    for expected in ["certified peer reviewer course", "cope", "elsevier researcher academy", "clarivate web of science academy", "fundamentals of peer review", "open science", "research metrics"]:
-        assert expected in certs_joined
-    assert "http" not in certs_joined
-
-    # Ensure zero PII (phone numbers, personal emails, WhatsApp links) in targets.yaml
-    raw_yaml = (ROOT / "config" / "targets.yaml").read_text(encoding="utf-8")
-    assert not re.search(r"\bwa\.me\b", raw_yaml, flags=re.I)
-    assert not re.search(r"[\w.+-]+@(?:gmail|icloud|yahoo|outlook|hotmail)\.\w+", raw_yaml, flags=re.I)
-    phone_hits = [
-        m.group(0)
-        for m in re.finditer(r"(?:\+\d{1,3}[\s\-]?)?(?:\(\d{2,5}\)[\s\-]?)?\d{3,5}(?:[\s\-]?\d{3,5}){1,2}", raw_yaml)
-        if 10 <= sum(c.isdigit() for c in m.group(0)) <= 13
-    ]
-    assert not phone_hits, f"Unexpected phone-like digits in targets.yaml: {phone_hits}"
-    # Also ensure fallback JSON serialization doesn't leak email or phone
-    fb_str = json.dumps(fb)
-    assert "@" not in fb_str
-    assert not re.search(r"\d{10,}", fb_str)
-
-
 def test_generic_data_curation_roles_excluded_unless_stm_production() -> None:
     assert is_excluded_role(
         "Subject Matter Expert – Data Curation (CSD)",
@@ -729,93 +626,9 @@ def test_all_targets_have_verified_careers_url_and_strict_thresholds() -> None:
     assert float(CFG["settings"]["min_functional_score"]) >= 25.0
 
 
-def test_dual_track_resume_variants_generated_and_truthful(tmp_path: Path) -> None:
-    import importlib.util
-    import re
-    import subprocess
-
-    spec = importlib.util.spec_from_file_location("script1_mod", ROOT / "script1_profile_audit.py")
-    assert spec and spec.loader
-    s1 = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(s1)
-
-    var_a_path, var_b_path = s1.write_resume_variants(tmp_path)
-    assert var_a_path.name == "resume_variant_a_jm_ops.txt"
-    assert var_b_path.name == "resume_variant_b_peer_review.txt"
-    assert var_a_path.exists() and var_b_path.exists()
-
-    text_a = var_a_path.read_text(encoding="utf-8")
-    text_b = var_b_path.read_text(encoding="utf-8")
-    low_a = text_a.lower()
-    low_b = text_b.lower()
-
-    # Compact 3-line CERTIFICATIONS & TRAINING block in both variants (above EDUCATION)
-    for label, txt in [("Variant A", text_a), ("Variant B", text_b)]:
-        assert "CERTIFICATIONS & TRAINING" in txt, f"Missing CERTIFICATIONS & TRAINING in {label}"
-        assert txt.index("CERTIFICATIONS & TRAINING") < txt.index("EDUCATION"), f"Cert block must appear above EDUCATION in {label}"
-        cert_section = txt.split("CERTIFICATIONS & TRAINING\n", 1)[1].split("\n\nEDUCATION", 1)[0]
-        cert_lines = [ln for ln in cert_section.splitlines() if ln.strip()]
-        assert len(cert_lines) == 3, f"Expected 3 grouped cert lines in {label}, got {len(cert_lines)}"
-        assert "Committee on Publication Ethics (COPE)" in cert_section
-        assert "Elsevier Researcher Academy" in cert_section
-        assert "Clarivate Web of Science Academy" in cert_section
-
-    # Variant A (JM / Publishing PM / Production Editor) key verified signals
-    for phrase in [
-        "35+ elsevier stm journals",
-        "50+ manuscripts/day",
-        "1,000+/month",
-        "1–2 day slas",
-        "60-min post-completion tat",
-        "elsevier pts",
-        "proof central",
-        "jss",
-        "xml order generation",
-        "apc",
-        "oaf",
-        "embargo",
-        "license control",
-        "stakeholder management",
-        "onboarding",
-        "backup",
-    ]:
-        assert phrase in low_a, f"Missing expected Variant A phrase: {phrase}"
-
-    # Variant B (Peer Review Coordinator / Editorial Office / JEO) truthful strengths
-    for phrase in [
-        "uk/us editor/author/jm correspondence",
-        "editorial query resolution",
-        "compliance/embargo/copyright screening",
-        "metadata validation",
-        "escalation resolution",
-        "sla/tat governance",
-    ]:
-        assert phrase in low_b, f"Missing expected Variant B phrase: {phrase}"
-
-    # Variant B MUST NEVER claim or inject unverified external platforms or pre-acceptance duties
-    for forbidden in ["scholarone", "editorial manager", "commissioning", "editorial board"]:
-        assert forbidden not in low_b, f"Unverified term leaked into Variant B: {forbidden}"
-
-    # Zero real PII (no emails or 10+ digit phone numbers) in either generated variant
-    for name, body in [("Variant A", text_a), ("Variant B", text_b)]:
-        assert not re.search(r"[\w.+-]+@[\w-]+\.[\w.-]+", body), f"Email found in {name}"
-        assert not re.search(r"\b(?:wa\.me|whatsapp\.com)\b", body, flags=re.I), f"WhatsApp found in {name}"
-        assert not re.search(r"\d{10,}", body), f"Long digit sequence found in {name}"
-
-    # Both output paths must be .gitignore'd
-    for rel in [
-        "outputs/resume_variant_a_jm_ops.txt",
-        "outputs/resume_variant_b_peer_review.txt",
-        "outputs/profile_optimization_copy_paste.txt",
-        "outputs/profile_audit_report.pdf",
-    ]:
-        rc = subprocess.run(["git", "check-ignore", "-q", rel], cwd=str(ROOT)).returncode
-        assert rc == 0, f"Expected {rel} to be .gitignore'd"
-
-
 def test_pwa_sw_v8_and_iphone17_controls() -> None:
     sw = (ROOT / "docs" / "sw.js").read_text(encoding="utf-8")
-    assert 'CACHE_NAME = "stm-jobs-pwa-v8"' in sw
+    assert 'CACHE_NAME = "stm-jobs-pwa-v9"' in sw
     assert 'addEventListener("push"' in sw
     assert 'addEventListener("notificationclick"' in sw
 
@@ -843,55 +656,6 @@ def _load_script1():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
-
-
-def test_update_packs_and_resume_pdfs_are_complete_and_quarantined(tmp_path: Path) -> None:
-    import re
-    import subprocess
-
-    from stm_intel.nlp_audit import generate_update_files, parse_certifications
-    from stm_intel.pdf_parser import extract_pdf_text
-
-    s1 = _load_script1()
-    var_a, var_b = s1.write_resume_variants(tmp_path)
-    jds = [{"company": "Elsevier", "title": "Journal Manager", "description": "peer review, ScholarOne, LaTeX, open access", "track": "jm_pm"}]
-    paths = generate_update_files(tmp_path, jds, CFG, var_a.read_text(), var_b.read_text())
-    assert [p.name for p in paths] == ["update_linkedin.txt", "update_naukri.txt", "update_github_portfolio.txt", "update_resume.txt"]
-    assert len(parse_certifications(CFG)) == 10
-
-    banned = ["scholarone", "editorial manager", "commissioning", "editorial board", "latex"]
-    for path in paths:
-        text = path.read_text()
-        live, dna = text.split("DO NOT ADD UNLESS VERIFIED")
-        assert "Certified Peer Reviewer Course" in live
-        for term in banned:
-            assert term not in live.lower() and term in dna.lower(), (path.name, term)
-    for title, limit, path in (("HEADLINE (", 220, paths[0]), ("RESUME HEADLINE (", 250, paths[1])):
-        headline = path.read_text().split(title, 1)[1].split("\n")[2]
-        assert 0 < len(headline) <= limit
-
-    for variant in (var_a, var_b):
-        assert "Certified Peer Reviewer Course" in variant.read_text()
-    pdfs = s1.build_local_resumes(tmp_path, tmp_path / "profiles", var_a, var_b)
-    for pdf in pdfs:
-        low = " ".join(extract_pdf_text(pdf)["text"].split()).lower()
-        assert "certified peer reviewer course" in low
-        assert "[full name]" not in low and "[phone]" not in low
-        assert not any(term in low for term in banned)
-
-    for rel in ["outputs/update_linkedin.txt", "outputs/Jeevan_Surya_Resume_JM_Ops.pdf",
-                "inputs/my_profiles/contact.txt", "data/wide_jds.json"]:
-        assert subprocess.run(["git", "check-ignore", "-q", rel], cwd=str(ROOT)).returncode == 0, rel
-
-
-def test_existing_resume_is_not_overwritten_without_contact_details(tmp_path: Path) -> None:
-    s1 = _load_script1()
-    var_a, var_b = s1.write_resume_variants(tmp_path)
-    profiles = tmp_path / "profiles"
-    profiles.mkdir()
-    (profiles / "resume.pdf").write_bytes(b"real resume")
-    s1.build_local_resumes(tmp_path, profiles, var_a, var_b)
-    assert (profiles / "resume.pdf").read_bytes() == b"real resume"
 
 
 def test_wide_scrape_dual_layer_filter() -> None:

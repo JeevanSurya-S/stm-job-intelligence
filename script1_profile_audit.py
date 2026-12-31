@@ -32,11 +32,10 @@ from stm_intel.nlp_audit import (
     audit_pdf_against_dictionary,
     build_pdf_audit_report,
     build_resume_pdf,
-    generate_update_files,
     build_weighted_keyword_dictionary,
-    generate_copy_paste_pack,
 )
 import yaml
+from stm_intel.private import profile_text
 from stm_intel.roles import keyword_report
 from stm_intel.pdf_parser import analyze_document_structure, extract_pdf_text
 from stm_intel.scrapers import scrape_company
@@ -67,146 +66,12 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-CERTIFICATIONS_LINES = [
-    "• Committee on Publication Ethics (COPE): Introduction to Publication Ethics (Dec 2026)",
-    "• Elsevier Researcher Academy: Fundamentals of Peer Review (8h), Fundamentals of Publishing (7.5h), Ethics (4.75h), Open Science (4h), Certified Peer Reviewer Course (3.25h), Research Metrics (Dec 2026)",
-    "• Clarivate Web of Science Academy: An Introduction to Peer Review, An Introduction to Ethical Publishing Behavior, Good Citation Behavior (Dec 2026)",
-]
-
-
 def generate_resume_variant_a_jm_ops() -> str:
-    """Copy-paste resume tailored for Journal Manager / Publishing PM / Production Editor roles."""
-    lines = [
-        "[FULL NAME]",
-        "[CITY, INDIA] | [PHONE] | [EMAIL] | [LINKEDIN_URL]",
-        "Portfolio: https://jeevansurya-s.github.io",
-        "",
-        "TARGET ROLES: Journal Manager | Publishing Project Manager | Production Editor | Publishing Operations",
-        "",
-        "PROFESSIONAL SUMMARY",
-        "Publishing Operations & Journal Administration specialist with 5+ years of STM publishing",
-        "experience at TNQ Technologies (TNQTech), managing end-to-end production administration",
-        "across 35+ Elsevier STM journals (50+ manuscripts/day; 1,000+/month) inside strict 1–2 day SLAs.",
-        "Deep hands-on command of Elsevier PTS, Proof Central (PC), EW Site, JSS,",
-        "XML order generation, APC/OAF workflows, and embargo/license control—paired with daily UK/US",
-        "stakeholder management, onboarding leadership, and Team Lead / Manager backup continuity.",
-        "",
-        "CORE COMPETENCIES",
-        "• Portfolio & SLA Governance: 35+ Elsevier STM journals | 50+ manuscripts/day | 1,000+/month |",
-        "  1–2 day SLAs | 60-min post-completion TAT | EOD KPI & Journal Performance Reporting",
-        "• Platforms & Production: Elsevier PTS | Elsevier EW Site | Proof Central (PC) |",
-        "  JSS | XML Order Generation | QA/QC | Copyediting & Pagination Coordination",
-        "• Compliance & Open Access: Embargo & Release-Hold Control | Copyright & License Control |",
-        "  Open Access (OAF) | APC Waivers & Invoice Support | Privacy Removals",
-        "• Leadership & Continuity: Stakeholder Management (UK/US JMs, Editors, Authors) |",
-        "  Onboarding & Mentoring | Team Lead / Manager Backup | Login Audit Governance | Business Continuity",
-        "• Scholarly Publishing & Improvement: Process Improvement | Continuous Improvement |",
-        "  Operational Excellence | Data Analysis | Quality Assurance",
-        "• Tools: Microsoft Excel | Microsoft Word | Microsoft PowerPoint | Adobe Acrobat",
-        "",
-        "PROFESSIONAL EXPERIENCE",
-        "Senior Associate - Journal Administration | TNQ Technologies (TNQTech) | Sep 2021 – Present",
-        "• Portfolio Throughput & SLAs: Administer 35+ Elsevier STM journals handling 50+ manuscripts/day",
-        "  (1,000+/month) within 1–2 day SLAs across an 8-member account (25–30 person delivery unit).",
-        "• Platform & XML Production Control: Audit 35–40 metadata and structural fields per manuscript",
-        "  in Elsevier PTS and EW Site, verify JSS compliance, and trigger",
-        "  downstream XML order generation for QC, copyediting, graphics, and pagination teams.",
-        "• Proofing & 60-Minute Turnaround: Manage author/editor proof corrections via Proof Central (PC)",
-        "  and email requests, closing internal post-completion requests within a 60-min post-completion TAT.",
-        "• Embargo, License & APC/OAF Governance: Enforce embargo, release-hold, copyright, and license",
-        "  control checks prior to release; resolve APC waivers, member discounts, invoices, and Open Access",
-        "  (OAF) queries with accuracy and policy adherence.",
-        "• Stakeholder Management & Leadership: Lead daily stakeholder management with UK/US Elsevier",
-        "  Journal Managers, academic editors, and authors; lead onboarding, mentoring, and live task",
-        "  approval for new associates while serving as backup to the Team Lead and Manager.",
-        "• Shift Cut-Offs & Continuity: Sustained 2.5+ years of UK/US night-shift alignment meeting",
-        "  4:30 AM IST cut-offs; supported business continuity via alternate-hub deployment (Coimbatore).",
-        "",
-        "RECOGNITION",
-        "• 5-Year Long Service Award (Dec 2026) | Star Performer Award — #1 Associate (May 2023)",
-        "",
-        "CERTIFICATIONS & TRAINING",
-        *CERTIFICATIONS_LINES,
-        "",
-        "EDUCATION & LOGISTICS",
-        "• MBA, Business Administration (Pursuing, 2026–2028) — Madurai Kamaraj University",
-        "• BCA, Computer Science — Madurai Kamaraj University",
-        "• Notice Period: 2 Months | Open to Remote, Hybrid, and Onsite roles across India",
-        "",
-    ]
-    return "\n".join(lines)
+    return profile_text().generate_resume_variant_a_jm_ops()
 
 
 def generate_resume_variant_b_peer_review() -> str:
-    """Strictly truthful copy-paste resume tailored for Peer Review Coordinator / Editorial Office / JEO roles.
-
-    NEVER claims unverified external platforms or pre-acceptance duties.
-    """
-    lines = [
-        "[FULL NAME]",
-        "[CITY, INDIA] | [PHONE] | [EMAIL] | [LINKEDIN_URL]",
-        "Portfolio: https://jeevansurya-s.github.io",
-        "",
-        "TARGET ROLES: Peer Review Coordinator | Editorial Office Coordinator | Journal Editorial Office (JEO)",
-        "",
-        "PROFESSIONAL SUMMARY",
-        "Detail-driven STM Editorial & Journal Operations specialist with 5+ years of experience at",
-        "TNQ Technologies (TNQTech), delivering high-volume daily UK/US editor/author/JM correspondence,",
-        "editorial query resolution, compliance/embargo/copyright screening, metadata validation,",
-        "escalation resolution, and strict SLA/TAT governance across 35+ Elsevier STM journals",
-        "(50+ manuscripts/day; 1,000+/month). Supplemented by formal Dec 2026 certified training in",
-        "COPE Publication Ethics, Elsevier Fundamentals of Peer Review, and Clarivate Peer Review &",
-        "Ethical Publishing Behavior (coursework credentials, separate from post-acceptance production duties).",
-        "",
-        "CORE COMPETENCIES",
-        "• Editorial Office Correspondence: Daily UK/US editor/author/JM correspondence |",
-        "  Editorial query resolution | Author & Editor Support | Missing-asset & Correction Follow-up",
-        "• Screening & Compliance: Compliance/embargo/copyright screening | Release-hold & License Checks |",
-        "  Metadata validation (35–40 fields/manuscript) | Privacy Removals | APC & Open Access (OAF) Support",
-        "• SLA/TAT & Escalation Governance: Strict SLA/TAT governance (1–2 day SLAs; 60-min post-completion",
-        "  turnaround) | Escalation resolution | Queue Prioritization | EOD KPI Reporting | Audit Readiness",
-        "• Platforms & Tools: Elsevier PTS | Elsevier EW Site | Proof Central (PC) |",
-        "  JSS | Microsoft Excel, Word & PowerPoint | Adobe Acrobat",
-        "• Certified Training Areas: Publication Ethics (COPE) | Open Science | Research Metrics |",
-        "  Peer Review (Certified Training)",
-        "• Scholarly Publishing & Improvement: Process Improvement | Continuous Improvement |",
-        "  Operational Excellence | Data Analysis | Quality Assurance",
-        "• Team Collaboration: Onboarding & Mentoring | SOP Compliance | Live Task Approval |",
-        "  Cross-Functional Coordination | Business Continuity",
-        "",
-        "PROFESSIONAL EXPERIENCE",
-        "Senior Associate - Journal Administration | TNQ Technologies (TNQTech) | Sep 2021 – Present",
-        "• Daily UK/US Correspondence & Query Resolution: Manage daily UK/US editor/author/JM correspondence",
-        "  for 35+ Elsevier STM journals, delivering clear, policy-aligned editorial query resolution on",
-        "  manuscript status, proof corrections, missing files, affiliations, and Open Access (OAF)/APC items.",
-        "• Compliance, Embargo & Copyright Screening: Perform structured compliance/embargo/copyright",
-        "  screening and release-hold checks at intake to prevent premature publication and uphold",
-        "  publisher licensing requirements before manuscripts progress downstream.",
-        "• High-Accuracy Metadata Validation: Execute metadata validation across 35–40 structural and",
-        "  bibliographic fields per manuscript (50+ manuscripts/day; 1,000+/month) against JSS",
-        "  in Elsevier PTS and EW Site, catching discrepancies prior to proof release.",
-        "• Escalation Resolution & SLA/TAT Governance: Own urgent escalation resolution with cross-functional",
-        "  teams and maintain strict SLA/TAT governance—meeting 1–2 day turnaround targets, 60-minute",
-        "  post-completion internal request closure, and 4:30 AM IST cut-offs across 2.5+ years of UK/US shifts.",
-        "• Proof Central & Editorial Tracking: Coordinate author and editor proof corrections via Proof Central",
-        "  (PC) and email correspondence, ensuring complete documentation and audit trail accuracy.",
-        "• Quality Coaching & Continuity: Support onboarding, mentoring, and live task review on an 8-member",
-        "  account (25–30 person delivery unit); acted as Team Lead/Manager backup and maintained continuity",
-        "  during alternate-hub deployment to Coimbatore.",
-        "",
-        "RECOGNITION",
-        "• 5-Year Long Service Award (Dec 2026) | Star Performer Award — #1 Associate (May 2023)",
-        "",
-        "CERTIFICATIONS & TRAINING",
-        *CERTIFICATIONS_LINES,
-        "",
-        "EDUCATION & LOGISTICS",
-        "• MBA, Business Administration (Pursuing, 2026–2028) — Madurai Kamaraj University",
-        "• BCA, Computer Science — Madurai Kamaraj University",
-        "• Notice Period: 2 Months | Open to Remote, Hybrid, and Onsite roles across India",
-        "",
-    ]
-    return "\n".join(lines)
+    return profile_text().generate_resume_variant_b_peer_review()
 
 
 def expand_jss(text: str) -> str:
@@ -339,7 +204,9 @@ def load_contact(profiles_dir: Path) -> dict[str, str]:
 
 def build_local_resumes(out_dir: Path, profiles_dir: Path, var_a: Path, var_b: Path) -> list[Path]:
     """Render both ATS PDFs; install Variant A as resume.pdf without destroying a real one."""
-    contact = load_contact(profiles_dir)
+    facts = load_config().get("fallback_candidate_profile", {})
+    defaults = {k: facts[k] for k in ("name", "city") if facts.get(k)}
+    contact = {**defaults, **load_contact(profiles_dir)}
     pdf_a = build_resume_pdf(var_a.read_text(encoding="utf-8"), out_dir / "Jeevan_Surya_Resume_JM_Ops.pdf", contact)
     pdf_b = build_resume_pdf(var_b.read_text(encoding="utf-8"), out_dir / "Jeevan_Surya_Resume_Peer_Review.pdf", contact)
     profiles_dir.mkdir(parents=True, exist_ok=True)
@@ -482,7 +349,7 @@ def main() -> int:
 
     # Always write dual-track resume variants locally (.gitignore'd)
     var_a_path, var_b_path = write_resume_variants(out_dir)
-    update_paths = generate_update_files(
+    update_paths = profile_text().generate_update_files(
         out_dir, jds, cfg,
         var_a_path.read_text(encoding="utf-8"), var_b_path.read_text(encoding="utf-8"),
     )
@@ -517,7 +384,7 @@ def main() -> int:
         )
 
     # 4. Export copy-paste optimization pack (no phone number!)
-    copy_paste_text = generate_copy_paste_pack(keyword_dict, audits)
+    copy_paste_text = profile_text().generate_copy_paste_pack(keyword_dict, audits)
     txt_path = out_dir / "profile_optimization_copy_paste.txt"
     txt_path.write_text(copy_paste_text, encoding="utf-8")
 

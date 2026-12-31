@@ -411,7 +411,7 @@
   function buildReferralNote(job) {
     const company = String(job.company || "your team").trim();
     const rawTitle = String(job.title || "this role").trim();
-    const facts = "5+ yrs STM journal administration on 35+ Elsevier journals at TNQTech; 1–2 day SLAs, metadata/compliance governance, UK/US stakeholder coordination";
+    const facts = "STM journal operations experience: SLA delivery, metadata quality and author/editor support";
     const suffix = `. I bring ${facts}. Open to a quick referral chat?`;
     const prefix = "Hi! Saw the ";
     const mid = ` role at ${company}`;

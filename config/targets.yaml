@@ -43,125 +43,86 @@ target_locations:
 
 # Sanitized baseline candidate profile (NO phone, email, WhatsApp, or personal identifiers).
 # Used ONLY as fallback in CI/GitHub Actions when inputs/my_profiles/resume.pdf is absent.
+# Generic search terms only. Personal facts live in private/profile.yaml (gitignored).
 fallback_candidate_profile:
-  experience_years: 5
-  current_title: "Senior Associate - Journal Administration"
-  employer: "TNQTech"
-  tenure: "Sep 2021–Present"
-  notice_period: "2 months"
-  current_side: "Vendor"
-  education:
-    - "BCA (Computer Science)"
-    - "MBA (Business Administration, pursuing 2026–2028)"
-  certifications:
-    - "Committee on Publication Ethics (COPE): Introduction to Publication Ethics (Dec 2026)"
-    - "Elsevier Researcher Academy: Fundamentals of Peer Review (8h), Fundamentals of Publishing (7.5h), Ethics (4.75h), Open Science (4h), Certified Peer Reviewer Course (3.25h), Research Metrics (Dec 2026)"
-    - "Clarivate Web of Science Academy: An Introduction to Peer Review, An Introduction to Ethical Publishing Behavior, Good Citation Behavior (Dec 2026)"
-  verified_metrics:
-    journals_managed: "35+ Elsevier STM journals"
-    daily_throughput: "50+ manuscripts/day"
-    monthly_throughput: "1,000+ monthly"
-    sla_window: "1–2 day SLAs"
-    metadata_fields_audited: "35–40 metadata/structural fields per manuscript"
-    closed_task_turnaround: "60-minute turnaround on post-completion internal requests"
-    team_scope: "8-member account (25–30 person delivery unit)"
-    shift_operations: "2.5+ years UK/US night shifts (4:30 AM IST cut-offs)"
-  verified_systems:
-    - "Elsevier PTS"
-    - "Production Tracking System"
-    - "Elsevier EW Site"
-    - "EW Site"
-    - "Proof Central"
-    - "XML Order Generation"
-    - "Journal Style Sheets"
-    - "JSS"
-    - "Microsoft Excel"
-    - "Microsoft Word"
-    - "Microsoft PowerPoint"
-    - "Adobe Acrobat"
   target_roles:
-    - "Journal Manager"
-    - "Editorial Project Manager"
-    - "Production Editor"
-    - "Project Editor"
-    - "Publishing Operations"
-    - "Journal Operations"
-    - "Journal Administration"
-    - "Peer Review Coordinator"
-    - "Peer Review Associate"
-    - "Peer Review Advisor"
-    - "Editorial Coordinator"
-    - "Editorial Associate"
-    - "Editorial Office"
-    - "Manuscript Coordinator"
+  - Journal Manager
+  - Editorial Project Manager
+  - Production Editor
+  - Project Editor
+  - Publishing Operations
+  - Journal Operations
+  - Journal Administration
+  - Peer Review Coordinator
+  - Peer Review Associate
+  - Peer Review Advisor
+  - Editorial Coordinator
+  - Editorial Associate
+  - Editorial Office
+  - Manuscript Coordinator
   skills:
-    - "journal administration"
-    - "journal management"
-    - "publishing operations"
-    - "journal operations"
-    - "editorial operations"
-    - "content operations"
-    - "stm publishing"
-    - "scholarly publishing"
-    - "portfolio management"
-    - "manuscript management"
-    - "metadata management"
-    - "metadata validation"
-    - "sla"
-    - "sla management"
-    - "tat"
-    - "turnaround time"
-    - "service level agreement"
-    - "qa"
-    - "qc"
-    - "quality assurance"
-    - "quality control"
-    - "embargo"
-    - "release-hold"
-    - "license compliance"
-    - "copyright compliance"
-    - "apc"
-    - "apc waivers"
-    - "open access"
-    - "oaf"
-    - "invoice support"
-    - "stakeholder management"
-    - "author support"
-    - "editor support"
-    - "escalation management"
-    - "production coordinator"
-    - "production coordination"
-    - "production editor"
-    - "team leadership"
-    - "mentoring"
-    - "onboarding"
-    - "login audit governance"
-    - "eod reporting"
-    - "business continuity"
-    - "elsevier pts"
-    - "production tracking system"
-    - "elsevier ew site"
-    - "ew site"
-    - "proof central"
-    - "xml order generation"
-    - "xml"
-    - "journal style sheets"
-    - "jss"
-    - "copyediting"
-    - "typesetting"
-    - "pagination"
-    - "microsoft excel"
-    - "microsoft word"
-    - "powerpoint"
-    - "adobe acrobat"
-    - "uk/us time zone"
-    - "cope"
-    - "publication ethics"
-    - "open science"
-    - "research metrics"
-    - "peer review (certified training)"
-    - "peer review"
-    - "certified peer reviewer"
+  - journal administration
+  - journal management
+  - publishing operations
+  - journal operations
+  - editorial operations
+  - content operations
+  - stm publishing
+  - scholarly publishing
+  - portfolio management
+  - manuscript management
+  - metadata management
+  - metadata validation
+  - sla
+  - sla management
+  - tat
+  - turnaround time
+  - service level agreement
+  - qa
+  - qc
+  - quality assurance
+  - quality control
+  - embargo
+  - release-hold
+  - license compliance
+  - copyright compliance
+  - apc
+  - apc waivers
+  - open access
+  - oaf
+  - invoice support
+  - stakeholder management
+  - author support
+  - editor support
+  - escalation management
+  - production coordinator
+  - production coordination
+  - production editor
+  - team leadership
+  - mentoring
+  - onboarding
+  - eod reporting
+  - business continuity
+  - xml order generation
+  - xml
+  - journal style sheets
+  - jss
+  - copyediting
+  - typesetting
+  - pagination
+  - microsoft excel
+  - microsoft word
+  - powerpoint
+  - adobe acrobat
+  - uk/us time zone
+  - cope
+  - publication ethics
+  - open science
+  - research metrics
+  - peer review
+  - production workflow
+  - manuscript tracking
+  - customer service
 
 companies:
   # Tier 1 — Client-Side Publishers (Vendor-to-Client target)
