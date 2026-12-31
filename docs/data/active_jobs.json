@@ -1,29 +1,30 @@
 {
-  "last_updated": "2026-12-30T21:31:17.673411+00:00",
-  "profile_source": "resume.pdf",
+  "last_updated": "2026-12-31T01:54:34.725785+00:00",
+  "profile_source": "config_fallback",
   "min_match_score": 45,
   "min_functional_score": 25.0,
   "max_posting_age_days": 60,
-  "total_active_jobs": 18,
-  "stale_jobs_count": 0,
-  "jm_pm_count": 10,
-  "peer_review_count": 8,
-  "publisher_count": 9,
-  "vendor_count": 9,
+  "total_active_jobs": 14,
+  "stale_jobs_count": 1,
+  "jm_pm_count": 8,
+  "peer_review_count": 6,
+  "publisher_count": 10,
+  "vendor_count": 4,
   "counts_by_track": {
-    "jm_pm": 10,
-    "peer_review": 8
+    "jm_pm": 8,
+    "peer_review": 6
   },
   "counts_by_company": {
     "Clarivate": 1,
-    "Oxford University Press": 5,
-    "Straive": 9,
+    "Exeter Premedia Services": 1,
+    "Oxford University Press": 6,
+    "Straive": 3,
     "Taylor & Francis": 2,
     "Thieme": 1
   },
   "http_stats": {
-    "live_requests": 10,
-    "cache_hits": 187,
+    "live_requests": 172,
+    "cache_hits": 0,
     "min_delay_seconds": 2.0
   },
   "portal_health": [
@@ -32,7 +33,7 @@
       "side": "Client Publisher",
       "tier": 1,
       "adapter": "workday_cxs",
-      "status": "ok",
+      "status": "partial",
       "portal_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs",
       "careers_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs",
       "raw_listings": 89,
@@ -40,14 +41,14 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
-      "note": ""
+      "note": "HTTP 429 rate limit: read 0 of 23 candidate job descriptions this run"
     },
     {
       "company": "Springer Nature",
       "side": "Client Publisher",
       "tier": 1,
       "adapter": "workday_cxs",
-      "status": "ok",
+      "status": "partial",
       "portal_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers",
       "careers_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers",
       "raw_listings": 54,
@@ -55,22 +56,22 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
-      "note": ""
+      "note": "HTTP 429 rate limit: read 1 of 12 candidate job descriptions this run"
     },
     {
       "company": "Wiley",
       "side": "Client Publisher",
       "tier": 1,
       "adapter": "workday_cxs",
-      "status": "http_429",
+      "status": "partial",
       "portal_url": "https://wiley.wd1.myworkdayjobs.com/en-US/wiley_careers",
       "careers_url": "https://wiley.wd1.myworkdayjobs.com/en-US/wiley_careers",
-      "raw_listings": 20,
+      "raw_listings": 47,
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "Partial fetch before stop: HTTP 429 rate limited at https://wiley.wd1.myworkdayjobs.com/wday/cxs/wiley/wiley_careers/jobs"
+      "note": "HTTP 429 rate limit: read 1 of 13 candidate job descriptions this run"
     },
     {
       "company": "Taylor & Francis",
@@ -84,7 +85,7 @@
       "live_matches": 2,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00",
       "note": ""
     },
     {
@@ -99,7 +100,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00",
       "note": ""
     },
     {
@@ -126,10 +127,10 @@
       "portal_url": "https://careers.oup.com/search/?createNewAlert=false&q=&locationsearch=India",
       "careers_url": "https://careers.oup.com/",
       "raw_listings": 15,
-      "live_matches": 5,
+      "live_matches": 6,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00",
       "note": ""
     },
     {
@@ -152,7 +153,7 @@
       "side": "Client Publisher",
       "tier": 1,
       "adapter": "workday_cxs",
-      "status": "ok",
+      "status": "partial",
       "portal_url": "https://wk.wd3.myworkdayjobs.com/External",
       "careers_url": "https://wk.wd3.myworkdayjobs.com/External",
       "raw_listings": 59,
@@ -160,22 +161,22 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
-      "note": ""
+      "note": "HTTP 429 rate limit: read 0 of 20 candidate job descriptions this run"
     },
     {
       "company": "Clarivate",
       "side": "Client Publisher",
       "tier": 1,
       "adapter": "workday_cxs",
-      "status": "ok",
+      "status": "partial",
       "portal_url": "https://clarivate.wd3.myworkdayjobs.com/Clarivate_Careers",
       "careers_url": "https://clarivate.wd3.myworkdayjobs.com/Clarivate_Careers",
       "raw_listings": 12,
-      "live_matches": 1,
-      "preserved_stale_count": 0,
-      "fallback_used": false,
+      "live_matches": 0,
+      "preserved_stale_count": 1,
+      "fallback_used": true,
       "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
-      "note": ""
+      "note": "HTTP 429 rate limit: read 0 of 8 candidate job descriptions this run | Preserved 1 cached listing(s) from 2026-12-30T21:31:17.673411+00:00"
     },
     {
       "company": "Thieme",
@@ -189,7 +190,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00",
       "note": ""
     },
     {
@@ -204,7 +205,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00",
       "note": ""
     },
     {
@@ -216,10 +217,10 @@
       "portal_url": "https://www.straive.com/careers/job-postings/",
       "careers_url": "https://www.straive.com/careers/job-postings/",
       "raw_listings": 670,
-      "live_matches": 9,
+      "live_matches": 3,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00",
       "note": ""
     },
     {
@@ -265,7 +266,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "HTTP 403 access denied / WAF protection at https://macmillaneducation.in/careers/ (Part of Springer Nature Group for many India roles; standalone site may return HTTP 403.)"
+      "note": "Unexpected HTTP 503 at https://macmillaneducation.in/careers/ (Part of Springer Nature Group for many India roles; standalone site may return HTTP 403.)"
     },
     {
       "company": "diacriTech",
@@ -302,7 +303,7 @@
       "side": "Vendor",
       "tier": 2,
       "adapter": "generic_html",
-      "status": "no_public_feed",
+      "status": "blocked",
       "portal_url": "https://amnet.com/life-at-amnet",
       "careers_url": "https://amnet.com/life-at-amnet",
       "raw_listings": 0,
@@ -310,7 +311,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T16:47:05.776159+00:00",
-      "note": "Public careers overview page; check #careers section manually if no static feed."
+      "note": "HTTP 403 access denied / WAF protection at https://amnet.com/life-at-amnet (Public careers overview page; check #careers section manually if no static feed.)"
     },
     {
       "company": "S4Carlisle",
@@ -336,10 +337,10 @@
       "portal_url": "https://careers.exeterpremedia.com/jobs/Careers",
       "careers_url": "https://careers.exeterpremedia.com/jobs/Careers",
       "raw_listings": 7,
-      "live_matches": 0,
+      "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00",
       "note": ""
     },
     {
@@ -429,7 +430,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00",
       "note": ""
     },
     {
@@ -454,7 +455,7 @@
       "side": "Client Publisher",
       "tier": 1,
       "adapter": "workday_cxs",
-      "status": "ok",
+      "status": "partial",
       "portal_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs",
       "careers_url": "https://relx.wd3.myworkdayjobs.com/ElsevierJobs",
       "raw_listings": 89,
@@ -462,14 +463,14 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
-      "note": ""
+      "note": "HTTP 429 rate limit: read 0 of 23 candidate job descriptions this run"
     },
     {
       "company": "Springer Nature",
       "side": "Client Publisher",
       "tier": 1,
       "adapter": "workday_cxs",
-      "status": "ok",
+      "status": "partial",
       "portal_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers",
       "careers_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers",
       "raw_listings": 54,
@@ -477,22 +478,22 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
-      "note": ""
+      "note": "HTTP 429 rate limit: read 1 of 12 candidate job descriptions this run"
     },
     {
       "company": "Wiley",
       "side": "Client Publisher",
       "tier": 1,
       "adapter": "workday_cxs",
-      "status": "http_429",
+      "status": "partial",
       "portal_url": "https://wiley.wd1.myworkdayjobs.com/en-US/wiley_careers",
       "careers_url": "https://wiley.wd1.myworkdayjobs.com/en-US/wiley_careers",
-      "raw_listings": 20,
+      "raw_listings": 47,
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "Partial fetch before stop: HTTP 429 rate limited at https://wiley.wd1.myworkdayjobs.com/wday/cxs/wiley/wiley_careers/jobs"
+      "note": "HTTP 429 rate limit: read 1 of 13 candidate job descriptions this run"
     },
     {
       "company": "Taylor & Francis",
@@ -506,7 +507,7 @@
       "live_matches": 2,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00",
       "note": ""
     },
     {
@@ -521,7 +522,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00",
       "note": ""
     },
     {
@@ -548,10 +549,10 @@
       "portal_url": "https://careers.oup.com/search/?createNewAlert=false&q=&locationsearch=India",
       "careers_url": "https://careers.oup.com/",
       "raw_listings": 15,
-      "live_matches": 5,
+      "live_matches": 6,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00",
       "note": ""
     },
     {
@@ -574,7 +575,7 @@
       "side": "Client Publisher",
       "tier": 1,
       "adapter": "workday_cxs",
-      "status": "ok",
+      "status": "partial",
       "portal_url": "https://wk.wd3.myworkdayjobs.com/External",
       "careers_url": "https://wk.wd3.myworkdayjobs.com/External",
       "raw_listings": 59,
@@ -582,22 +583,22 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
-      "note": ""
+      "note": "HTTP 429 rate limit: read 0 of 20 candidate job descriptions this run"
     },
     {
       "company": "Clarivate",
       "side": "Client Publisher",
       "tier": 1,
       "adapter": "workday_cxs",
-      "status": "ok",
+      "status": "partial",
       "portal_url": "https://clarivate.wd3.myworkdayjobs.com/Clarivate_Careers",
       "careers_url": "https://clarivate.wd3.myworkdayjobs.com/Clarivate_Careers",
       "raw_listings": 12,
-      "live_matches": 1,
-      "preserved_stale_count": 0,
-      "fallback_used": false,
+      "live_matches": 0,
+      "preserved_stale_count": 1,
+      "fallback_used": true,
       "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
-      "note": ""
+      "note": "HTTP 429 rate limit: read 0 of 8 candidate job descriptions this run | Preserved 1 cached listing(s) from 2026-12-30T21:31:17.673411+00:00"
     },
     {
       "company": "Thieme",
@@ -611,7 +612,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00",
       "note": ""
     },
     {
@@ -626,7 +627,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00",
       "note": ""
     },
     {
@@ -638,10 +639,10 @@
       "portal_url": "https://www.straive.com/careers/job-postings/",
       "careers_url": "https://www.straive.com/careers/job-postings/",
       "raw_listings": 670,
-      "live_matches": 9,
+      "live_matches": 3,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00",
       "note": ""
     },
     {
@@ -687,7 +688,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "HTTP 403 access denied / WAF protection at https://macmillaneducation.in/careers/ (Part of Springer Nature Group for many India roles; standalone site may return HTTP 403.)"
+      "note": "Unexpected HTTP 503 at https://macmillaneducation.in/careers/ (Part of Springer Nature Group for many India roles; standalone site may return HTTP 403.)"
     },
     {
       "company": "diacriTech",
@@ -724,7 +725,7 @@
       "side": "Vendor",
       "tier": 2,
       "adapter": "generic_html",
-      "status": "no_public_feed",
+      "status": "blocked",
       "portal_url": "https://amnet.com/life-at-amnet",
       "careers_url": "https://amnet.com/life-at-amnet",
       "raw_listings": 0,
@@ -732,7 +733,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T16:47:05.776159+00:00",
-      "note": "Public careers overview page; check #careers section manually if no static feed."
+      "note": "HTTP 403 access denied / WAF protection at https://amnet.com/life-at-amnet (Public careers overview page; check #careers section manually if no static feed.)"
     },
     {
       "company": "S4Carlisle",
@@ -758,10 +759,10 @@
       "portal_url": "https://careers.exeterpremedia.com/jobs/Careers",
       "careers_url": "https://careers.exeterpremedia.com/jobs/Careers",
       "raw_listings": 7,
-      "live_matches": 0,
+      "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00",
       "note": ""
     },
     {
@@ -851,7 +852,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00",
       "note": ""
     },
     {
@@ -881,67 +882,66 @@
       "city_bucket": "Noida",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-12-04",
-      "posted_age": "26 days ago",
-      "age_days": 26,
+      "posted_age": "27 days ago",
+      "age_days": 27,
       "apply_url": "https://careers.oup.com/job/Noida-Sector-62-Project-Editor-UP-201309/1463362133/",
       "department": "",
-      "match_score": 91,
+      "match_score": 96,
       "functional_score": 92.0,
-      "candidate_overlap_pct": 83.3,
+      "candidate_overlap_pct": 100.0,
       "track": "jm_pm",
       "track_label": "JM & Publishing PM",
       "age_decay": 0.0,
       "top_matched_keywords": [
         "quality assurance",
+        "project editor",
         "publishing",
         "editorial",
         "metadata",
         "xml"
       ],
-      "missing_keywords": [
-        "project editor"
-      ],
+      "missing_keywords": [],
       "summary": "Job Title Title: Project Editor Department: International Editorial Location: Noida Sector 62, India About the Role Introduction Oxford University Press is looking for a Project Editor to join our International…",
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00"
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00"
     },
     {
       "company": "Oxford University Press",
       "base_company": "Oxford University Press",
       "side": "Client Publisher",
       "tier": 1,
-      "title": "Trust & Integrity Screening Officer",
+      "title": "Editorial Assistant",
       "location": "Noida Sector 62, UP, IN, 201309",
       "city_bucket": "Noida",
       "work_mode": "Onsite/Unspecified",
-      "posted_date": "2026-12-17",
-      "posted_age": "13 days ago",
-      "age_days": 13,
-      "apply_url": "https://careers.oup.com/job/Noida-Sector-62-Trust-&-Integrity-Screening-Officer-UP-201309/1467097533/",
+      "posted_date": "2026-12-28",
+      "posted_age": "3 days ago",
+      "age_days": 3,
+      "apply_url": "https://careers.oup.com/job/Noida-Sector-62-Editorial-Assistant-UP-201309/1469396533/",
       "department": "",
-      "match_score": 89,
+      "match_score": 92,
       "functional_score": 100.0,
-      "candidate_overlap_pct": 62.5,
+      "candidate_overlap_pct": 75.0,
       "track": "peer_review",
       "track_label": "Peer Review & Editorial Office",
       "age_decay": 0.0,
       "top_matched_keywords": [
+        "editorial operations",
+        "metadata management",
         "publishing",
-        "turnaround",
         "editorial",
-        "journals",
-        "journal"
+        "metadata",
+        "excel"
       ],
       "missing_keywords": [
-        "trust & integrity screening officer",
         "academic publishing",
-        "research integrity"
+        "editorial assistant"
       ],
-      "summary": "Job Title Title: Trust & Integrity Screening Officer Department: Academic Publishing, Research Integrity Operations Location: Noida, Sector 62 About the Role Introduction Oxford University Press (OUP) is looking for a…",
+      "summary": "Job Title Title: Editorial Assistant Department: Content Development, Databases (Research Editorial) Location: Sector - 62, Noida, India About the Role Introduction Are you looking to start your career in publishing…",
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00"
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -953,13 +953,13 @@
       "city_bucket": "Noida",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-12-23",
-      "posted_age": "7 days ago",
-      "age_days": 7,
+      "posted_age": "8 days ago",
+      "age_days": 8,
       "apply_url": "https://careers.oup.com/job/Noida-Editorial-Administrator%2C-Research-&-Reference-UP-201306/1440515533/",
       "department": "",
-      "match_score": 86,
+      "match_score": 89,
       "functional_score": 100.0,
-      "candidate_overlap_pct": 54.5,
+      "candidate_overlap_pct": 63.6,
       "track": "peer_review",
       "track_label": "Peer Review & Editorial Office",
       "age_decay": 0.0,
@@ -967,6 +967,7 @@
         "publishing operations",
         "microsoft excel",
         "open access",
+        "peer review",
         "publishing",
         "editorial",
         "excel"
@@ -975,13 +976,12 @@
         "editorial administrator",
         "peer review management",
         "academic publishing",
-        "peer review",
         "reviewer"
       ],
       "summary": "Job Title Title: Editorial Administrator Department: Research Editorial Location: Sector 62, Noida, India About the Role Introduction Are you a highly organized administrator with a keen eye for detail and an interest…",
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00"
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00"
     },
     {
       "company": "Taylor & Francis",
@@ -1005,11 +1005,11 @@
       "age_decay": 0.0,
       "top_matched_keywords": [
         "journal management",
+        "peer review",
         "manuscript",
         "publishing",
         "turnaround",
         "editorial",
-        "journals",
         "journal"
       ],
       "missing_keywords": [
@@ -1019,28 +1019,28 @@
         "reviewer selection",
         "editorial manager",
         "content review",
-        "peer review",
         "scholarone",
+        "journals",
         "reviewer"
       ],
       "summary": "Informa is a leading academic publishing, business intelligence, knowledge, and events business, creating unique content and connectivity for customers worldwide. It is listed on the London Stock Exchange and is a…",
       "source_adapter": "smartrecruiters",
       "stale": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00"
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00"
     },
     {
       "company": "Oxford University Press",
       "base_company": "Oxford University Press",
       "side": "Client Publisher",
       "tier": 1,
-      "title": "Editorial Assistant",
+      "title": "Trust & Integrity Screening Officer",
       "location": "Noida Sector 62, UP, IN, 201309",
       "city_bucket": "Noida",
       "work_mode": "Onsite/Unspecified",
-      "posted_date": "2026-12-28",
-      "posted_age": "2 days ago",
-      "age_days": 2,
-      "apply_url": "https://careers.oup.com/job/Noida-Sector-62-Editorial-Assistant-UP-201309/1469396533/",
+      "posted_date": "2026-12-17",
+      "posted_age": "14 days ago",
+      "age_days": 14,
+      "apply_url": "https://careers.oup.com/job/Noida-Sector-62-Trust-&-Integrity-Screening-Officer-UP-201309/1467097533/",
       "department": "",
       "match_score": 85,
       "functional_score": 100.0,
@@ -1050,20 +1050,91 @@
       "age_decay": 0.0,
       "top_matched_keywords": [
         "publishing",
+        "turnaround",
         "editorial",
-        "metadata",
-        "excel"
+        "journal"
       ],
       "missing_keywords": [
-        "editorial operations",
+        "trust & integrity screening officer",
         "academic publishing",
-        "editorial assistant",
-        "metadata management"
+        "research integrity",
+        "journals"
       ],
-      "summary": "Job Title Title: Editorial Assistant Department: Content Development, Databases (Research Editorial) Location: Sector - 62, Noida, India About the Role Introduction Are you looking to start your career in publishing…",
+      "summary": "Job Title Title: Trust & Integrity Screening Officer Department: Academic Publishing, Research Integrity Operations Location: Noida, Sector 62 About the Role Introduction Oxford University Press (OUP) is looking for a…",
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00"
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00"
+    },
+    {
+      "company": "Thieme",
+      "base_company": "Thieme",
+      "side": "Client Publisher",
+      "tier": 1,
+      "title": "Editorial Office Coordinator",
+      "location": "Noida, India",
+      "city_bucket": "Noida",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": "2026-11-12",
+      "posted_age": "49 days ago",
+      "age_days": 49,
+      "apply_url": "https://jobs.thieme.com/Editorial-Office-Coordinator-eng-j2037.html",
+      "department": "",
+      "match_score": 75,
+      "functional_score": 100.0,
+      "candidate_overlap_pct": 61.5,
+      "track": "peer_review",
+      "track_label": "Peer Review & Editorial Office",
+      "age_decay": 10.0,
+      "top_matched_keywords": [
+        "editorial coordinator",
+        "quality assurance",
+        "editorial office",
+        "peer review",
+        "manuscript",
+        "publishing",
+        "editorial",
+        "journal"
+      ],
+      "missing_keywords": [
+        "research integrity",
+        "editorial manager",
+        "special issues",
+        "scholarone",
+        "journals"
+      ],
+      "summary": "Back Apply now! Editorial Office Coordinator Thieme Gruppe Noida (India) Work experience Quality Management, Quality Assurance Published: 2026-11-12 Job ID: 2037 Thieme is an award-winning international medical and…",
+      "source_adapter": "thieme_html",
+      "stale": false,
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00"
+    },
+    {
+      "company": "Exeter Premedia Services",
+      "base_company": "Exeter Premedia Services",
+      "side": "Vendor",
+      "tier": 2,
+      "title": "Production Editor",
+      "location": "Chennai, India",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": null,
+      "posted_age": "Listed live",
+      "age_days": null,
+      "apply_url": "https://careers.exeterpremedia.com/jobs/Careers/586888000017377155/Production-Editor?source=CareerSite",
+      "department": "Publishing Services",
+      "match_score": 69,
+      "functional_score": 37.3,
+      "candidate_overlap_pct": 100.0,
+      "track": "jm_pm",
+      "track_label": "JM & Publishing PM",
+      "age_decay": 0.0,
+      "top_matched_keywords": [
+        "production editor"
+      ],
+      "missing_keywords": [],
+      "summary": "",
+      "source_adapter": "zoho_recruit_html",
+      "stale": false,
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00"
     },
     {
       "company": "Straive",
@@ -1079,25 +1150,20 @@
       "age_days": null,
       "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a64196dfa13fd4",
       "department": "Production Editing",
-      "match_score": 72,
-      "functional_score": 57.3,
-      "candidate_overlap_pct": 80.0,
+      "match_score": 69,
+      "functional_score": 37.3,
+      "candidate_overlap_pct": 100.0,
       "track": "jm_pm",
       "track_label": "JM & Publishing PM",
       "age_decay": 0.0,
       "top_matched_keywords": [
-        "service level agreement",
-        "powerpoint",
-        "excel",
-        "sla"
-      ],
-      "missing_keywords": [
         "production editor"
       ],
-      "summary": "Job Summary: The production editor communicates directly with the author and clients to facilitate the movement of all print and digital products within a program before it moves to the production phase. Role and…",
+      "missing_keywords": [],
+      "summary": "",
       "source_adapter": "straive_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00"
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00"
     },
     {
       "company": "Straive",
@@ -1113,25 +1179,20 @@
       "age_days": null,
       "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a642692cc04d6e",
       "department": "Production Editing",
-      "match_score": 72,
-      "functional_score": 57.3,
-      "candidate_overlap_pct": 80.0,
+      "match_score": 69,
+      "functional_score": 37.3,
+      "candidate_overlap_pct": 100.0,
       "track": "jm_pm",
       "track_label": "JM & Publishing PM",
       "age_decay": 0.0,
       "top_matched_keywords": [
-        "service level agreement",
-        "powerpoint",
-        "excel",
-        "sla"
-      ],
-      "missing_keywords": [
         "production editor"
       ],
-      "summary": "Job Summary: The production editor communicates directly with the author and clients to facilitate the movement of all print and digital products within a program before it moves to the production phase. Roles and…",
+      "missing_keywords": [],
+      "summary": "",
       "source_adapter": "straive_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00"
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00"
     },
     {
       "company": "Straive",
@@ -1147,208 +1208,20 @@
       "age_days": null,
       "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a643f970bd2cb7",
       "department": "Production Editing",
-      "match_score": 72,
-      "functional_score": 57.3,
-      "candidate_overlap_pct": 80.0,
+      "match_score": 69,
+      "functional_score": 37.3,
+      "candidate_overlap_pct": 100.0,
       "track": "jm_pm",
       "track_label": "JM & Publishing PM",
       "age_decay": 0.0,
       "top_matched_keywords": [
-        "service level agreement",
-        "powerpoint",
-        "excel",
-        "sla"
-      ],
-      "missing_keywords": [
         "production editor"
       ],
-      "summary": "Job summary: The production editor communicates directly with the author and clients to facilitate the movement of all print and digital products within a program before it moves to the production phase. Key…",
+      "missing_keywords": [],
+      "summary": "",
       "source_adapter": "straive_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00"
-    },
-    {
-      "company": "Thieme",
-      "base_company": "Thieme",
-      "side": "Client Publisher",
-      "tier": 1,
-      "title": "Editorial Office Coordinator",
-      "location": "Noida, India",
-      "city_bucket": "Noida",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": "2026-11-12",
-      "posted_age": "48 days ago",
-      "age_days": 48,
-      "apply_url": "https://jobs.thieme.com/Editorial-Office-Coordinator-eng-j2037.html",
-      "department": "",
-      "match_score": 71,
-      "functional_score": 100.0,
-      "candidate_overlap_pct": 46.2,
-      "track": "peer_review",
-      "track_label": "Peer Review & Editorial Office",
-      "age_decay": 10.0,
-      "top_matched_keywords": [
-        "quality assurance",
-        "manuscript",
-        "publishing",
-        "editorial",
-        "journals",
-        "journal"
-      ],
-      "missing_keywords": [
-        "editorial coordinator",
-        "research integrity",
-        "editorial manager",
-        "editorial office",
-        "special issues",
-        "peer review",
-        "scholarone"
-      ],
-      "summary": "Back Apply now! Editorial Office Coordinator Thieme Gruppe Noida (India) Work experience Quality Management, Quality Assurance Published: 2026-11-12 Job ID: 2037 Thieme is an award-winning international medical and…",
-      "source_adapter": "thieme_html",
-      "stale": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00"
-    },
-    {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "REQ-1142-JEO",
-      "location": "Chennai",
-      "city_bucket": "Chennai",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a6412e27547f17",
-      "department": "Editorial Support",
-      "match_score": 70,
-      "functional_score": 61.3,
-      "candidate_overlap_pct": 66.7,
-      "track": "peer_review",
-      "track_label": "Peer Review & Editorial Office",
-      "age_decay": 0.0,
-      "top_matched_keywords": [
-        "turnaround",
-        "editorial",
-        "journals",
-        "journal"
-      ],
-      "missing_keywords": [
-        "special issues",
-        "jeo"
-      ],
-      "summary": "Summary: Manage the assigned journals right from the paper submission till the article reaches acceptance/rejection Communicating and developing a mutually beneficial relationship with the journal community. Provide…",
-      "source_adapter": "straive_html",
-      "stale": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00"
-    },
-    {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "REQ_0788 - Project Management",
-      "location": "Chennai",
-      "city_bucket": "Chennai",
-      "work_mode": "Hybrid",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a6368cebf23fce",
-      "department": "Project Management",
-      "match_score": 63,
-      "functional_score": 60.8,
-      "candidate_overlap_pct": 77.8,
-      "track": "jm_pm",
-      "track_label": "JM & Publishing PM",
-      "age_decay": 0.0,
-      "top_matched_keywords": [
-        "publishing operations",
-        "quality control",
-        "copyediting",
-        "pagination",
-        "publishing",
-        "journals",
-        "xml"
-      ],
-      "missing_keywords": [
-        "project manager",
-        "typesetting"
-      ],
-      "summary": "A German-speaking Project Manager for publishing manages academic or commercial books, journals, and digital content workflows from contract to final release . These full-time, remote, or hybrid roles require 3+ years…",
-      "source_adapter": "straive_html",
-      "stale": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00"
-    },
-    {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "REQ-1135-JEO",
-      "location": "Chennai",
-      "city_bucket": "Chennai",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a6412c6065e838",
-      "department": "Editorial Support",
-      "match_score": 62,
-      "functional_score": 49.7,
-      "candidate_overlap_pct": 60.0,
-      "track": "peer_review",
-      "track_label": "Peer Review & Editorial Office",
-      "age_decay": 0.0,
-      "top_matched_keywords": [
-        "editorial",
-        "journals",
-        "journal"
-      ],
-      "missing_keywords": [
-        "special issues",
-        "jeo"
-      ],
-      "summary": "Summary: Manage the assigned journalsright from the paper submission till the article reaches acceptance/rejection Communicating and developinga mutually beneficial relationship with the journal community. Provide…",
-      "source_adapter": "straive_html",
-      "stale": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00"
-    },
-    {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "We Are Hiring: Managing Editor",
-      "location": "Chennai",
-      "city_bucket": "Chennai",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a650d3e183c9d9",
-      "department": "Managing Editing",
-      "match_score": 62,
-      "functional_score": 49.3,
-      "candidate_overlap_pct": 60.0,
-      "track": "jm_pm",
-      "track_label": "JM & Publishing PM",
-      "age_decay": 0.0,
-      "top_matched_keywords": [
-        "manuscript",
-        "powerpoint",
-        "excel"
-      ],
-      "missing_keywords": [
-        "managing editor",
-        "latex"
-      ],
-      "summary": "Job Summary: The Managing Editor is responsible for the successful delivery of projects for a particular product line, from contract signing until delivery of the final product. This includes managing costs, schedules,…",
-      "source_adapter": "straive_html",
-      "stale": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00"
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00"
     },
     {
       "company": "Clarivate",
@@ -1383,7 +1256,7 @@
       ],
       "summary": "About You Bachelor’s degree in any discipline. 2 years of experience in content operations, document review, publishing, or data quality. Strong English reading comprehension, written communication, and analytical…",
       "source_adapter": "workday_cxs",
-      "stale": false,
+      "stale": true,
       "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00"
     },
     {
@@ -1400,9 +1273,9 @@
       "age_days": 27,
       "apply_url": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000164986868-sr-customer-success-executive?oga=true",
       "department": "",
-      "match_score": 57,
+      "match_score": 52,
       "functional_score": 46.3,
-      "candidate_overlap_pct": 85.7,
+      "candidate_overlap_pct": 71.4,
       "track": "jm_pm",
       "track_label": "JM & Publishing PM",
       "age_decay": 0.0,
@@ -1411,50 +1284,49 @@
         "open access",
         "publishing",
         "editorial",
-        "journals",
         "excel"
       ],
       "missing_keywords": [
-        "academic publishing"
+        "academic publishing",
+        "journals"
       ],
       "summary": "Informa is a leading academic publishing, business intelligence, knowledge, and events business, creating unique content and connectivity for customers worldwide. It is listed on the London Stock Exchange and is a…",
       "source_adapter": "smartrecruiters",
       "stale": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00"
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00"
     },
     {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "Hiring For Project Management",
-      "location": "Chennai",
-      "city_bucket": "Chennai",
+      "company": "Oxford University Press",
+      "base_company": "Oxford University Press",
+      "side": "Client Publisher",
+      "tier": 1,
+      "title": "Editorial Manager- Oxford Advantage",
+      "location": "Noida, UP, IN, 201306",
+      "city_bucket": "Noida",
       "work_mode": "Onsite/Unspecified",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a640abdcf0c37a",
-      "department": "Production Editing",
-      "match_score": 53,
-      "functional_score": 37.3,
-      "candidate_overlap_pct": 80.0,
-      "track": "jm_pm",
-      "track_label": "JM & Publishing PM",
+      "posted_date": "2026-12-15",
+      "posted_age": "16 days ago",
+      "age_days": 16,
+      "apply_url": "https://careers.oup.com/job/Noida-Editorial-Manager-Oxford-Advantage-UP-201306/1466330033/",
+      "department": "",
+      "match_score": 49,
+      "functional_score": 44.2,
+      "candidate_overlap_pct": 75.0,
+      "track": "peer_review",
+      "track_label": "Peer Review & Editorial Office",
       "age_decay": 0.0,
       "top_matched_keywords": [
-        "service level agreement",
-        "powerpoint",
-        "excel",
-        "sla"
+        "project manager",
+        "publishing",
+        "editorial"
       ],
       "missing_keywords": [
-        "production editor"
+        "editorial manager"
       ],
-      "summary": "Job Description Job Summary: The production editor communicates directly with the author and clients to facilitate the movement of all print and digital products within a program before it moves to the production…",
-      "source_adapter": "straive_html",
+      "summary": "PURPOSE OF THE JOB The Editorial Manager of Oxford Advantage will plan, execute, review and deliver the next phase of Oxford Advantage working closely with the excellence team (sales) to ensure it is a commercial…",
+      "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00"
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -1466,8 +1338,8 @@
       "city_bucket": "Chennai",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-12-23",
-      "posted_age": "7 days ago",
-      "age_days": 7,
+      "posted_age": "8 days ago",
+      "age_days": 8,
       "apply_url": "https://careers.oup.com/job/Chennai-Editor-Mathematics-TN-600006/1400803333/",
       "department": "",
       "match_score": 46,
@@ -1487,42 +1359,7 @@
       "summary": "About the Role • Location: Chennai Introduction – This is a strong opportunity to join Oxford University Press (OUP) and contribute to shaping high-quality mathematics education for foundational and preparatory levels.…",
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00"
-    },
-    {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "Senior Executive",
-      "location": "Chennai",
-      "city_bucket": "Chennai",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a69b2178cc0024",
-      "department": "SME Editorial Services",
-      "match_score": 45,
-      "functional_score": 58.7,
-      "candidate_overlap_pct": 50.0,
-      "track": "peer_review",
-      "track_label": "Peer Review & Editorial Office",
-      "age_decay": 0.0,
-      "top_matched_keywords": [
-        "publishing",
-        "editorial",
-        "journal"
-      ],
-      "missing_keywords": [
-        "publication ethics",
-        "editor support",
-        "peer review"
-      ],
-      "summary": "Job Description Job Title: Desk Editor Role Profile About Straive: Straive (earlier known as SPi Global) is a market leading content solutions company providing content creation services, course design, data operations…",
-      "source_adapter": "straive_html",
-      "stale": false,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00"
+      "last_successful_fetch": "2026-12-31T01:54:34.725785+00:00"
     }
   ]
 }
