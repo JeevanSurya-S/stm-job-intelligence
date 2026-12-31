@@ -657,7 +657,7 @@ def test_fallback_candidate_profile_locked_facts_and_zero_pii() -> None:
     certs = fb.get("certifications") or []
     assert len(certs) == 3
     certs_joined = " ".join(certs).lower()
-    for expected in ["cope", "elsevier researcher academy", "clarivate web of science academy", "fundamentals of peer review", "open science", "research metrics"]:
+    for expected in ["certified peer reviewer course", "cope", "elsevier researcher academy", "clarivate web of science academy", "fundamentals of peer review", "open science", "research metrics"]:
         assert expected in certs_joined
     assert "http" not in certs_joined
 
@@ -834,3 +834,74 @@ def test_pwa_sw_v8_and_iphone17_controls() -> None:
         "toast-region",
     ]:
         assert f'id="{required_id}"' in html, f"Missing element id={required_id} in docs/index.html"
+
+
+def _load_script1():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("script1_wide", ROOT / "script1_profile_audit.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_update_packs_and_resume_pdfs_are_complete_and_quarantined(tmp_path: Path) -> None:
+    import re
+    import subprocess
+
+    from stm_intel.nlp_audit import generate_update_files, parse_certifications
+    from stm_intel.pdf_parser import extract_pdf_text
+
+    s1 = _load_script1()
+    var_a, var_b = s1.write_resume_variants(tmp_path)
+    jds = [{"company": "Elsevier", "title": "Journal Manager", "description": "peer review, ScholarOne, LaTeX, open access", "track": "jm_pm"}]
+    paths = generate_update_files(tmp_path, jds, CFG, var_a.read_text(), var_b.read_text())
+    assert [p.name for p in paths] == ["update_linkedin.txt", "update_naukri.txt", "update_github_portfolio.txt", "update_resume.txt"]
+    assert len(parse_certifications(CFG)) == 10
+
+    banned = ["scholarone", "editorial manager", "commissioning", "editorial board", "latex"]
+    for path in paths:
+        text = path.read_text()
+        live, dna = text.split("DO NOT ADD UNLESS VERIFIED")
+        assert "Certified Peer Reviewer Course" in live
+        for term in banned:
+            assert term not in live.lower() and term in dna.lower(), (path.name, term)
+    for title, limit, path in (("HEADLINE (", 220, paths[0]), ("RESUME HEADLINE (", 250, paths[1])):
+        headline = path.read_text().split(title, 1)[1].split("\n")[2]
+        assert 0 < len(headline) <= limit
+
+    for variant in (var_a, var_b):
+        assert "Certified Peer Reviewer Course" in variant.read_text()
+    pdfs = s1.build_local_resumes(tmp_path, tmp_path / "profiles", var_a, var_b)
+    for pdf in pdfs:
+        low = " ".join(extract_pdf_text(pdf)["text"].split()).lower()
+        assert "certified peer reviewer course" in low
+        assert "[full name]" not in low and "[phone]" not in low
+        assert not any(term in low for term in banned)
+
+    for rel in ["outputs/update_linkedin.txt", "outputs/Jeevan_Surya_Resume_JM_Ops.pdf",
+                "inputs/my_profiles/contact.txt", "data/wide_jds.json"]:
+        assert subprocess.run(["git", "check-ignore", "-q", rel], cwd=str(ROOT)).returncode == 0, rel
+
+
+def test_existing_resume_is_not_overwritten_without_contact_details(tmp_path: Path) -> None:
+    s1 = _load_script1()
+    var_a, var_b = s1.write_resume_variants(tmp_path)
+    profiles = tmp_path / "profiles"
+    profiles.mkdir()
+    (profiles / "resume.pdf").write_bytes(b"real resume")
+    s1.build_local_resumes(tmp_path, profiles, var_a, var_b)
+    assert (profiles / "resume.pdf").read_bytes() == b"real resume"
+
+
+def test_wide_scrape_dual_layer_filter() -> None:
+    s1 = _load_script1()
+    body = "Manage journal manuscripts, peer review and production schedules with authors."
+    assert s1.classify_wide_role("Journal Manager", body) == "jm_pm"
+    assert s1.classify_wide_role("Peer Review Coordinator", body) == "peer_review"
+    for title in ["General Manager", "Copy Editor", "Copy Editing Lead", "Pre-editing Associate",
+                  "Language Editor", "Proofreader", "LaTeX Pagination", "Typesetter", "Quality Controller",
+                  "IT Project Manager", "Product Manager", "Editorial Intern"]:
+        assert s1.classify_wide_role(title, body) is None, title
+    assert s1.classify_wide_role("Production Editor", "Video production for a film studio.") is None
+    assert s1.classify_wide_role("Project Editor", "PhD required. Edit journal manuscripts.", "Nature") == "jm_pm"

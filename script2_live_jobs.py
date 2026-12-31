@@ -15,6 +15,7 @@ import argparse
 import csv
 import json
 import logging
+import re
 import sys
 from collections import Counter
 from datetime import datetime, timezone
@@ -63,9 +64,16 @@ def load_candidate_context(resume_path: Path, cfg: dict[str, Any]) -> tuple[list
     cert_entries = [str(c) for c in (fallback.get("certifications") or [])]
     cert_terms = [
         t
-        for t in ("cope", "publication ethics", "open science", "research metrics", "peer review")
+        for t in ("cope", "publication ethics", "open science", "research metrics", "peer review", "certified peer reviewer")
         if any(t in c.lower() for c in cert_entries)
     ]
+    # Index every individual course name ("Issuer: Course (8h), Course (Dec 2026)")
+    for entry in cert_entries:
+        courses = entry.split(": ", 1)[-1]
+        cert_terms.extend(
+            re.sub(r"\s*\([^)]*\)", "", course).strip().lower()
+            for course in courses.split(", ")
+        )
     raw_terms = [
         *(str(s).lower() for s in fallback.get("skills", [])),
         *(str(s).lower() for s in fallback.get("verified_systems", [])),

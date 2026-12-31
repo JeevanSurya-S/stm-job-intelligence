@@ -529,7 +529,7 @@ def generate_copy_paste_pack(
         "Proof Central",
         "Metadata Management",
         "Metadata Validation",
-        "Journal Style Sheets (JSS)",
+        "JSS",
         "Open Access Workflows",
         "Article Processing Charges (APC)",
         "Production Editor Workflows",
@@ -582,7 +582,6 @@ def generate_copy_paste_pack(
         "Production Tracking System",
         "Proof Central",
         "Elsevier EW Site",
-        "Journal Style Sheets",
         "JSS",
         "Manuscript Management",
         "Metadata Management",
@@ -786,7 +785,7 @@ def generate_copy_paste_pack(
         "1–2 day SLAs and 60-minute turnaround on closed-task requests. Star Performer Award",
         "(#1 Associate, 2023) & 5-Year Long Service Award (Dec 2026).",
         "- Platforms & Production: Elsevier PTS, EW Site, Proof Central, XML order generation,",
-        "  Journal Style Sheets (JSS), issue mapping, pagination & copyediting coordination.",
+        "  JSS, issue mapping, pagination & copyediting coordination.",
         "- Governance & Quality: 35–40 metadata fields audited per manuscript; embargo,",
         "  release-hold, copyright, license, APC waiver & Open Access (OAF) query resolution.",
         "- Operations & Leadership: Stakeholder management (UK/US Journal Managers, editors,",
@@ -806,7 +805,7 @@ def generate_copy_paste_pack(
         "  Reporting | Root Cause Analysis | Business Continuity | SOP & Policy Compliance",
         "• Production, Proofs & Metadata: Journal Production Workflows | Metadata Auditing",
         "  (35–40 Fields) | QA / QC | Proof Central Corrections | XML Order Triggers |",
-        "  Journal Style Sheets (JSS) | Copyediting & Pagination Coordination | Color Graphics",
+        "  JSS | Copyediting & Pagination Coordination | Color Graphics",
         "• Open Access & Compliance: Embargo & Release-Hold Control | Copyright & License",
         "  Compliance | Open Access (OAF) Queries | APC Waivers & Invoices | Privacy Removals",
         "• Stakeholder & Team Leadership: Stakeholder Management (UK/US Journal Managers,",
@@ -1056,3 +1055,292 @@ def build_pdf_audit_report(
     elems.append(pt)
 
     doc.build(elems)
+
+
+# ---------------------------------------------------------------------------
+# Standalone copy-paste packs (update_*.txt) and ATS resume PDFs
+# ---------------------------------------------------------------------------
+
+QUARANTINE_HEADING = "DO NOT ADD UNLESS VERIFIED"
+QUARANTINED_TERMS = ["ScholarOne", "Editorial Manager", "commissioning", "editorial board", "LaTeX"]
+
+# label -> phrases counted in JDs. Every label is verified experience or completed coursework.
+VERIFIED_SKILLS: dict[str, tuple[str, ...]] = {
+    "Publishing Operations": ("publishing operations",),
+    "Journal Management": ("journal management", "journal manager"),
+    "Journal Administration": ("journal administration", "journal administrator"),
+    "Production Editor Workflows": ("production editor", "production editing"),
+    "Journal Production": ("journal production", "production workflow"),
+    "Stakeholder Management": ("stakeholder management", "stakeholders"),
+    "STM Publishing": ("stm publishing", "stm"),
+    "Scholarly Publishing": ("scholarly publishing", "academic publishing"),
+    "Peer Review (Certified Training)": ("peer review",),
+    "Publication Ethics (COPE Training)": ("publication ethics", "cope"),
+    "Open Science": ("open science",),
+    "Research Metrics": ("research metrics", "impact factor"),
+    "Research Integrity": ("research integrity",),
+    "Open Access": ("open access",),
+    "Elsevier PTS": ("elsevier pts", "production tracking system"),
+    "Proof Central": ("proof central",),
+    "JSS": ("jss", "journal style sheets"),
+    "XML / JATS Order Generation": ("xml", "jats"),
+    "Metadata Validation": ("metadata validation", "metadata"),
+    "Metadata Management": ("metadata management", "metadata"),
+    "SLA Management": ("sla", "service level agreement"),
+    "TAT Management": ("tat", "turnaround"),
+    "Quality Assurance": ("quality assurance", "qa"),
+    "Quality Control": ("quality control",),
+    "Process Improvement": ("process improvement",),
+    "Continuous Improvement": ("continuous improvement",),
+    "Operational Excellence": ("operational excellence",),
+    "Journal Performance": ("journal performance",),
+    "Data Analysis": ("data analysis",),
+    "Onboarding": ("onboarding",),
+    "Mentoring": ("mentoring",),
+    "Team Leadership": ("team leadership",),
+    "Escalation Management": ("escalation", "escalations"),
+    "Author Support": ("author support", "authors"),
+    "Editor Support": ("editor support", "editors"),
+    "Editorial Coordination": ("editorial coordination", "editorial coordinator"),
+    "Manuscript Management": ("manuscript management", "manuscripts", "manuscript"),
+    "Copyediting Coordination": ("copyediting",),
+    "Typesetting Coordination": ("typesetting",),
+    "Pagination Coordination": ("pagination",),
+    "Proofing": ("proofing", "proofs", "proofreading"),
+    "Embargo Management": ("embargo",),
+    "Copyright Compliance": ("copyright",),
+    "License Compliance": ("license", "licensing"),
+    "APC / OAF Billing Checks": ("apc", "article processing charge"),
+    "Cross-Functional Collaboration": ("cross-functional",),
+    "Business Continuity": ("business continuity",),
+    "SOP Compliance": ("sop", "standard operating procedures"),
+    "Microsoft Excel": ("excel",),
+    "Microsoft Word": ("microsoft word",),
+}
+
+
+def parse_certifications(cfg: dict[str, Any]) -> list[tuple[str, str]]:
+    """Expand grouped YAML certification lines into (issuer, course) pairs."""
+    pairs: list[tuple[str, str]] = []
+    for entry in cfg.get("fallback_candidate_profile", {}).get("certifications", []):
+        issuer, courses = entry.split(": ", 1)
+        courses = re.sub(r"\s*\(Dec 2026\)\s*$", "", courses)
+        pairs.extend((issuer, course.strip()) for course in courses.split(", "))
+    return pairs
+
+
+def rank_verified_skills(jds: list[dict[str, Any]], tier_of: dict[str, int]) -> list[dict[str, Any]]:
+    """Count JDs mentioning each verified skill, split by tier and role track."""
+    rows = [
+        {"skill": label, "total": 0, "tier1": 0, "tier2": 0, "jm_pm": 0, "peer_review": 0}
+        for label in VERIFIED_SKILLS
+    ]
+    for jd in jds:
+        text = normalize_text(f"{jd.get('title', '')} {jd.get('description', '')}")
+        tier = tier_of.get(str(jd.get("company", "")).lower())
+        for row in rows:
+            if any(phrase_present(p, text) for p in VERIFIED_SKILLS[row["skill"]]):
+                row["total"] += 1
+                if tier in (1, 2):
+                    row[f"tier{tier}"] += 1
+                if jd.get("track") in ("jm_pm", "peer_review"):
+                    row[jd["track"]] += 1
+    rows.sort(key=lambda r: -r["total"])  # stable: ties keep the curated order
+    return rows
+
+
+def _quarantine_block() -> list[str]:
+    return [
+        "",
+        "=" * 72,
+        QUARANTINE_HEADING,
+        "=" * 72,
+        "No hands-on experience is on record for these. Certificates show training,",
+        "not use of the system or ownership of the duty. Do not paste them anywhere.",
+        *(f"  - {term}" for term in QUARANTINED_TERMS),
+        "",
+    ]
+
+
+def _section(title: str, *body: str) -> list[str]:
+    return ["", "-" * 72, title, "-" * 72, *body]
+
+
+def generate_update_files(
+    out_dir: str | Path,
+    jds: list[dict[str, Any]],
+    cfg: dict[str, Any],
+    resume_a: str,
+    resume_b: str,
+) -> list[Path]:
+    """Write update_linkedin/naukri/github_portfolio/resume.txt (all gitignored)."""
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    tier_of = {str(c["name"]).lower(): int(c["tier"]) for c in cfg.get("companies", [])}
+    ranked = rank_verified_skills(jds, tier_of)
+    skills = [r["skill"] for r in ranked]
+    certs = parse_certifications(cfg)
+    grouped = list(cfg.get("fallback_candidate_profile", {}).get("certifications", []))
+
+    li_head = (
+        "Journal Administration & Publishing Operations | Journal Manager Coordination | "
+        "Production Editor Workflows | Peer Review Coordinator Focus (Certified Training) | "
+        "Elsevier PTS | 35+ STM Journals"
+    )
+    nk_head = (
+        "Journal Administration & Publishing Operations | 5+ Yrs STM | Journal Manager Coordination | "
+        "Production Editor Workflows | Elsevier PTS | Proof Central | XML/JATS | Metadata | SLA | "
+        "Open Access | Certified Peer Reviewer Course | COPE Ethics"
+    )
+    assert len(li_head) <= 220 and len(nk_head) <= 250
+
+    about = [
+        "I work in STM journal operations at TNQTech, where for 5+ years I have supported",
+        "35+ Elsevier journals: 50+ manuscripts a day (1,000+ a month), 1-2 day SLAs and a",
+        "60-minute turnaround on post-completion requests.",
+        "",
+        "My day covers Elsevier PTS and Proof Central, JSS, XML/JATS order generation,",
+        "metadata validation, APC/OAF billing checks, embargo and licence/copyright",
+        "compliance, and correspondence with UK/US Journal Managers, editors and authors.",
+        "I also resolve escalations, onboard new joiners and provide team backup.",
+        "",
+        "Alongside this work I completed 10 courses in December 2026 on peer review,",
+        "publishing and publication ethics (COPE, Elsevier Researcher Academy, Clarivate),",
+        "including the Certified Peer Reviewer Course. These are training credentials and",
+        "complement my post-acceptance production experience.",
+    ]
+    bullets = [
+        "- Supported journal production for 35+ Elsevier STM journals: 50+ manuscripts/day",
+        "  (1,000+/month) within 1-2 day SLAs.",
+        "- Validated metadata and generated XML/JATS orders in Elsevier PTS; checked JSS compliance.",
+        "- Handled proof corrections in Proof Central and closed post-completion requests in 60 minutes.",
+        "- Ran embargo, licence/copyright and APC/OAF billing checks before release.",
+        "- Managed stakeholder correspondence with UK/US Journal Managers, editors and authors,",
+        "  including escalation resolution.",
+        "- Onboarded new hires and provided team backup.",
+    ]
+    tools = "Elsevier PTS, Proof Central, JSS, XML/JATS, Metadata Validation, MS Excel"
+    cert_list = [f"{i:2d}. {course} | Issuer: {issuer} | Issue date: Dec 2026" for i, (issuer, course) in enumerate(certs, 1)]
+
+    linkedin = [
+        "LINKEDIN UPDATE PACK",
+        *_section(f"HEADLINE ({len(li_head)}/220)", li_head),
+        *_section("CURRENT TITLE (keep your real title)", "Senior Associate - Journal Administration | TNQTech"),
+        *_section("ABOUT", *about),
+        *_section("EXPERIENCE BULLETS", *bullets),
+        *_section(f"SKILLS ({len(skills)}, ordered by JD frequency)", *(f"{i:2d}. {s}" for i, s in enumerate(skills, 1))),
+        *_section("LICENSES & CERTIFICATIONS (add each one)", *cert_list),
+        *_section(
+            "RECRUITER CHECKLIST",
+            "[ ] Location set to Chennai; add preferred job locations.",
+            "[ ] Open to Work: choose 'Recruiters only'. LinkedIn cannot guarantee your",
+            "    employer's own recruiters will not see it.",
+            "[ ] Turn off 'share profile updates with your network' before editing.",
+        ),
+        *_quarantine_block(),
+    ]
+    key_skills = skills[:30]
+    naukri = [
+        "NAUKRI UPDATE PACK",
+        *_section(f"RESUME HEADLINE ({len(nk_head)}/250)", nk_head),
+        *_section("KEY SKILLS (30, highest JD frequency first)", ", ".join(key_skills)),
+        *_section("PROFILE SUMMARY", *about),
+        *_section("IT / PUBLISHING TOOLS", tools),
+        *_section("CERTIFICATIONS", *grouped),
+        *_section(
+            "RESDEX FIELD CHECKLIST",
+            "[ ] Experience: exact years and months (Sep 2021 to Dec 2026 = 5 years 3 months).",
+            "[ ] Current and expected CTC: fill in your real figures.",
+            "[ ] Locations: Chennai, Puducherry, Bengaluru, Noida, Delhi-NCR, Madurai, Remote.",
+            "[ ] Profile completeness 100%.",
+            "[ ] Refresh the profile every fortnight.",
+            "[ ] Block your current employer in profile visibility settings.",
+        ),
+        *_quarantine_block(),
+    ]
+    by_issuer: list[str] = []
+    for issuer in dict.fromkeys(i for i, _ in certs):
+        by_issuer += [issuer, *(f"  - {course} (Dec 2026)" for i, course in certs if i == issuer)]
+    meta_desc = "S. Jeevan Surya: STM journal and publishing operations, Elsevier PTS, production workflows, peer review and publication ethics training."
+    portfolio = [
+        "GITHUB PORTFOLIO UPDATE PACK (jeevansurya-s.github.io)",
+        *_section("HERO", "Title: Journal Administration & Publishing Operations",
+                  "Tagline: 5+ years keeping STM journal production accurate and on time."),
+        *_section("ABOUT OVERVIEW", *about),
+        *_section("CORE COMPETENCIES & TOOLS", " | ".join(skills[:24]), tools),
+        *_section("EXPERIENCE & IMPACT", "35+ journals | 1,000+ manuscripts/month | 1-2 day SLAs | 60-minute post-completion TAT", *bullets),
+        *_section("CERTIFICATIONS", *by_issuer),
+        *_section(
+            "HTML META TAGS",
+            f'<meta name="description" content="{meta_desc}">',
+            f'<meta name="keywords" content="{", ".join(skills[:20])}">',
+        ),
+        *_quarantine_block(),
+    ]
+    matrix = [f"{'Keyword':<36}{'All':>5}{'T1':>5}{'T2':>5}{'JM/PM':>7}{'PeerRev':>9}"]
+    matrix += [
+        f"{r['skill']:<36}{r['total']:>5}{r['tier1']:>5}{r['tier2']:>5}{r['jm_pm']:>7}{r['peer_review']:>9}"
+        for r in ranked[:30]
+    ]
+    resume = [
+        "RESUME UPDATE PACK",
+        *_section(f"MASTER KEYWORD MATRIX (top 30; JD hit counts from {len(jds)} JDs)", *matrix),
+        *_section("TRACK A: JOURNAL MANAGER / PUBLISHING OPS / PRODUCTION EDITOR", resume_a),
+        *_section("TRACK B: PEER REVIEW COORDINATOR / EDITORIAL OFFICE / JEO", resume_b),
+        *_quarantine_block(),
+    ]
+
+    paths = []
+    for name, lines in (
+        ("update_linkedin.txt", linkedin),
+        ("update_naukri.txt", naukri),
+        ("update_github_portfolio.txt", portfolio),
+        ("update_resume.txt", resume),
+    ):
+        path = out / name
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        paths.append(path)
+    return paths
+
+
+def build_resume_pdf(text: str, output_path: str | Path, contact: dict[str, str] | None = None) -> Path:
+    """Single-column, table-free ATS PDF from a resume variant. Contact data comes only from a local file."""
+    contact = contact or {}
+    out = Path(output_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    styles = getSampleStyleSheet()
+    name_st = ParagraphStyle("N", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=15, leading=19)
+    head_st = ParagraphStyle("H", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=11, leading=14, spaceBefore=8, spaceAfter=3)
+    body_st = ParagraphStyle("B", parent=styles["Normal"], fontName="Helvetica", fontSize=10.5, leading=13)
+    bullet_st = ParagraphStyle("L", parent=body_st, leftIndent=10, firstLineIndent=-10)
+
+    # Join hard-wrapped lines back into paragraphs
+    blocks: list[str] = []
+    joinable = False
+    for line in text.splitlines()[2:]:  # drop the [FULL NAME] / contact placeholder lines
+        stripped = line.strip()
+        if not stripped:
+            joinable = False
+        elif stripped.startswith("Senior Associate") or stripped.isupper() or stripped.startswith(("•", "Portfolio:", "TARGET ROLES")):
+            blocks.append(stripped)
+            joinable = not stripped.isupper() and stripped.startswith("•")
+        elif joinable:
+            blocks[-1] += " " + stripped
+        else:
+            blocks.append(stripped)
+            joinable = True
+
+    esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    contact_line = " | ".join(
+        v for v in (contact.get("city") or "Chennai, India", contact.get("phone"), contact.get("email"), contact.get("linkedin")) if v
+    )
+    name = contact.get("name") or "S. Jeevan Surya"
+    story: list[Any] = [Paragraph(esc(name), name_st), Paragraph(esc(contact_line), body_st)]
+    for block in blocks:
+        style = head_st if block.isupper() else bullet_st if block.startswith("•") else body_st
+        story.append(Paragraph(esc(block), style))
+    SimpleDocTemplate(
+        str(out), pagesize=A4, leftMargin=16 * mm, rightMargin=16 * mm, topMargin=13 * mm,
+        bottomMargin=13 * mm, title=f"{name} - Resume", author=name,
+    ).build(story)
+    return out

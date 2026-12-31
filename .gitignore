@@ -11,6 +11,10 @@ outputs/profile_audit_report.pdf
 outputs/profile_optimization_copy_paste.txt
 outputs/resume_variant_a_jm_ops.txt
 outputs/resume_variant_b_peer_review.txt
+outputs/update_*.txt
+outputs/Jeevan_Surya_Resume_*.pdf
+inputs/my_profiles/contact.txt
+data/wide_jds.json
 # Keep structured public-safe feeds tracked
 !docs/data/active_jobs.json
 !outputs/active_jobs.csv

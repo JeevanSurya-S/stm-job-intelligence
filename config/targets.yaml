@@ -55,7 +55,7 @@ fallback_candidate_profile:
     - "MBA (Business Administration, pursuing 2026–2028)"
   certifications:
     - "Committee on Publication Ethics (COPE): Introduction to Publication Ethics (Dec 2026)"
-    - "Elsevier Researcher Academy: Fundamentals of Peer Review (8h), Fundamentals of Publishing (7.5h), Ethics (4.75h), Open Science (4h), Research Metrics (Dec 2026)"
+    - "Elsevier Researcher Academy: Fundamentals of Peer Review (8h), Fundamentals of Publishing (7.5h), Ethics (4.75h), Open Science (4h), Certified Peer Reviewer Course (3.25h), Research Metrics (Dec 2026)"
     - "Clarivate Web of Science Academy: An Introduction to Peer Review, An Introduction to Ethical Publishing Behavior, Good Citation Behavior (Dec 2026)"
   verified_metrics:
     journals_managed: "35+ Elsevier STM journals"
@@ -161,6 +161,7 @@ fallback_candidate_profile:
     - "research metrics"
     - "peer review (certified training)"
     - "peer review"
+    - "certified peer reviewer"
 
 companies:
   # Tier 1 — Client-Side Publishers (Vendor-to-Client target)
