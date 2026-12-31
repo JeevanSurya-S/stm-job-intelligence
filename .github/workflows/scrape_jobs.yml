@@ -75,6 +75,7 @@ jobs:
             echo "No changes in the job feed or role history — skipping commit."
           else
             git commit -m "chore(jobs): refresh active STM openings [skip ci]"
+            git pull --rebase
             git push
           fi
 
