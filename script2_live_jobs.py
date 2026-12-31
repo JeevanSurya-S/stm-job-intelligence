@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
+from stm_intel.roles import target_role, update_history
 from stm_intel.config import load_config
 from stm_intel.http_client import CachedRateLimitedClient
 from stm_intel.matching import (
@@ -313,7 +314,9 @@ def main() -> int:
 
             score_info = score_job_against_candidate(row, candidate_terms, candidate_text_norm, cfg)
             # Enforce strict post-acceptance STM relevance & match thresholds
-            if score_info["functional_score"] < min_functional_score or score_info["match_score"] < min_match_score:
+            if not row.get("title_only") and (
+                score_info["functional_score"] < min_functional_score or score_info["match_score"] < min_match_score
+            ):
                 continue
 
             age_days = row.get("age_days")
@@ -351,7 +354,11 @@ def main() -> int:
                 "age_decay": score_info["age_decay"],
                 "top_matched_keywords": score_info["top_matched_keywords"],
                 "missing_keywords": score_info["missing_keywords"],
-                "summary": build_summary_snippet(desc, 220),
+                "summary": (
+                    "Description not read (portal rate limit). Open the link to check the role."
+                    if row.get("title_only") else build_summary_snippet(desc, 220)
+                ),
+                "target_role": target_role(title),
                 "description": desc,
                 "source_adapter": row.get("source_adapter", ""),
             })
@@ -389,6 +396,9 @@ def main() -> int:
             j.get("title", ""),
         )
     )
+
+    added = update_history(ROOT / "data" / "role_history.json", deduped, now_iso[:10])
+    logger.info("Target-role history: %d new openings", added)
 
     # Strip full JD body from PWA JSON so mobile payload stays super fast & small
     pwa_jobs = []

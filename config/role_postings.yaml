@@ -1,0 +1,12 @@
+# Public job ads read by hand on 2026-12-31. Titles and keyword labels only, no ad text.
+# read: page = the ad was opened; snippet = only a search-result excerpt was seen.
+- {role: peer_review, title: "Peer Review Lead / Senior Editorial Coordinator", company: Exeter Premedia, read: page,
+   keywords: [Peer Review, Manuscript Tracking, Reviewer Management, SLA / TAT Compliance, KPI Reporting, SOPs, Escalation Handling, Mentoring & Training, Vendor Management, Stakeholder Management, Microsoft Office, ScholarOne, Editorial Manager]}
+- {role: peer_review, title: "Senior Peer Review Associate", company: SAGE, read: page,
+   keywords: [Peer Review, Manuscript Screening, Author & Editor Communication, KPI Reporting, Mentoring & Training, SAGE Track, ScholarOne]}
+- {role: peer_review, title: "Editorial Coordinator - Peer Review", company: SAGE, read: page,
+   keywords: [Peer Review, Journal Operations, Vendor Management, Stakeholder Management, Process Improvement, Agile, SLA / TAT Compliance, Manuscript Screening, Manuscript Tracking, KPI Reporting, Escalation Handling, Microsoft Office]}
+- {role: journal_manager, title: "Journal Manager", company: Elsevier, read: snippet,
+   keywords: [Customer Service, Production Workflow, KPI Reporting, Process Improvement, Quality Assurance, Stakeholder Management]}
+- {role: journal_manager, title: "Project Manager, Journals", company: Thieme, read: page,
+   keywords: [Stakeholder Management, Author & Editor Communication, Production Workflow, Quality Assurance, Copyediting & Typesetting, KPI Reporting, Project Management]}

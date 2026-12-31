@@ -36,6 +36,8 @@ from stm_intel.nlp_audit import (
     build_weighted_keyword_dictionary,
     generate_copy_paste_pack,
 )
+import yaml
+from stm_intel.roles import keyword_report
 from stm_intel.pdf_parser import analyze_document_structure, extract_pdf_text
 from stm_intel.scrapers import scrape_company
 
@@ -207,13 +209,17 @@ def generate_resume_variant_b_peer_review() -> str:
     return "\n".join(lines)
 
 
+def expand_jss(text: str) -> str:
+    return re.sub(r"\bJSS\b", "Journal Style Sheets (JSS)", text, count=1)
+
+
 def write_resume_variants(out_dir: Path) -> tuple[Path, Path]:
     """Write both local .gitignore'd dual-track resume variants to outputs/."""
     out_dir.mkdir(parents=True, exist_ok=True)
     var_a_path = out_dir / "resume_variant_a_jm_ops.txt"
     var_b_path = out_dir / "resume_variant_b_peer_review.txt"
-    var_a_path.write_text(generate_resume_variant_a_jm_ops(), encoding="utf-8")
-    var_b_path.write_text(generate_resume_variant_b_peer_review(), encoding="utf-8")
+    var_a_path.write_text(expand_jss(generate_resume_variant_a_jm_ops()), encoding="utf-8")
+    var_b_path.write_text(expand_jss(generate_resume_variant_b_peer_review()), encoding="utf-8")
     return var_a_path, var_b_path
 
 
@@ -481,6 +487,11 @@ def main() -> int:
         var_a_path.read_text(encoding="utf-8"), var_b_path.read_text(encoding="utf-8"),
     )
     resume_pdfs = build_local_resumes(out_dir, profiles_dir, var_a_path, var_b_path)
+    postings = yaml.safe_load((ROOT / "config" / "role_postings.yaml").read_text(encoding="utf-8"))
+    resume_text = var_a_path.read_text(encoding="utf-8") + var_b_path.read_text(encoding="utf-8")
+    (out_dir / "recruiter_keywords.txt").write_text(
+        keyword_report(postings, ROOT / "data" / "role_history.json", resume_text), encoding="utf-8"
+    )
     for path in (*update_paths, *resume_pdfs):
         print(f"  {path.stat().st_size:>7} bytes  {path}")
     # Audit the resume.pdf that is now in place (LinkedIn/Naukri only if exported locally)

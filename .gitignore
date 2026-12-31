@@ -34,3 +34,4 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+outputs/recruiter_keywords.txt

@@ -299,7 +299,7 @@ def test_workday_keeps_going_after_one_rate_limited_detail(monkeypatch) -> None:
 
     company = next(c for c in CFG["companies"] if c["name"] == "Wiley")
     jobs, status = scrapers.scrape_workday_cxs(company, FakeClient(), CFG)
-    assert len(jobs) == 2
+    assert len(jobs) == 3 and [bool(j.get("title_only")) for j in jobs].count(True) == 1
     assert status["status"] == "partial"
 
 
@@ -905,3 +905,45 @@ def test_wide_scrape_dual_layer_filter() -> None:
         assert s1.classify_wide_role(title, body) is None, title
     assert s1.classify_wide_role("Production Editor", "Video production for a film studio.") is None
     assert s1.classify_wide_role("Project Editor", "PhD required. Edit journal manuscripts.", "Nature") == "jm_pm"
+
+
+def test_target_role_matching_and_history(tmp_path):
+    from stm_intel.roles import keyword_report, target_role, update_history
+
+    assert target_role("Journal Manager-1026-CHN") == "journal_manager"
+    assert target_role("Project Manager, Journals") == "journal_manager"
+    assert target_role("Senior Editorial Coordinator") == "peer_review"
+    assert target_role("Publishing Director, Journals") is None
+    assert target_role("Journal Sales Manager") is None
+
+    path = tmp_path / "history.json"
+    job = {"title": "Peer Review Coordinator", "company": "X", "apply_url": "u", "description": "ScholarOne and SLAs secret text"}
+    assert update_history(path, [job], "2026-12-31") == 1
+    assert update_history(path, [{**job, "description": ""}], "2027-01-01") == 0
+    saved = path.read_text()
+    assert "secret text" not in saved and "ScholarOne" in saved and "2026-12-31" in saved
+
+    report = keyword_report([], path, "SLAs peer review")
+    assert report.index("ScholarOne") > report.index("DO NOT ADD UNLESS VERIFIED", report.index("PEER REVIEW"))
+
+
+def test_rate_limited_target_roles_stay_visible(monkeypatch):
+    from stm_intel import scrapers
+    from stm_intel.http_client import BlockedPortalError
+
+    class Limited:
+        def post_json(self, *a, **k):
+            return {"total": 2, "jobPostings": [
+                {"title": "Journal Manager", "externalPath": "/job/a", "locationsText": "Chennai, India", "postedOn": "Posted Today"},
+                {"title": "Editorial Project Manager", "externalPath": "/job/b", "locationsText": "Chennai, India", "postedOn": "Posted Today"},
+            ]}
+
+        def get_json(self, *a, **k):
+            raise BlockedPortalError("HTTP 429")
+
+    monkeypatch.setattr(scrapers.time, "sleep", lambda s: None)
+    cfg = load_config(ROOT / "config" / "targets.yaml")
+    company = next(c for c in cfg["companies"] if c["name"] == "Elsevier")
+    jobs, status = scrapers.scrape_workday_cxs(company, Limited(), cfg)
+    assert [j["title"] for j in jobs] == ["Journal Manager"]
+    assert jobs[0]["title_only"] and status["status"] == "partial"

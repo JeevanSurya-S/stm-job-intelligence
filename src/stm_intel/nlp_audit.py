@@ -1309,9 +1309,9 @@ def build_resume_pdf(text: str, output_path: str | Path, contact: dict[str, str]
     out = Path(output_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     styles = getSampleStyleSheet()
-    name_st = ParagraphStyle("N", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=15, leading=19)
-    head_st = ParagraphStyle("H", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=11, leading=14, spaceBefore=8, spaceAfter=3)
-    body_st = ParagraphStyle("B", parent=styles["Normal"], fontName="Helvetica", fontSize=10.5, leading=13)
+    name_st = ParagraphStyle("N", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=14, leading=17)
+    head_st = ParagraphStyle("H", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=10.5, leading=13, spaceBefore=5, spaceAfter=2)
+    body_st = ParagraphStyle("B", parent=styles["Normal"], fontName="Helvetica", fontSize=10, leading=11.8)
     bullet_st = ParagraphStyle("L", parent=body_st, leftIndent=10, firstLineIndent=-10)
 
     # Join hard-wrapped lines back into paragraphs
@@ -1340,7 +1340,7 @@ def build_resume_pdf(text: str, output_path: str | Path, contact: dict[str, str]
         style = head_st if block.isupper() else bullet_st if block.startswith("•") else body_st
         story.append(Paragraph(esc(block), style))
     SimpleDocTemplate(
-        str(out), pagesize=A4, leftMargin=16 * mm, rightMargin=16 * mm, topMargin=13 * mm,
-        bottomMargin=13 * mm, title=f"{name} - Resume", author=name,
+        str(out), pagesize=A4, leftMargin=12 * mm, rightMargin=12 * mm, topMargin=10 * mm,
+        bottomMargin=10 * mm, title=f"{name} - Resume", author=name,
     ).build(story)
     return out

@@ -16,6 +16,7 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 
 from .http_client import BlockedPortalError, CachedRateLimitedClient
+from .roles import target_role
 from .matching import (
     classify_location,
     is_closed_or_expired,
@@ -178,6 +179,8 @@ def scrape_workday_cxs(
                 continue
             priority = func_score + (20.0 if is_india_hint else 0.0)
 
+        if target_role(title):
+            priority += 200.0
         candidates.append((priority, p))
 
     candidates.sort(key=lambda x: (-x[0], x[1].get("title", "")))
@@ -189,6 +192,7 @@ def scrape_workday_cxs(
     settings = cfg.get("settings", {})
     detail_ttl = float(settings.get("detail_cache_ttl_hours", 168))
     cooldown = float(settings.get("rate_limit_cooldown_seconds", 120))
+    read_paths: set[str] = set()
     for _, p in candidates:
         if fetched >= max_jd_fetches:
             break
@@ -212,6 +216,7 @@ def scrape_workday_cxs(
         consecutive_429 = 0
 
         fetched += 1
+        read_paths.add(ext_path)
         info = det.get("jobPostingInfo") or {}
         title = (info.get("title") or p.get("title") or "").strip()
         desc_html = info.get("jobDescription") or ""
@@ -252,6 +257,26 @@ def scrape_workday_cxs(
             department="Macmillan / Springer Nature" if ("macmillan" in desc_text.lower() and company["name"] == "Springer Nature") else "",
             description=desc_text,
         )
+        jobs.append(job)
+
+    # A rate-limited description must not hide an opening whose title is a target role
+    fetched_urls = {j["apply_url"] for j in jobs}
+    for _, p in candidates if mode == "live" and skipped_429 else []:
+        title = (p.get("title") or "").strip()
+        loc_text = (p.get("locationsText") or "").strip()
+        url = f"{referer}{p['externalPath']}"
+        if p["externalPath"] in read_paths or url in fetched_urls or not target_role(title):
+            continue
+        loc_ok, work_mode = classify_location(loc_text, "", cfg)
+        if not loc_ok:
+            continue
+        posted_date, age_days = parse_posted_date(p.get("postedOn") or "")
+        job = _base_job_record(
+            company, title=title, location=loc_text, work_mode=work_mode,
+            posted_raw=str(p.get("postedOn") or ""), posted_date=posted_date,
+            age_days=age_days, apply_url=url, department="", description="",
+        )
+        job["title_only"] = True
         jobs.append(job)
 
     if skipped_429:
