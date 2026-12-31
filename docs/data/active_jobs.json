@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-31T10:01:31.561507+00:00",
+  "last_updated": "2026-12-31T13:55:20.714299+00:00",
   "profile_source": "config_fallback",
   "min_match_score": 45,
   "min_functional_score": 25.0,
@@ -23,8 +23,8 @@
     "Thieme": 1
   },
   "http_stats": {
-    "live_requests": 171,
-    "cache_hits": 6,
+    "live_requests": 173,
+    "cache_hits": 7,
     "min_delay_seconds": 2.0
   },
   "portal_health": [
@@ -51,12 +51,12 @@
       "status": "partial",
       "portal_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers",
       "careers_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers",
-      "raw_listings": 54,
+      "raw_listings": 55,
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
-      "note": "HTTP 429 rate limit: read 2 of 12 candidate job descriptions this run"
+      "note": "HTTP 429 rate limit: read 2 of 13 candidate job descriptions this run"
     },
     {
       "company": "Wiley",
@@ -85,7 +85,7 @@
       "live_matches": 2,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00",
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
       "note": ""
     },
     {
@@ -100,7 +100,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00",
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
       "note": ""
     },
     {
@@ -130,7 +130,7 @@
       "live_matches": 6,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00",
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
       "note": ""
     },
     {
@@ -190,7 +190,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00",
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
       "note": ""
     },
     {
@@ -205,7 +205,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00",
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
       "note": ""
     },
     {
@@ -220,7 +220,7 @@
       "live_matches": 9,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00",
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
       "note": ""
     },
     {
@@ -236,7 +236,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "Network/TLS error fetching https://www.newgen.co/careers-home.php: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')) (SiteGround CAPTCHA challenge detected; never bypassed.)"
+      "note": "SiteGround anti-bot CAPTCHA gate at https://www.newgen.co/careers-home.php (SiteGround CAPTCHA challenge detected; never bypassed.)"
     },
     {
       "company": "Integra Software Services",
@@ -266,7 +266,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "HTTP 403 access denied / WAF protection at https://macmillaneducation.in/careers/ (Part of Springer Nature Group for many India roles; standalone site may return HTTP 403.)"
+      "note": "Unexpected HTTP 503 at https://macmillaneducation.in/careers/ (Part of Springer Nature Group for many India roles; standalone site may return HTTP 403.)"
     },
     {
       "company": "diacriTech",
@@ -303,7 +303,7 @@
       "side": "Vendor",
       "tier": 2,
       "adapter": "generic_html",
-      "status": "no_public_feed",
+      "status": "blocked",
       "portal_url": "https://amnet.com/life-at-amnet",
       "careers_url": "https://amnet.com/life-at-amnet",
       "raw_listings": 0,
@@ -311,7 +311,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T16:47:05.776159+00:00",
-      "note": "Public careers overview page; check #careers section manually if no static feed."
+      "note": "HTTP 403 access denied / WAF protection at https://amnet.com/life-at-amnet (Public careers overview page; check #careers section manually if no static feed.)"
     },
     {
       "company": "S4Carlisle",
@@ -340,7 +340,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00",
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
       "note": ""
     },
     {
@@ -430,7 +430,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00",
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
       "note": ""
     },
     {
@@ -473,12 +473,12 @@
       "status": "partial",
       "portal_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers",
       "careers_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers",
-      "raw_listings": 54,
+      "raw_listings": 55,
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
-      "note": "HTTP 429 rate limit: read 2 of 12 candidate job descriptions this run"
+      "note": "HTTP 429 rate limit: read 2 of 13 candidate job descriptions this run"
     },
     {
       "company": "Wiley",
@@ -507,7 +507,7 @@
       "live_matches": 2,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00",
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
       "note": ""
     },
     {
@@ -522,7 +522,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00",
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
       "note": ""
     },
     {
@@ -552,7 +552,7 @@
       "live_matches": 6,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00",
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
       "note": ""
     },
     {
@@ -612,7 +612,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00",
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
       "note": ""
     },
     {
@@ -627,7 +627,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00",
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
       "note": ""
     },
     {
@@ -642,7 +642,7 @@
       "live_matches": 9,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00",
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
       "note": ""
     },
     {
@@ -658,7 +658,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "Network/TLS error fetching https://www.newgen.co/careers-home.php: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')) (SiteGround CAPTCHA challenge detected; never bypassed.)"
+      "note": "SiteGround anti-bot CAPTCHA gate at https://www.newgen.co/careers-home.php (SiteGround CAPTCHA challenge detected; never bypassed.)"
     },
     {
       "company": "Integra Software Services",
@@ -688,7 +688,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "HTTP 403 access denied / WAF protection at https://macmillaneducation.in/careers/ (Part of Springer Nature Group for many India roles; standalone site may return HTTP 403.)"
+      "note": "Unexpected HTTP 503 at https://macmillaneducation.in/careers/ (Part of Springer Nature Group for many India roles; standalone site may return HTTP 403.)"
     },
     {
       "company": "diacriTech",
@@ -725,7 +725,7 @@
       "side": "Vendor",
       "tier": 2,
       "adapter": "generic_html",
-      "status": "no_public_feed",
+      "status": "blocked",
       "portal_url": "https://amnet.com/life-at-amnet",
       "careers_url": "https://amnet.com/life-at-amnet",
       "raw_listings": 0,
@@ -733,7 +733,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T16:47:05.776159+00:00",
-      "note": "Public careers overview page; check #careers section manually if no static feed."
+      "note": "HTTP 403 access denied / WAF protection at https://amnet.com/life-at-amnet (Public careers overview page; check #careers section manually if no static feed.)"
     },
     {
       "company": "S4Carlisle",
@@ -762,7 +762,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00",
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
       "note": ""
     },
     {
@@ -852,7 +852,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00",
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
       "note": ""
     },
     {
@@ -905,7 +905,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00"
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -943,7 +943,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00"
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -984,7 +984,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00"
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Taylor & Francis",
@@ -1031,7 +1031,7 @@
       "target_role": null,
       "source_adapter": "smartrecruiters",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00"
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -1069,7 +1069,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00"
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Straive",
@@ -1104,7 +1104,7 @@
       "target_role": null,
       "source_adapter": "straive_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00"
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Straive",
@@ -1139,7 +1139,7 @@
       "target_role": null,
       "source_adapter": "straive_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00"
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Straive",
@@ -1174,7 +1174,7 @@
       "target_role": null,
       "source_adapter": "straive_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00"
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Thieme",
@@ -1217,7 +1217,7 @@
       "target_role": "peer_review",
       "source_adapter": "thieme_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00"
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Exeter Premedia Services",
@@ -1247,7 +1247,7 @@
       "target_role": null,
       "source_adapter": "zoho_recruit_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00"
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Straive",
@@ -1286,7 +1286,7 @@
       "target_role": null,
       "source_adapter": "straive_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00"
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Straive",
@@ -1322,7 +1322,7 @@
       "target_role": null,
       "source_adapter": "straive_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00"
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Straive",
@@ -1358,7 +1358,7 @@
       "target_role": null,
       "source_adapter": "straive_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00"
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Clarivate",
@@ -1429,7 +1429,7 @@
       "target_role": null,
       "source_adapter": "straive_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00"
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Straive",
@@ -1464,7 +1464,7 @@
       "target_role": null,
       "source_adapter": "straive_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00"
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Straive",
@@ -1499,7 +1499,7 @@
       "target_role": null,
       "source_adapter": "straive_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00"
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Taylor & Francis",
@@ -1536,7 +1536,7 @@
       "target_role": null,
       "source_adapter": "smartrecruiters",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00"
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -1570,7 +1570,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00"
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -1604,7 +1604,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T10:01:31.561507+00:00"
+      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     }
   ]
 }
