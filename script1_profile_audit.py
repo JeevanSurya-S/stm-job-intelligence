@@ -203,12 +203,11 @@ def load_contact(profiles_dir: Path) -> dict[str, str]:
 
 
 def build_local_resumes(out_dir: Path, profiles_dir: Path, var_a: Path, var_b: Path) -> list[Path]:
-    """Render both ATS PDFs; install Variant A as resume.pdf without destroying a real one."""
+    """Render the single resume PDF; install it as resume.pdf without destroying a real one."""
     facts = load_config().get("fallback_candidate_profile", {})
     defaults = {k: facts[k] for k in ("name", "city") if facts.get(k)}
     contact = {**defaults, **load_contact(profiles_dir)}
-    pdf_a = build_resume_pdf(var_a.read_text(encoding="utf-8"), out_dir / "Jeevan_Surya_Resume_JM_Ops.pdf", contact)
-    pdf_b = build_resume_pdf(var_b.read_text(encoding="utf-8"), out_dir / "Jeevan_Surya_Resume_Peer_Review.pdf", contact)
+    pdf_a = build_resume_pdf(var_a.read_text(encoding="utf-8"), out_dir / "Jeevan_Surya_Resume.pdf", contact)
     profiles_dir.mkdir(parents=True, exist_ok=True)
     target = profiles_dir / "resume.pdf"
     if target.exists() and not (contact.get("phone") and contact.get("email")):
@@ -218,7 +217,7 @@ def build_local_resumes(out_dir: Path, profiles_dir: Path, var_a: Path, var_b: P
         if target.exists() and not backup.exists():
             shutil.copy2(target, backup)
         shutil.copy2(pdf_a, target)
-    return [pdf_a, pdf_b]
+    return [pdf_a]
 
 
 def main() -> int:
