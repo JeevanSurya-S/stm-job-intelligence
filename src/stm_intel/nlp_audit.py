@@ -782,7 +782,7 @@ def build_resume_pdf(text: str, output_path: str | Path, contact: dict[str, str]
             blocks.append(stripped)
             joinable = True
 
-    esc = lambda s: s.replace("—", "-").replace("–", "-").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    esc = lambda s: re.sub(r"\s*—\s*", " - ", s).replace("–", "-").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     contact_line = " | ".join(
         v for v in (contact.get("city"), contact.get("phone"), contact.get("email"), contact.get("linkedin")) if v
     )
