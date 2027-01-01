@@ -1,17 +1,17 @@
 {
-  "last_updated": "2026-12-31T13:55:20.714299+00:00",
+  "last_updated": "2027-01-01T01:58:45.769475+00:00",
   "profile_source": "config_fallback",
   "min_match_score": 45,
   "min_functional_score": 25.0,
   "max_posting_age_days": 60,
-  "total_active_jobs": 20,
-  "stale_jobs_count": 1,
-  "jm_pm_count": 11,
+  "total_active_jobs": 21,
+  "stale_jobs_count": 10,
+  "jm_pm_count": 12,
   "peer_review_count": 9,
-  "publisher_count": 10,
+  "publisher_count": 11,
   "vendor_count": 10,
   "counts_by_track": {
-    "jm_pm": 11,
+    "jm_pm": 12,
     "peer_review": 9
   },
   "counts_by_company": {
@@ -20,10 +20,11 @@
     "Oxford University Press": 6,
     "Straive": 9,
     "Taylor & Francis": 2,
-    "Thieme": 1
+    "Thieme": 1,
+    "Wiley": 1
   },
   "http_stats": {
-    "live_requests": 173,
+    "live_requests": 131,
     "cache_hits": 7,
     "min_delay_seconds": 2.0
   },
@@ -63,15 +64,15 @@
       "side": "Client Publisher",
       "tier": 1,
       "adapter": "workday_cxs",
-      "status": "partial",
+      "status": "ok",
       "portal_url": "https://wiley.wd1.myworkdayjobs.com/en-US/wiley_careers",
       "careers_url": "https://wiley.wd1.myworkdayjobs.com/en-US/wiley_careers",
       "raw_listings": 46,
-      "live_matches": 0,
+      "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "HTTP 429 rate limit: read 1 of 13 candidate job descriptions this run"
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
+      "note": ""
     },
     {
       "company": "Taylor & Francis",
@@ -85,7 +86,7 @@
       "live_matches": 2,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
       "note": ""
     },
     {
@@ -100,7 +101,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
       "note": ""
     },
     {
@@ -130,7 +131,7 @@
       "live_matches": 6,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
       "note": ""
     },
     {
@@ -156,7 +157,7 @@
       "status": "partial",
       "portal_url": "https://wk.wd3.myworkdayjobs.com/External",
       "careers_url": "https://wk.wd3.myworkdayjobs.com/External",
-      "raw_listings": 58,
+      "raw_listings": 57,
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
@@ -190,7 +191,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
       "note": ""
     },
     {
@@ -205,7 +206,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
       "note": ""
     },
     {
@@ -213,15 +214,15 @@
       "side": "Vendor",
       "tier": 2,
       "adapter": "straive_html",
-      "status": "ok",
+      "status": "blocked",
       "portal_url": "https://www.straive.com/careers/job-postings/",
       "careers_url": "https://www.straive.com/careers/job-postings/",
-      "raw_listings": 670,
-      "live_matches": 9,
-      "preserved_stale_count": 0,
-      "fallback_used": false,
+      "raw_listings": 0,
+      "live_matches": 0,
+      "preserved_stale_count": 9,
+      "fallback_used": true,
       "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
-      "note": ""
+      "note": "Network/TLS error fetching https://www.straive.com/careers/job-postings/: HTTPSConnectionPool(host='www.straive.com', port=443): Read timed out. (read timeout=20) | Preserved 9 cached listing(s) from 2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Newgen KnowledgeWorks",
@@ -236,7 +237,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "SiteGround anti-bot CAPTCHA gate at https://www.newgen.co/careers-home.php (SiteGround CAPTCHA challenge detected; never bypassed.)"
+      "note": "Network/TLS error fetching https://www.newgen.co/careers-home.php: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')) (SiteGround CAPTCHA challenge detected; never bypassed.)"
     },
     {
       "company": "Integra Software Services",
@@ -266,7 +267,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "Unexpected HTTP 503 at https://macmillaneducation.in/careers/ (Part of Springer Nature Group for many India roles; standalone site may return HTTP 403.)"
+      "note": "HTTP 403 access denied / WAF protection at https://macmillaneducation.in/careers/ (Part of Springer Nature Group for many India roles; standalone site may return HTTP 403.)"
     },
     {
       "company": "diacriTech",
@@ -288,7 +289,7 @@
       "side": "Vendor",
       "tier": 2,
       "adapter": "generic_html",
-      "status": "no_public_feed",
+      "status": "blocked",
       "portal_url": "https://chennaipublishing.com/",
       "careers_url": "https://chennaipublishing.com/",
       "raw_listings": 0,
@@ -296,14 +297,14 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "No public job-listings feed currently exposed on website."
+      "note": "Network/TLS error fetching https://chennaipublishing.com/: HTTPSConnectionPool(host='chennaipublishing.com', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='chennaipublishing.com', port=443) at 0x7fbf350f7ce0>, 'Connection to chennaipublishing.com timed out. (connect timeout=20)')) (No public job-listings feed currently exposed on website.)"
     },
     {
       "company": "Amnet Systems",
       "side": "Vendor",
       "tier": 2,
       "adapter": "generic_html",
-      "status": "blocked",
+      "status": "no_public_feed",
       "portal_url": "https://amnet.com/life-at-amnet",
       "careers_url": "https://amnet.com/life-at-amnet",
       "raw_listings": 0,
@@ -311,7 +312,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T16:47:05.776159+00:00",
-      "note": "HTTP 403 access denied / WAF protection at https://amnet.com/life-at-amnet (Public careers overview page; check #careers section manually if no static feed.)"
+      "note": "Public careers overview page; check #careers section manually if no static feed."
     },
     {
       "company": "S4Carlisle",
@@ -340,7 +341,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
       "note": ""
     },
     {
@@ -348,7 +349,7 @@
       "side": "Vendor",
       "tier": 2,
       "adapter": "generic_html",
-      "status": "no_public_feed",
+      "status": "blocked",
       "portal_url": "https://www.transforma.in/company/career/",
       "careers_url": "https://www.transforma.in/company/career/",
       "raw_listings": 0,
@@ -356,7 +357,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T16:47:05.776159+00:00",
-      "note": "Static headings only (no individual public job-detail URLs)."
+      "note": "Network/TLS error fetching https://www.transforma.in/company/career/: HTTPSConnectionPool(host='www.transforma.in', port=443): Max retries exceeded with url: /company/career/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.transforma.in', port=443) at 0x7fbf35da0410>, 'Connection to www.transforma.in timed out. (connect timeout=20)')) (Static headings only (no individual public job-detail URLs).)"
     },
     {
       "company": "KnowledgeWorks Global (KGL)",
@@ -430,7 +431,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
       "note": ""
     },
     {
@@ -485,15 +486,15 @@
       "side": "Client Publisher",
       "tier": 1,
       "adapter": "workday_cxs",
-      "status": "partial",
+      "status": "ok",
       "portal_url": "https://wiley.wd1.myworkdayjobs.com/en-US/wiley_careers",
       "careers_url": "https://wiley.wd1.myworkdayjobs.com/en-US/wiley_careers",
       "raw_listings": 46,
-      "live_matches": 0,
+      "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "HTTP 429 rate limit: read 1 of 13 candidate job descriptions this run"
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
+      "note": ""
     },
     {
       "company": "Taylor & Francis",
@@ -507,7 +508,7 @@
       "live_matches": 2,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
       "note": ""
     },
     {
@@ -522,7 +523,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
       "note": ""
     },
     {
@@ -552,7 +553,7 @@
       "live_matches": 6,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
       "note": ""
     },
     {
@@ -578,7 +579,7 @@
       "status": "partial",
       "portal_url": "https://wk.wd3.myworkdayjobs.com/External",
       "careers_url": "https://wk.wd3.myworkdayjobs.com/External",
-      "raw_listings": 58,
+      "raw_listings": 57,
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
@@ -612,7 +613,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
       "note": ""
     },
     {
@@ -627,7 +628,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
       "note": ""
     },
     {
@@ -635,15 +636,15 @@
       "side": "Vendor",
       "tier": 2,
       "adapter": "straive_html",
-      "status": "ok",
+      "status": "blocked",
       "portal_url": "https://www.straive.com/careers/job-postings/",
       "careers_url": "https://www.straive.com/careers/job-postings/",
-      "raw_listings": 670,
-      "live_matches": 9,
-      "preserved_stale_count": 0,
-      "fallback_used": false,
+      "raw_listings": 0,
+      "live_matches": 0,
+      "preserved_stale_count": 9,
+      "fallback_used": true,
       "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
-      "note": ""
+      "note": "Network/TLS error fetching https://www.straive.com/careers/job-postings/: HTTPSConnectionPool(host='www.straive.com', port=443): Read timed out. (read timeout=20) | Preserved 9 cached listing(s) from 2026-12-31T13:55:20.714299+00:00"
     },
     {
       "company": "Newgen KnowledgeWorks",
@@ -658,7 +659,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "SiteGround anti-bot CAPTCHA gate at https://www.newgen.co/careers-home.php (SiteGround CAPTCHA challenge detected; never bypassed.)"
+      "note": "Network/TLS error fetching https://www.newgen.co/careers-home.php: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')) (SiteGround CAPTCHA challenge detected; never bypassed.)"
     },
     {
       "company": "Integra Software Services",
@@ -688,7 +689,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "Unexpected HTTP 503 at https://macmillaneducation.in/careers/ (Part of Springer Nature Group for many India roles; standalone site may return HTTP 403.)"
+      "note": "HTTP 403 access denied / WAF protection at https://macmillaneducation.in/careers/ (Part of Springer Nature Group for many India roles; standalone site may return HTTP 403.)"
     },
     {
       "company": "diacriTech",
@@ -710,7 +711,7 @@
       "side": "Vendor",
       "tier": 2,
       "adapter": "generic_html",
-      "status": "no_public_feed",
+      "status": "blocked",
       "portal_url": "https://chennaipublishing.com/",
       "careers_url": "https://chennaipublishing.com/",
       "raw_listings": 0,
@@ -718,14 +719,14 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "No public job-listings feed currently exposed on website."
+      "note": "Network/TLS error fetching https://chennaipublishing.com/: HTTPSConnectionPool(host='chennaipublishing.com', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='chennaipublishing.com', port=443) at 0x7fbf350f7ce0>, 'Connection to chennaipublishing.com timed out. (connect timeout=20)')) (No public job-listings feed currently exposed on website.)"
     },
     {
       "company": "Amnet Systems",
       "side": "Vendor",
       "tier": 2,
       "adapter": "generic_html",
-      "status": "blocked",
+      "status": "no_public_feed",
       "portal_url": "https://amnet.com/life-at-amnet",
       "careers_url": "https://amnet.com/life-at-amnet",
       "raw_listings": 0,
@@ -733,7 +734,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T16:47:05.776159+00:00",
-      "note": "HTTP 403 access denied / WAF protection at https://amnet.com/life-at-amnet (Public careers overview page; check #careers section manually if no static feed.)"
+      "note": "Public careers overview page; check #careers section manually if no static feed."
     },
     {
       "company": "S4Carlisle",
@@ -762,7 +763,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
       "note": ""
     },
     {
@@ -770,7 +771,7 @@
       "side": "Vendor",
       "tier": 2,
       "adapter": "generic_html",
-      "status": "no_public_feed",
+      "status": "blocked",
       "portal_url": "https://www.transforma.in/company/career/",
       "careers_url": "https://www.transforma.in/company/career/",
       "raw_listings": 0,
@@ -778,7 +779,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T16:47:05.776159+00:00",
-      "note": "Static headings only (no individual public job-detail URLs)."
+      "note": "Network/TLS error fetching https://www.transforma.in/company/career/: HTTPSConnectionPool(host='www.transforma.in', port=443): Max retries exceeded with url: /company/career/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.transforma.in', port=443) at 0x7fbf35da0410>, 'Connection to www.transforma.in timed out. (connect timeout=20)')) (Static headings only (no individual public job-detail URLs).)"
     },
     {
       "company": "KnowledgeWorks Global (KGL)",
@@ -852,7 +853,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
       "note": ""
     },
     {
@@ -882,8 +883,8 @@
       "city_bucket": "Noida",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-12-04",
-      "posted_age": "27 days ago",
-      "age_days": 27,
+      "posted_age": "28 days ago",
+      "age_days": 28,
       "apply_url": "https://careers.oup.com/job/Noida-Sector-62-Project-Editor-UP-201309/1463362133/",
       "department": "",
       "match_score": 96,
@@ -905,7 +906,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -917,8 +918,8 @@
       "city_bucket": "Noida",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-12-28",
-      "posted_age": "3 days ago",
-      "age_days": 3,
+      "posted_age": "4 days ago",
+      "age_days": 4,
       "apply_url": "https://careers.oup.com/job/Noida-Sector-62-Editorial-Assistant-UP-201309/1469396533/",
       "department": "",
       "match_score": 92,
@@ -943,7 +944,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -955,8 +956,8 @@
       "city_bucket": "Noida",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-12-23",
-      "posted_age": "8 days ago",
-      "age_days": 8,
+      "posted_age": "9 days ago",
+      "age_days": 9,
       "apply_url": "https://careers.oup.com/job/Noida-Editorial-Administrator%2C-Research-&-Reference-UP-201306/1440515533/",
       "department": "",
       "match_score": 89,
@@ -984,7 +985,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
     },
     {
       "company": "Taylor & Francis",
@@ -1031,7 +1032,7 @@
       "target_role": null,
       "source_adapter": "smartrecruiters",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -1043,8 +1044,8 @@
       "city_bucket": "Noida",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-12-17",
-      "posted_age": "14 days ago",
-      "age_days": 14,
+      "posted_age": "15 days ago",
+      "age_days": 15,
       "apply_url": "https://careers.oup.com/job/Noida-Sector-62-Trust-&-Integrity-Screening-Officer-UP-201309/1467097533/",
       "department": "",
       "match_score": 85,
@@ -1069,7 +1070,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
     },
     {
       "company": "Straive",
@@ -1103,7 +1104,7 @@
       "summary": "Job Summary: The production editor communicates directly with the author and clients to facilitate the movement of all print and digital products within a program before it moves to the production phase. Role and…",
       "target_role": null,
       "source_adapter": "straive_html",
-      "stale": false,
+      "stale": true,
       "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
@@ -1138,7 +1139,7 @@
       "summary": "Job Summary: The production editor communicates directly with the author and clients to facilitate the movement of all print and digital products within a program before it moves to the production phase. Roles and…",
       "target_role": null,
       "source_adapter": "straive_html",
-      "stale": false,
+      "stale": true,
       "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
@@ -1173,7 +1174,7 @@
       "summary": "Job summary: The production editor communicates directly with the author and clients to facilitate the movement of all print and digital products within a program before it moves to the production phase. Key…",
       "target_role": null,
       "source_adapter": "straive_html",
-      "stale": false,
+      "stale": true,
       "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
@@ -1186,8 +1187,8 @@
       "city_bucket": "Noida",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-11-12",
-      "posted_age": "49 days ago",
-      "age_days": 49,
+      "posted_age": "50 days ago",
+      "age_days": 50,
       "apply_url": "https://jobs.thieme.com/Editorial-Office-Coordinator-eng-j2037.html",
       "department": "",
       "match_score": 75,
@@ -1217,7 +1218,7 @@
       "target_role": "peer_review",
       "source_adapter": "thieme_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
     },
     {
       "company": "Exeter Premedia Services",
@@ -1247,7 +1248,7 @@
       "target_role": null,
       "source_adapter": "zoho_recruit_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
     },
     {
       "company": "Straive",
@@ -1285,7 +1286,7 @@
       "summary": "A German-speaking Project Manager for publishing manages academic or commercial books, journals, and digital content workflows from contract to final release . These full-time, remote, or hybrid roles require 3+ years…",
       "target_role": null,
       "source_adapter": "straive_html",
-      "stale": false,
+      "stale": true,
       "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
@@ -1321,7 +1322,7 @@
       "summary": "Summary: Manage the assigned journals right from the paper submission till the article reaches acceptance/rejection Communicating and developing a mutually beneficial relationship with the journal community. Provide…",
       "target_role": null,
       "source_adapter": "straive_html",
-      "stale": false,
+      "stale": true,
       "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
@@ -1357,7 +1358,7 @@
       "summary": "Job Summary: The Managing Editor is responsible for the successful delivery of projects for a particular product line, from contract signing until delivery of the final product. This includes managing costs, schedules,…",
       "target_role": null,
       "source_adapter": "straive_html",
-      "stale": false,
+      "stale": true,
       "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
@@ -1428,7 +1429,7 @@
       "summary": "Job Description Job Title: Desk Editor Role Profile About Straive: Straive (earlier known as SPi Global) is a market leading content solutions company providing content creation services, course design, data operations…",
       "target_role": null,
       "source_adapter": "straive_html",
-      "stale": false,
+      "stale": true,
       "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
@@ -1463,7 +1464,7 @@
       "summary": "Job Description Job Summary: The production editor communicates directly with the author and clients to facilitate the movement of all print and digital products within a program before it moves to the production…",
       "target_role": null,
       "source_adapter": "straive_html",
-      "stale": false,
+      "stale": true,
       "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
@@ -1498,7 +1499,7 @@
       "summary": "Summary: Manage the assigned journalsright from the paper submission till the article reaches acceptance/rejection Communicating and developinga mutually beneficial relationship with the journal community. Provide…",
       "target_role": null,
       "source_adapter": "straive_html",
-      "stale": false,
+      "stale": true,
       "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
@@ -1536,7 +1537,7 @@
       "target_role": null,
       "source_adapter": "smartrecruiters",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -1548,8 +1549,8 @@
       "city_bucket": "Noida",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-12-15",
-      "posted_age": "16 days ago",
-      "age_days": 16,
+      "posted_age": "17 days ago",
+      "age_days": 17,
       "apply_url": "https://careers.oup.com/job/Noida-Editorial-Manager-Oxford-Advantage-UP-201306/1466330033/",
       "department": "",
       "match_score": 49,
@@ -1570,7 +1571,45 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
+    },
+    {
+      "company": "Wiley",
+      "base_company": "Wiley",
+      "side": "Client Publisher",
+      "tier": 1,
+      "title": "Strategic Content Acquisition Specialist",
+      "location": "Pune, Maharashtra, IND / Noida, Uttar Pradesh, IND",
+      "city_bucket": "Pune, Noida",
+      "work_mode": "Hybrid",
+      "posted_date": "2026-11-25",
+      "posted_age": "37 days ago",
+      "age_days": 37,
+      "apply_url": "https://wiley.wd1.myworkdayjobs.com/wiley_careers/job/Pune-Maharashtra-IND/Strategic-Content-Acquisition-Specialist_R2601520",
+      "department": "",
+      "match_score": 49,
+      "functional_score": 66.3,
+      "candidate_overlap_pct": 62.5,
+      "track": "jm_pm",
+      "track_label": "JM & Publishing PM",
+      "age_decay": 10.0,
+      "top_matched_keywords": [
+        "stakeholder management",
+        "stm publishing",
+        "publishing",
+        "editorial",
+        "journal"
+      ],
+      "missing_keywords": [
+        "academic publishing",
+        "special issues",
+        "journals"
+      ],
+      "summary": "We believe in bold ideas, diverse perspectives, and the drive to transform knowledge into impact. Here, your curiosity fuels progress, your voice shapes innovation, and your ambition helps redefine what’s possible…",
+      "target_role": null,
+      "source_adapter": "workday_cxs",
+      "stale": false,
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -1582,8 +1621,8 @@
       "city_bucket": "Chennai",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-12-23",
-      "posted_age": "8 days ago",
-      "age_days": 8,
+      "posted_age": "9 days ago",
+      "age_days": 9,
       "apply_url": "https://careers.oup.com/job/Chennai-Editor-Mathematics-TN-600006/1400803333/",
       "department": "",
       "match_score": 46,
@@ -1604,7 +1643,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
+      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
     }
   ]
 }
