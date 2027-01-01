@@ -1,11 +1,11 @@
 {
-  "last_updated": "2027-01-01T01:58:45.769475+00:00",
+  "last_updated": "2027-01-01T13:52:43.296780+00:00",
   "profile_source": "config_fallback",
   "min_match_score": 45,
   "min_functional_score": 25.0,
   "max_posting_age_days": 60,
   "total_active_jobs": 21,
-  "stale_jobs_count": 10,
+  "stale_jobs_count": 9,
   "jm_pm_count": 12,
   "peer_review_count": 9,
   "publisher_count": 11,
@@ -24,8 +24,8 @@
     "Wiley": 1
   },
   "http_stats": {
-    "live_requests": 131,
-    "cache_hits": 7,
+    "live_requests": 126,
+    "cache_hits": 19,
     "min_delay_seconds": 2.0
   },
   "portal_health": [
@@ -52,7 +52,7 @@
       "status": "partial",
       "portal_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers",
       "careers_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers",
-      "raw_listings": 55,
+      "raw_listings": 54,
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
@@ -71,7 +71,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
       "note": ""
     },
     {
@@ -86,7 +86,7 @@
       "live_matches": 2,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
       "note": ""
     },
     {
@@ -101,7 +101,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
       "note": ""
     },
     {
@@ -131,7 +131,7 @@
       "live_matches": 6,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
       "note": ""
     },
     {
@@ -162,7 +162,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
-      "note": "HTTP 429 rate limit: read 0 of 20 candidate job descriptions this run"
+      "note": "HTTP 429 rate limit: read 2 of 20 candidate job descriptions this run"
     },
     {
       "company": "Clarivate",
@@ -173,11 +173,11 @@
       "portal_url": "https://clarivate.wd3.myworkdayjobs.com/Clarivate_Careers",
       "careers_url": "https://clarivate.wd3.myworkdayjobs.com/Clarivate_Careers",
       "raw_listings": 12,
-      "live_matches": 0,
-      "preserved_stale_count": 1,
-      "fallback_used": true,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
-      "note": "HTTP 429 rate limit: read 0 of 8 candidate job descriptions this run | Preserved 1 cached listing(s) from 2026-12-30T21:31:17.673411+00:00"
+      "live_matches": 1,
+      "preserved_stale_count": 0,
+      "fallback_used": false,
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "note": "HTTP 429 rate limit: read 2 of 8 candidate job descriptions this run"
     },
     {
       "company": "Thieme",
@@ -191,7 +191,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
       "note": ""
     },
     {
@@ -206,7 +206,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
       "note": ""
     },
     {
@@ -297,7 +297,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "Network/TLS error fetching https://chennaipublishing.com/: HTTPSConnectionPool(host='chennaipublishing.com', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='chennaipublishing.com', port=443) at 0x7fbf350f7ce0>, 'Connection to chennaipublishing.com timed out. (connect timeout=20)')) (No public job-listings feed currently exposed on website.)"
+      "note": "Network/TLS error fetching https://chennaipublishing.com/: HTTPSConnectionPool(host='chennaipublishing.com', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='chennaipublishing.com', port=443) at 0x7f6cc3e628d0>, 'Connection to chennaipublishing.com timed out. (connect timeout=20)')) (No public job-listings feed currently exposed on website.)"
     },
     {
       "company": "Amnet Systems",
@@ -341,7 +341,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
       "note": ""
     },
     {
@@ -349,7 +349,7 @@
       "side": "Vendor",
       "tier": 2,
       "adapter": "generic_html",
-      "status": "blocked",
+      "status": "no_public_feed",
       "portal_url": "https://www.transforma.in/company/career/",
       "careers_url": "https://www.transforma.in/company/career/",
       "raw_listings": 0,
@@ -357,7 +357,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T16:47:05.776159+00:00",
-      "note": "Network/TLS error fetching https://www.transforma.in/company/career/: HTTPSConnectionPool(host='www.transforma.in', port=443): Max retries exceeded with url: /company/career/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.transforma.in', port=443) at 0x7fbf35da0410>, 'Connection to www.transforma.in timed out. (connect timeout=20)')) (Static headings only (no individual public job-detail URLs).)"
+      "note": "Static headings only (no individual public job-detail URLs)."
     },
     {
       "company": "KnowledgeWorks Global (KGL)",
@@ -431,7 +431,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
       "note": ""
     },
     {
@@ -474,7 +474,7 @@
       "status": "partial",
       "portal_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers",
       "careers_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers",
-      "raw_listings": 55,
+      "raw_listings": 54,
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
@@ -493,7 +493,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
       "note": ""
     },
     {
@@ -508,7 +508,7 @@
       "live_matches": 2,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
       "note": ""
     },
     {
@@ -523,7 +523,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
       "note": ""
     },
     {
@@ -553,7 +553,7 @@
       "live_matches": 6,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
       "note": ""
     },
     {
@@ -584,7 +584,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
-      "note": "HTTP 429 rate limit: read 0 of 20 candidate job descriptions this run"
+      "note": "HTTP 429 rate limit: read 2 of 20 candidate job descriptions this run"
     },
     {
       "company": "Clarivate",
@@ -595,11 +595,11 @@
       "portal_url": "https://clarivate.wd3.myworkdayjobs.com/Clarivate_Careers",
       "careers_url": "https://clarivate.wd3.myworkdayjobs.com/Clarivate_Careers",
       "raw_listings": 12,
-      "live_matches": 0,
-      "preserved_stale_count": 1,
-      "fallback_used": true,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
-      "note": "HTTP 429 rate limit: read 0 of 8 candidate job descriptions this run | Preserved 1 cached listing(s) from 2026-12-30T21:31:17.673411+00:00"
+      "live_matches": 1,
+      "preserved_stale_count": 0,
+      "fallback_used": false,
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "note": "HTTP 429 rate limit: read 2 of 8 candidate job descriptions this run"
     },
     {
       "company": "Thieme",
@@ -613,7 +613,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
       "note": ""
     },
     {
@@ -628,7 +628,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
       "note": ""
     },
     {
@@ -719,7 +719,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "Network/TLS error fetching https://chennaipublishing.com/: HTTPSConnectionPool(host='chennaipublishing.com', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='chennaipublishing.com', port=443) at 0x7fbf350f7ce0>, 'Connection to chennaipublishing.com timed out. (connect timeout=20)')) (No public job-listings feed currently exposed on website.)"
+      "note": "Network/TLS error fetching https://chennaipublishing.com/: HTTPSConnectionPool(host='chennaipublishing.com', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='chennaipublishing.com', port=443) at 0x7f6cc3e628d0>, 'Connection to chennaipublishing.com timed out. (connect timeout=20)')) (No public job-listings feed currently exposed on website.)"
     },
     {
       "company": "Amnet Systems",
@@ -763,7 +763,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
       "note": ""
     },
     {
@@ -771,7 +771,7 @@
       "side": "Vendor",
       "tier": 2,
       "adapter": "generic_html",
-      "status": "blocked",
+      "status": "no_public_feed",
       "portal_url": "https://www.transforma.in/company/career/",
       "careers_url": "https://www.transforma.in/company/career/",
       "raw_listings": 0,
@@ -779,7 +779,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T16:47:05.776159+00:00",
-      "note": "Network/TLS error fetching https://www.transforma.in/company/career/: HTTPSConnectionPool(host='www.transforma.in', port=443): Max retries exceeded with url: /company/career/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.transforma.in', port=443) at 0x7fbf35da0410>, 'Connection to www.transforma.in timed out. (connect timeout=20)')) (Static headings only (no individual public job-detail URLs).)"
+      "note": "Static headings only (no individual public job-detail URLs)."
     },
     {
       "company": "KnowledgeWorks Global (KGL)",
@@ -853,7 +853,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00",
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
       "note": ""
     },
     {
@@ -906,7 +906,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -944,7 +944,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -985,54 +985,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
-    },
-    {
-      "company": "Taylor & Francis",
-      "base_company": "Taylor & Francis",
-      "side": "Client Publisher",
-      "tier": 1,
-      "title": "Editor - Content Review",
-      "location": "New Delhi, DL, India",
-      "city_bucket": "Delhi/NCR",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": "2026-12-01",
-      "posted_age": "30 days ago",
-      "age_days": 30,
-      "apply_url": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000164468949--editor-content-review?oga=true",
-      "department": "",
-      "match_score": 87,
-      "functional_score": 100.0,
-      "candidate_overlap_pct": 47.1,
-      "track": "peer_review",
-      "track_label": "Peer Review & Editorial Office",
-      "age_decay": 0.0,
-      "top_matched_keywords": [
-        "journal management",
-        "customer service",
-        "peer review",
-        "manuscript",
-        "publishing",
-        "turnaround",
-        "editorial",
-        "journal"
-      ],
-      "missing_keywords": [
-        "editor - content review",
-        "peer review management",
-        "academic publishing",
-        "reviewer selection",
-        "editorial manager",
-        "content review",
-        "scholarone",
-        "journals",
-        "reviewer"
-      ],
-      "summary": "Informa is a leading academic publishing, business intelligence, knowledge, and events business, creating unique content and connectivity for customers worldwide. It is listed on the London Stock Exchange and is a…",
-      "target_role": null,
-      "source_adapter": "smartrecruiters",
-      "stale": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -1070,7 +1023,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
     },
     {
       "company": "Straive",
@@ -1178,6 +1131,53 @@
       "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
+      "company": "Taylor & Francis",
+      "base_company": "Taylor & Francis",
+      "side": "Client Publisher",
+      "tier": 1,
+      "title": "Editor - Content Review",
+      "location": "New Delhi, DL, India",
+      "city_bucket": "Delhi/NCR",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": "2026-12-01",
+      "posted_age": "31 days ago",
+      "age_days": 31,
+      "apply_url": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000164468949--editor-content-review?oga=true",
+      "department": "",
+      "match_score": 77,
+      "functional_score": 100.0,
+      "candidate_overlap_pct": 47.1,
+      "track": "peer_review",
+      "track_label": "Peer Review & Editorial Office",
+      "age_decay": 10.0,
+      "top_matched_keywords": [
+        "journal management",
+        "customer service",
+        "peer review",
+        "manuscript",
+        "publishing",
+        "turnaround",
+        "editorial",
+        "journal"
+      ],
+      "missing_keywords": [
+        "editor - content review",
+        "peer review management",
+        "academic publishing",
+        "reviewer selection",
+        "editorial manager",
+        "content review",
+        "scholarone",
+        "journals",
+        "reviewer"
+      ],
+      "summary": "Informa is a leading academic publishing, business intelligence, knowledge, and events business, creating unique content and connectivity for customers worldwide. It is listed on the London Stock Exchange and is a…",
+      "target_role": null,
+      "source_adapter": "smartrecruiters",
+      "stale": false,
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
+    },
+    {
       "company": "Thieme",
       "base_company": "Thieme",
       "side": "Client Publisher",
@@ -1218,7 +1218,7 @@
       "target_role": "peer_review",
       "source_adapter": "thieme_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
     },
     {
       "company": "Exeter Premedia Services",
@@ -1248,7 +1248,7 @@
       "target_role": null,
       "source_adapter": "zoho_recruit_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
     },
     {
       "company": "Straive",
@@ -1326,6 +1326,42 @@
       "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
     },
     {
+      "company": "Clarivate",
+      "base_company": "Clarivate",
+      "side": "Client Publisher",
+      "tier": 1,
+      "title": "Associate Content Ingestion Analyst (Publishing, Editorial, Ingestion)",
+      "location": "India - Chennai",
+      "city_bucket": "Chennai",
+      "work_mode": "Onsite/Unspecified",
+      "posted_date": "2026-12-14",
+      "posted_age": "18 days ago",
+      "age_days": 18,
+      "apply_url": "https://clarivate.wd3.myworkdayjobs.com/Clarivate_Careers/job/India---Chennai/Associate-Content-Ingestion-Analyst--Publishing--Editorial--Ingestion-_JREQ137304",
+      "department": "",
+      "match_score": 64,
+      "functional_score": 66.6,
+      "candidate_overlap_pct": 100.0,
+      "track": "jm_pm",
+      "track_label": "JM & Publishing PM",
+      "age_decay": 0.0,
+      "top_matched_keywords": [
+        "content operations",
+        "quality assurance",
+        "microsoft excel",
+        "publishing",
+        "editorial",
+        "metadata",
+        "excel"
+      ],
+      "missing_keywords": [],
+      "summary": "About You Bachelor’s degree in any discipline. 2 years of experience in content operations, document review, publishing, or data quality. Strong English reading comprehension, written communication, and analytical…",
+      "target_role": null,
+      "source_adapter": "workday_cxs",
+      "stale": false,
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
+    },
+    {
       "company": "Straive",
       "base_company": "Straive",
       "side": "Vendor",
@@ -1360,42 +1396,6 @@
       "source_adapter": "straive_html",
       "stale": true,
       "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
-    },
-    {
-      "company": "Clarivate",
-      "base_company": "Clarivate",
-      "side": "Client Publisher",
-      "tier": 1,
-      "title": "Associate Content Ingestion Analyst (Publishing, Editorial, Ingestion)",
-      "location": "India - Chennai",
-      "city_bucket": "Chennai",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": "2026-12-14",
-      "posted_age": "16 days ago",
-      "age_days": 16,
-      "apply_url": "https://clarivate.wd3.myworkdayjobs.com/Clarivate_Careers/job/India---Chennai/Associate-Content-Ingestion-Analyst--Publishing--Editorial--Ingestion-_JREQ137304",
-      "department": "",
-      "match_score": 60,
-      "functional_score": 66.6,
-      "candidate_overlap_pct": 85.7,
-      "track": "jm_pm",
-      "track_label": "JM & Publishing PM",
-      "age_decay": 0.0,
-      "top_matched_keywords": [
-        "quality assurance",
-        "microsoft excel",
-        "publishing",
-        "editorial",
-        "metadata",
-        "excel"
-      ],
-      "missing_keywords": [
-        "content operations"
-      ],
-      "summary": "About You Bachelor’s degree in any discipline. 2 years of experience in content operations, document review, publishing, or data quality. Strong English reading comprehension, written communication, and analytical…",
-      "source_adapter": "workday_cxs",
-      "stale": true,
-      "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00"
     },
     {
       "company": "Straive",
@@ -1512,8 +1512,8 @@
       "city_bucket": "Delhi/NCR",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-12-03",
-      "posted_age": "28 days ago",
-      "age_days": 28,
+      "posted_age": "29 days ago",
+      "age_days": 29,
       "apply_url": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000164986868-sr-customer-success-executive?oga=true",
       "department": "",
       "match_score": 52,
@@ -1537,7 +1537,7 @@
       "target_role": null,
       "source_adapter": "smartrecruiters",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -1571,7 +1571,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
     },
     {
       "company": "Wiley",
@@ -1609,7 +1609,7 @@
       "target_role": null,
       "source_adapter": "workday_cxs",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -1643,7 +1643,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T01:58:45.769475+00:00"
+      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
     }
   ]
 }
