@@ -1,31 +1,30 @@
 {
-  "last_updated": "2027-01-02T01:51:57.643259+00:00",
+  "last_updated": "2027-01-02T13:41:34.117449+00:00",
   "profile_source": "config_fallback",
   "min_match_score": 45,
   "min_functional_score": 25.0,
   "max_posting_age_days": 60,
-  "total_active_jobs": 21,
-  "stale_jobs_count": 9,
-  "jm_pm_count": 12,
-  "peer_review_count": 9,
+  "total_active_jobs": 12,
+  "stale_jobs_count": 0,
+  "jm_pm_count": 6,
+  "peer_review_count": 6,
   "publisher_count": 11,
-  "vendor_count": 10,
+  "vendor_count": 1,
   "counts_by_track": {
-    "jm_pm": 12,
-    "peer_review": 9
+    "jm_pm": 6,
+    "peer_review": 6
   },
   "counts_by_company": {
     "Clarivate": 1,
     "Exeter Premedia Services": 1,
     "Oxford University Press": 6,
-    "Straive": 9,
     "Taylor & Francis": 2,
     "Thieme": 1,
     "Wiley": 1
   },
   "http_stats": {
-    "live_requests": 125,
-    "cache_hits": 23,
+    "live_requests": 129,
+    "cache_hits": 26,
     "min_delay_seconds": 2.0
   },
   "portal_health": [
@@ -71,7 +70,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
       "note": ""
     },
     {
@@ -86,7 +85,7 @@
       "live_matches": 2,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
       "note": ""
     },
     {
@@ -101,7 +100,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
       "note": ""
     },
     {
@@ -131,7 +130,7 @@
       "live_matches": 6,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
       "note": ""
     },
     {
@@ -162,7 +161,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
-      "note": "HTTP 429 rate limit: read 2 of 20 candidate job descriptions this run"
+      "note": "HTTP 429 rate limit: read 5 of 20 candidate job descriptions this run"
     },
     {
       "company": "Clarivate",
@@ -176,8 +175,8 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
-      "note": "HTTP 429 rate limit: read 2 of 8 candidate job descriptions this run"
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
+      "note": "HTTP 429 rate limit: read 3 of 8 candidate job descriptions this run"
     },
     {
       "company": "Thieme",
@@ -191,7 +190,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
       "note": ""
     },
     {
@@ -206,7 +205,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
       "note": ""
     },
     {
@@ -214,15 +213,15 @@
       "side": "Vendor",
       "tier": 2,
       "adapter": "straive_html",
-      "status": "blocked",
+      "status": "ok",
       "portal_url": "https://www.straive.com/careers/job-postings/",
       "careers_url": "https://www.straive.com/careers/job-postings/",
       "raw_listings": 0,
       "live_matches": 0,
-      "preserved_stale_count": 9,
-      "fallback_used": true,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
-      "note": "Network/TLS error fetching https://www.straive.com/careers/job-postings/: HTTPSConnectionPool(host='www.straive.com', port=443): Read timed out. (read timeout=20) | Preserved 9 cached listing(s) from 2026-12-31T13:55:20.714299+00:00"
+      "preserved_stale_count": 0,
+      "fallback_used": false,
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
+      "note": ""
     },
     {
       "company": "Newgen KnowledgeWorks",
@@ -341,7 +340,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
       "note": ""
     },
     {
@@ -431,7 +430,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
       "note": ""
     },
     {
@@ -493,7 +492,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
       "note": ""
     },
     {
@@ -508,7 +507,7 @@
       "live_matches": 2,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
       "note": ""
     },
     {
@@ -523,7 +522,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
       "note": ""
     },
     {
@@ -553,7 +552,7 @@
       "live_matches": 6,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
       "note": ""
     },
     {
@@ -584,7 +583,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
-      "note": "HTTP 429 rate limit: read 2 of 20 candidate job descriptions this run"
+      "note": "HTTP 429 rate limit: read 5 of 20 candidate job descriptions this run"
     },
     {
       "company": "Clarivate",
@@ -598,8 +597,8 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
-      "note": "HTTP 429 rate limit: read 2 of 8 candidate job descriptions this run"
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
+      "note": "HTTP 429 rate limit: read 3 of 8 candidate job descriptions this run"
     },
     {
       "company": "Thieme",
@@ -613,7 +612,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
       "note": ""
     },
     {
@@ -628,7 +627,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
       "note": ""
     },
     {
@@ -636,15 +635,15 @@
       "side": "Vendor",
       "tier": 2,
       "adapter": "straive_html",
-      "status": "blocked",
+      "status": "ok",
       "portal_url": "https://www.straive.com/careers/job-postings/",
       "careers_url": "https://www.straive.com/careers/job-postings/",
       "raw_listings": 0,
       "live_matches": 0,
-      "preserved_stale_count": 9,
-      "fallback_used": true,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00",
-      "note": "Network/TLS error fetching https://www.straive.com/careers/job-postings/: HTTPSConnectionPool(host='www.straive.com', port=443): Read timed out. (read timeout=20) | Preserved 9 cached listing(s) from 2026-12-31T13:55:20.714299+00:00"
+      "preserved_stale_count": 0,
+      "fallback_used": false,
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
+      "note": ""
     },
     {
       "company": "Newgen KnowledgeWorks",
@@ -763,7 +762,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
       "note": ""
     },
     {
@@ -853,7 +852,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00",
       "note": ""
     },
     {
@@ -906,7 +905,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -944,7 +943,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -985,7 +984,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -1023,112 +1022,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
-    },
-    {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "REQ_0997 - Production Editor",
-      "location": "Chennai",
-      "city_bucket": "Chennai",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a64196dfa13fd4",
-      "department": "Production Editing",
-      "match_score": 78,
-      "functional_score": 57.3,
-      "candidate_overlap_pct": 100.0,
-      "track": "jm_pm",
-      "track_label": "JM & Publishing PM",
-      "age_decay": 0.0,
-      "top_matched_keywords": [
-        "service level agreement",
-        "production editor",
-        "customer service",
-        "powerpoint",
-        "excel",
-        "sla"
-      ],
-      "missing_keywords": [],
-      "summary": "Job Summary: The production editor communicates directly with the author and clients to facilitate the movement of all print and digital products within a program before it moves to the production phase. Role and…",
-      "target_role": null,
-      "source_adapter": "straive_html",
-      "stale": true,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
-    },
-    {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "REQ_1042 - Production Editor",
-      "location": "Chennai",
-      "city_bucket": "Chennai",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a642692cc04d6e",
-      "department": "Production Editing",
-      "match_score": 78,
-      "functional_score": 57.3,
-      "candidate_overlap_pct": 100.0,
-      "track": "jm_pm",
-      "track_label": "JM & Publishing PM",
-      "age_decay": 0.0,
-      "top_matched_keywords": [
-        "service level agreement",
-        "production editor",
-        "customer service",
-        "powerpoint",
-        "excel",
-        "sla"
-      ],
-      "missing_keywords": [],
-      "summary": "Job Summary: The production editor communicates directly with the author and clients to facilitate the movement of all print and digital products within a program before it moves to the production phase. Roles and…",
-      "target_role": null,
-      "source_adapter": "straive_html",
-      "stale": true,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
-    },
-    {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "REQ_1307 - Production Editor",
-      "location": "Chennai",
-      "city_bucket": "Chennai",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a643f970bd2cb7",
-      "department": "Production Editing",
-      "match_score": 78,
-      "functional_score": 57.3,
-      "candidate_overlap_pct": 100.0,
-      "track": "jm_pm",
-      "track_label": "JM & Publishing PM",
-      "age_decay": 0.0,
-      "top_matched_keywords": [
-        "service level agreement",
-        "production editor",
-        "customer service",
-        "powerpoint",
-        "excel",
-        "sla"
-      ],
-      "missing_keywords": [],
-      "summary": "Job summary: The production editor communicates directly with the author and clients to facilitate the movement of all print and digital products within a program before it moves to the production phase. Key…",
-      "target_role": null,
-      "source_adapter": "straive_html",
-      "stale": true,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00"
     },
     {
       "company": "Taylor & Francis",
@@ -1140,8 +1034,8 @@
       "city_bucket": "Delhi/NCR",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-12-01",
-      "posted_age": "31 days ago",
-      "age_days": 31,
+      "posted_age": "32 days ago",
+      "age_days": 32,
       "apply_url": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000164468949--editor-content-review?oga=true",
       "department": "",
       "match_score": 77,
@@ -1175,7 +1069,7 @@
       "target_role": null,
       "source_adapter": "smartrecruiters",
       "stale": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00"
     },
     {
       "company": "Thieme",
@@ -1218,7 +1112,7 @@
       "target_role": "peer_review",
       "source_adapter": "thieme_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00"
     },
     {
       "company": "Exeter Premedia Services",
@@ -1248,82 +1142,7 @@
       "target_role": null,
       "source_adapter": "zoho_recruit_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
-    },
-    {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "REQ_0788 - Project Management",
-      "location": "Chennai",
-      "city_bucket": "Chennai",
-      "work_mode": "Hybrid",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a6368cebf23fce",
-      "department": "Project Management",
-      "match_score": 66,
-      "functional_score": 60.8,
-      "candidate_overlap_pct": 88.9,
-      "track": "jm_pm",
-      "track_label": "JM & Publishing PM",
-      "age_decay": 0.0,
-      "top_matched_keywords": [
-        "publishing operations",
-        "project manager",
-        "quality control",
-        "copyediting",
-        "typesetting",
-        "pagination",
-        "publishing",
-        "xml"
-      ],
-      "missing_keywords": [
-        "journals"
-      ],
-      "summary": "A German-speaking Project Manager for publishing manages academic or commercial books, journals, and digital content workflows from contract to final release . These full-time, remote, or hybrid roles require 3+ years…",
-      "target_role": null,
-      "source_adapter": "straive_html",
-      "stale": true,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
-    },
-    {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "REQ-1142-JEO",
-      "location": "Chennai",
-      "city_bucket": "Chennai",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a6412e27547f17",
-      "department": "Editorial Support",
-      "match_score": 65,
-      "functional_score": 61.3,
-      "candidate_overlap_pct": 50.0,
-      "track": "peer_review",
-      "track_label": "Peer Review & Editorial Office",
-      "age_decay": 0.0,
-      "top_matched_keywords": [
-        "turnaround",
-        "editorial",
-        "journal"
-      ],
-      "missing_keywords": [
-        "special issues",
-        "journals",
-        "jeo"
-      ],
-      "summary": "Summary: Manage the assigned journals right from the paper submission till the article reaches acceptance/rejection Communicating and developing a mutually beneficial relationship with the journal community. Provide…",
-      "target_role": null,
-      "source_adapter": "straive_html",
-      "stale": true,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00"
     },
     {
       "company": "Clarivate",
@@ -1359,148 +1178,7 @@
       "target_role": null,
       "source_adapter": "workday_cxs",
       "stale": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
-    },
-    {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "We Are Hiring: Managing Editor",
-      "location": "Chennai",
-      "city_bucket": "Chennai",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a650d3e183c9d9",
-      "department": "Managing Editing",
-      "match_score": 64,
-      "functional_score": 49.3,
-      "candidate_overlap_pct": 66.7,
-      "track": "jm_pm",
-      "track_label": "JM & Publishing PM",
-      "age_decay": 0.0,
-      "top_matched_keywords": [
-        "customer service",
-        "manuscript",
-        "powerpoint",
-        "excel"
-      ],
-      "missing_keywords": [
-        "managing editor",
-        "latex"
-      ],
-      "summary": "Job Summary: The Managing Editor is responsible for the successful delivery of projects for a particular product line, from contract signing until delivery of the final product. This includes managing costs, schedules,…",
-      "target_role": null,
-      "source_adapter": "straive_html",
-      "stale": true,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
-    },
-    {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "Senior Executive",
-      "location": "Chennai",
-      "city_bucket": "Chennai",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a69b2178cc0024",
-      "department": "SME Editorial Services",
-      "match_score": 60,
-      "functional_score": 58.7,
-      "candidate_overlap_pct": 100.0,
-      "track": "peer_review",
-      "track_label": "Peer Review & Editorial Office",
-      "age_decay": 0.0,
-      "top_matched_keywords": [
-        "publication ethics",
-        "editor support",
-        "peer review",
-        "publishing",
-        "editorial",
-        "journal"
-      ],
-      "missing_keywords": [],
-      "summary": "Job Description Job Title: Desk Editor Role Profile About Straive: Straive (earlier known as SPi Global) is a market leading content solutions company providing content creation services, course design, data operations…",
-      "target_role": null,
-      "source_adapter": "straive_html",
-      "stale": true,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
-    },
-    {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "Hiring For Project Management",
-      "location": "Chennai",
-      "city_bucket": "Chennai",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a640abdcf0c37a",
-      "department": "Production Editing",
-      "match_score": 59,
-      "functional_score": 37.3,
-      "candidate_overlap_pct": 100.0,
-      "track": "jm_pm",
-      "track_label": "JM & Publishing PM",
-      "age_decay": 0.0,
-      "top_matched_keywords": [
-        "service level agreement",
-        "production editor",
-        "customer service",
-        "powerpoint",
-        "excel",
-        "sla"
-      ],
-      "missing_keywords": [],
-      "summary": "Job Description Job Summary: The production editor communicates directly with the author and clients to facilitate the movement of all print and digital products within a program before it moves to the production…",
-      "target_role": null,
-      "source_adapter": "straive_html",
-      "stale": true,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
-    },
-    {
-      "company": "Straive",
-      "base_company": "Straive",
-      "side": "Vendor",
-      "tier": 2,
-      "title": "REQ-1135-JEO",
-      "location": "Chennai",
-      "city_bucket": "Chennai",
-      "work_mode": "Onsite/Unspecified",
-      "posted_date": null,
-      "posted_age": "Listed live",
-      "age_days": null,
-      "apply_url": "https://www.straive.com/careers/job-postings/job-description?id=a6412c6065e838",
-      "department": "Editorial Support",
-      "match_score": 56,
-      "functional_score": 49.7,
-      "candidate_overlap_pct": 40.0,
-      "track": "peer_review",
-      "track_label": "Peer Review & Editorial Office",
-      "age_decay": 0.0,
-      "top_matched_keywords": [
-        "editorial",
-        "journal"
-      ],
-      "missing_keywords": [
-        "special issues",
-        "journals",
-        "jeo"
-      ],
-      "summary": "Summary: Manage the assigned journalsright from the paper submission till the article reaches acceptance/rejection Communicating and developinga mutually beneficial relationship with the journal community. Provide…",
-      "target_role": null,
-      "source_adapter": "straive_html",
-      "stale": true,
-      "last_successful_fetch": "2026-12-31T13:55:20.714299+00:00"
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00"
     },
     {
       "company": "Taylor & Francis",
@@ -1512,8 +1190,8 @@
       "city_bucket": "Delhi/NCR",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-12-03",
-      "posted_age": "29 days ago",
-      "age_days": 29,
+      "posted_age": "30 days ago",
+      "age_days": 30,
       "apply_url": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000164986868-sr-customer-success-executive?oga=true",
       "department": "",
       "match_score": 52,
@@ -1537,7 +1215,7 @@
       "target_role": null,
       "source_adapter": "smartrecruiters",
       "stale": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -1571,7 +1249,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00"
     },
     {
       "company": "Wiley",
@@ -1609,7 +1287,7 @@
       "target_role": null,
       "source_adapter": "workday_cxs",
       "stale": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -1643,7 +1321,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
+      "last_successful_fetch": "2027-01-02T13:41:34.117449+00:00"
     }
   ]
 }
