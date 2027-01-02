@@ -1,5 +1,5 @@
 {
-  "last_updated": "2027-01-01T13:52:43.296780+00:00",
+  "last_updated": "2027-01-02T01:51:57.643259+00:00",
   "profile_source": "config_fallback",
   "min_match_score": 45,
   "min_functional_score": 25.0,
@@ -24,8 +24,8 @@
     "Wiley": 1
   },
   "http_stats": {
-    "live_requests": 126,
-    "cache_hits": 19,
+    "live_requests": 125,
+    "cache_hits": 23,
     "min_delay_seconds": 2.0
   },
   "portal_health": [
@@ -52,12 +52,12 @@
       "status": "partial",
       "portal_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers",
       "careers_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers",
-      "raw_listings": 54,
+      "raw_listings": 52,
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
-      "note": "HTTP 429 rate limit: read 2 of 13 candidate job descriptions this run"
+      "note": "HTTP 429 rate limit: read 5 of 13 candidate job descriptions this run"
     },
     {
       "company": "Wiley",
@@ -71,7 +71,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
       "note": ""
     },
     {
@@ -86,7 +86,7 @@
       "live_matches": 2,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
       "note": ""
     },
     {
@@ -101,7 +101,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
       "note": ""
     },
     {
@@ -131,7 +131,7 @@
       "live_matches": 6,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
       "note": ""
     },
     {
@@ -176,7 +176,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
       "note": "HTTP 429 rate limit: read 2 of 8 candidate job descriptions this run"
     },
     {
@@ -191,7 +191,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
       "note": ""
     },
     {
@@ -206,7 +206,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
       "note": ""
     },
     {
@@ -289,7 +289,7 @@
       "side": "Vendor",
       "tier": 2,
       "adapter": "generic_html",
-      "status": "blocked",
+      "status": "no_public_feed",
       "portal_url": "https://chennaipublishing.com/",
       "careers_url": "https://chennaipublishing.com/",
       "raw_listings": 0,
@@ -297,7 +297,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "Network/TLS error fetching https://chennaipublishing.com/: HTTPSConnectionPool(host='chennaipublishing.com', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='chennaipublishing.com', port=443) at 0x7f6cc3e628d0>, 'Connection to chennaipublishing.com timed out. (connect timeout=20)')) (No public job-listings feed currently exposed on website.)"
+      "note": "No public job-listings feed currently exposed on website."
     },
     {
       "company": "Amnet Systems",
@@ -341,7 +341,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
       "note": ""
     },
     {
@@ -431,7 +431,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
       "note": ""
     },
     {
@@ -474,12 +474,12 @@
       "status": "partial",
       "portal_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers",
       "careers_url": "https://springernature.wd3.myworkdayjobs.com/SpringerNatureCareers",
-      "raw_listings": 54,
+      "raw_listings": 52,
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T21:31:17.673411+00:00",
-      "note": "HTTP 429 rate limit: read 2 of 13 candidate job descriptions this run"
+      "note": "HTTP 429 rate limit: read 5 of 13 candidate job descriptions this run"
     },
     {
       "company": "Wiley",
@@ -493,7 +493,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
       "note": ""
     },
     {
@@ -508,7 +508,7 @@
       "live_matches": 2,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
       "note": ""
     },
     {
@@ -523,7 +523,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
       "note": ""
     },
     {
@@ -553,7 +553,7 @@
       "live_matches": 6,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
       "note": ""
     },
     {
@@ -598,7 +598,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
       "note": "HTTP 429 rate limit: read 2 of 8 candidate job descriptions this run"
     },
     {
@@ -613,7 +613,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
       "note": ""
     },
     {
@@ -628,7 +628,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
       "note": ""
     },
     {
@@ -711,7 +711,7 @@
       "side": "Vendor",
       "tier": 2,
       "adapter": "generic_html",
-      "status": "blocked",
+      "status": "no_public_feed",
       "portal_url": "https://chennaipublishing.com/",
       "careers_url": "https://chennaipublishing.com/",
       "raw_listings": 0,
@@ -719,7 +719,7 @@
       "preserved_stale_count": 0,
       "fallback_used": false,
       "last_successful_fetch": "2026-12-30T14:03:50.408402+00:00",
-      "note": "Network/TLS error fetching https://chennaipublishing.com/: HTTPSConnectionPool(host='chennaipublishing.com', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='chennaipublishing.com', port=443) at 0x7f6cc3e628d0>, 'Connection to chennaipublishing.com timed out. (connect timeout=20)')) (No public job-listings feed currently exposed on website.)"
+      "note": "No public job-listings feed currently exposed on website."
     },
     {
       "company": "Amnet Systems",
@@ -763,7 +763,7 @@
       "live_matches": 1,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
       "note": ""
     },
     {
@@ -853,7 +853,7 @@
       "live_matches": 0,
       "preserved_stale_count": 0,
       "fallback_used": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00",
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00",
       "note": ""
     },
     {
@@ -882,9 +882,9 @@
       "location": "Noida Sector 62, UP, IN, 201309",
       "city_bucket": "Noida",
       "work_mode": "Onsite/Unspecified",
-      "posted_date": "2026-12-04",
-      "posted_age": "28 days ago",
-      "age_days": 28,
+      "posted_date": "2027-01-02",
+      "posted_age": "Today",
+      "age_days": 0,
       "apply_url": "https://careers.oup.com/job/Noida-Sector-62-Project-Editor-UP-201309/1463362133/",
       "department": "",
       "match_score": 96,
@@ -906,7 +906,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -918,8 +918,8 @@
       "city_bucket": "Noida",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-12-28",
-      "posted_age": "4 days ago",
-      "age_days": 4,
+      "posted_age": "5 days ago",
+      "age_days": 5,
       "apply_url": "https://careers.oup.com/job/Noida-Sector-62-Editorial-Assistant-UP-201309/1469396533/",
       "department": "",
       "match_score": 92,
@@ -944,7 +944,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -956,8 +956,8 @@
       "city_bucket": "Noida",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-12-23",
-      "posted_age": "9 days ago",
-      "age_days": 9,
+      "posted_age": "10 days ago",
+      "age_days": 10,
       "apply_url": "https://careers.oup.com/job/Noida-Editorial-Administrator%2C-Research-&-Reference-UP-201306/1440515533/",
       "department": "",
       "match_score": 89,
@@ -985,7 +985,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -997,8 +997,8 @@
       "city_bucket": "Noida",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-12-17",
-      "posted_age": "15 days ago",
-      "age_days": 15,
+      "posted_age": "16 days ago",
+      "age_days": 16,
       "apply_url": "https://careers.oup.com/job/Noida-Sector-62-Trust-&-Integrity-Screening-Officer-UP-201309/1467097533/",
       "department": "",
       "match_score": 85,
@@ -1023,7 +1023,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
     },
     {
       "company": "Straive",
@@ -1175,7 +1175,7 @@
       "target_role": null,
       "source_adapter": "smartrecruiters",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
     },
     {
       "company": "Thieme",
@@ -1187,8 +1187,8 @@
       "city_bucket": "Noida",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-11-12",
-      "posted_age": "50 days ago",
-      "age_days": 50,
+      "posted_age": "51 days ago",
+      "age_days": 51,
       "apply_url": "https://jobs.thieme.com/Editorial-Office-Coordinator-eng-j2037.html",
       "department": "",
       "match_score": 75,
@@ -1218,7 +1218,7 @@
       "target_role": "peer_review",
       "source_adapter": "thieme_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
     },
     {
       "company": "Exeter Premedia Services",
@@ -1248,7 +1248,7 @@
       "target_role": null,
       "source_adapter": "zoho_recruit_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
     },
     {
       "company": "Straive",
@@ -1335,8 +1335,8 @@
       "city_bucket": "Chennai",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-12-14",
-      "posted_age": "18 days ago",
-      "age_days": 18,
+      "posted_age": "19 days ago",
+      "age_days": 19,
       "apply_url": "https://clarivate.wd3.myworkdayjobs.com/Clarivate_Careers/job/India---Chennai/Associate-Content-Ingestion-Analyst--Publishing--Editorial--Ingestion-_JREQ137304",
       "department": "",
       "match_score": 64,
@@ -1359,7 +1359,7 @@
       "target_role": null,
       "source_adapter": "workday_cxs",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
     },
     {
       "company": "Straive",
@@ -1537,7 +1537,7 @@
       "target_role": null,
       "source_adapter": "smartrecruiters",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -1549,8 +1549,8 @@
       "city_bucket": "Noida",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-12-15",
-      "posted_age": "17 days ago",
-      "age_days": 17,
+      "posted_age": "18 days ago",
+      "age_days": 18,
       "apply_url": "https://careers.oup.com/job/Noida-Editorial-Manager-Oxford-Advantage-UP-201306/1466330033/",
       "department": "",
       "match_score": 49,
@@ -1571,7 +1571,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
     },
     {
       "company": "Wiley",
@@ -1583,8 +1583,8 @@
       "city_bucket": "Pune, Noida",
       "work_mode": "Hybrid",
       "posted_date": "2026-11-25",
-      "posted_age": "37 days ago",
-      "age_days": 37,
+      "posted_age": "38 days ago",
+      "age_days": 38,
       "apply_url": "https://wiley.wd1.myworkdayjobs.com/wiley_careers/job/Pune-Maharashtra-IND/Strategic-Content-Acquisition-Specialist_R2601520",
       "department": "",
       "match_score": 49,
@@ -1609,7 +1609,7 @@
       "target_role": null,
       "source_adapter": "workday_cxs",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
     },
     {
       "company": "Oxford University Press",
@@ -1621,8 +1621,8 @@
       "city_bucket": "Chennai",
       "work_mode": "Onsite/Unspecified",
       "posted_date": "2026-12-23",
-      "posted_age": "9 days ago",
-      "age_days": 9,
+      "posted_age": "10 days ago",
+      "age_days": 10,
       "apply_url": "https://careers.oup.com/job/Chennai-Editor-Mathematics-TN-600006/1400803333/",
       "department": "",
       "match_score": 46,
@@ -1643,7 +1643,7 @@
       "target_role": null,
       "source_adapter": "successfactors_html",
       "stale": false,
-      "last_successful_fetch": "2027-01-01T13:52:43.296780+00:00"
+      "last_successful_fetch": "2027-01-02T01:51:57.643259+00:00"
     }
   ]
 }
